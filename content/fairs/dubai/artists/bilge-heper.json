@@ -1,0 +1,83 @@
+{
+  "name": "Bilge Heper",
+  "country": "Turquie",
+  "country_tr": "Türkiye",
+  "poster": "bilge-heper-afis.png",
+  "order": 12,
+  "bio_fr": "My passion for painting began in childhood in France, inspired by the colours of Monet. After graduating from Ankara University’s Faculty of Pharmacy in 1983, I have always carried the discipline of science and the healing power of art side by side throughout my professional life.\n\nToday, this artistic journey finds its deepest expression in the roses blooming across my canvases. Since 2003, through four solo exhibitions, four international exhibitions, and 44 group exhibitions, I have blended hope, longing, and the tender yet sometimes wounding nature of love into my palette, giving each delicate layer of rose petals its own expression of beauty, emotion, and resilience.",
+  "bio_tr": "Resim tutkum çocuk yaşlarda Monet’nin renkleriyle Fransa’da başladı. 1983 yılında Ankara Üniversitesi Eczacılık Fakültesi’nden mezuniyetimin ardından profesyonel yaşamımda, bilimin disiplini ile ruhun şifası olan sanatı daima yan yana yürüttüm.\n\nBugün ise bu yolculuk, tuvalimde açan güllerle en derin ifadesini buluyor. 2003’ten bu yana gerçekleştirdiğim 4 kişisel, 4 yurt dışı ve 44 karma sergide; her bir gül yaprağının katmanında umudu, özlemi ve sevginin yaralayan ama zarafet sunan doğasını paletimde harmanlıyorum.",
+  "manifesto_fr": "",
+  "manifesto_tr": "",
+  "works": [
+    {
+      "slug": "flowers-in-my-mind-1",
+      "title": "Flowers in My Mind",
+      "title_tr": "Flowers in My Mind",
+      "image": "bilge-heper-01.jpeg",
+      "year": "2026",
+      "dimensions": "60 × 80 cm",
+      "technique": "Oil on Canvas",
+      "technique_tr": "Oil on Canvas",
+      "description_fr": "",
+      "description_tr": "",
+      "price": "8,000 AED / 2,000 USD",
+      "status": "disponible"
+    },
+    {
+      "slug": "flowers-in-my-mind-2",
+      "title": "Flowers in My Mind",
+      "title_tr": "Flowers in My Mind",
+      "image": "bilge-heper-02.jpeg",
+      "year": "2026",
+      "dimensions": "50 × 50 cm",
+      "technique": "Oil on Canvas",
+      "technique_tr": "Oil on Canvas",
+      "description_fr": "",
+      "description_tr": "",
+      "price": "6,000 AED / 1,500 USD",
+      "status": "disponible"
+    },
+    {
+      "slug": "flowers-in-my-mind-3",
+      "title": "Flowers in My Mind",
+      "title_tr": "Flowers in My Mind",
+      "image": "bilge-heper-03.jpeg",
+      "year": "2026",
+      "dimensions": "20 × 30 cm",
+      "technique": "Oil on Canvas",
+      "technique_tr": "Oil on Canvas",
+      "description_fr": "",
+      "description_tr": "",
+      "price": "3,000 AED / 750 USD",
+      "status": "disponible"
+    },
+    {
+      "slug": "flowers-in-my-mind-4",
+      "title": "Flowers in My Mind",
+      "title_tr": "Flowers in My Mind",
+      "image": "bilge-heper-04.jpeg",
+      "year": "2026",
+      "dimensions": "20 × 30 cm",
+      "technique": "Oil on Canvas",
+      "technique_tr": "Oil on Canvas",
+      "description_fr": "",
+      "description_tr": "",
+      "price": "3,000 AED / 750 USD",
+      "status": "disponible"
+    },
+    {
+      "slug": "flowers-in-my-mind-5",
+      "title": "Flowers in My Mind",
+      "title_tr": "Flowers in My Mind",
+      "image": "bilge-heper-05.jpeg",
+      "year": "2026",
+      "dimensions": "20 × 30 cm",
+      "technique": "Oil on Canvas",
+      "technique_tr": "Oil on Canvas",
+      "description_fr": "",
+      "description_tr": "",
+      "price": "3,000 AED / 750 USD",
+      "status": "disponible"
+    }
+  ]
+}
