@@ -1,12 +1,114 @@
 {
   "name": "Şebnem Gencer",
-  "country": "Turquie",
-  "country_tr": "Türkiye",
+  "country": "Australie",
+  "country_tr": "Avustralya",
   "poster": "ist-sebnem-gencer-afis.png",
   "order": 33,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "instagram": "https://www.instagram.com/sebnemgencerart/",
+  "bio_fr": "Artiste née à Istanbul et vendant à l'international, actuellement installée en Australie. Originaire de Turquie, elle vit et travaille exclusivement depuis son studio de Melbourne, dans l'État de Victoria.\n\nŞebnem est diplômée du département d'art de la faculté d'art et de design de l'université Doğuş. Elle a ensuite collaboré pendant plusieurs années avec l'une des galeries les plus prestigieuses d'Istanbul avant de s'installer en Australie.\n\nAvec des ventes étendues en Turquie, aux États-Unis, en Europe et en Australie, son travail séduit aussi bien les marchés institutionnels et d'entreprise que les particuliers. Ses peintures, aux couleurs vibrantes et fortement texturées, attirent collectionneurs, décorateurs d'intérieur et designers.",
+  "bio_tr": "İstanbul doğumlu, uluslararası alanda eserleri satılan ve halen Avustralya'da yaşayan sanatçı. Aslen Türkiyeli olan sanatçı, Victoria eyaletindeki Melbourne stüdyosunda yaşamakta ve yalnızca burada üretmektedir.\n\nŞebnem, Doğuş Üniversitesi Sanat ve Tasarım Fakültesi Resim Bölümü'nden mezun oldu. Avustralya'ya taşınmadan önce İstanbul'un en prestijli galerilerinden biriyle uzun yıllar çalıştı.\n\nTürkiye, ABD, Avrupa ve Avustralya genelindeki yaygın satışlarıyla çalışmaları hem kurumsal hem de bireysel koleksiyonerlere hitap etmektedir. Canlı renklere ve yoğun dokulara sahip tabloları koleksiyonerlerin, iç mimarların ve tasarımcıların ilgisini çekmektedir.",
+  "manifesto_fr": "Pour moi, la peinture est profondément personnelle. C'est une façon de trouver du réconfort dans les détails de ces instants fugaces et de ces impressions qui façonnent nos vies. L'amour et le manque laissent leurs empreintes, et mon art devient une toile pour explorer ces émotions, traduisant les échos invisibles de la mémoire en quelque chose de tangible. Chaque touche, texture et couleur est l'expression d'une croissance, d'une transformation et d'une résilience.\n\nMon art reflète la manière dont nous avançons dans le monde, en laissant des traces de nous-mêmes tout en portant sa beauté en nous. À travers chaque paysage urbain, je ne peins pas seulement un point de vue, je retiens un instant, un amour, une perte, un souvenir qui m'a construite. Par mon travail, j'espère créer un espace où d'autres pourront également retrouver le reflet de leurs propres souvenirs et expériences, enveloppés dans la même étreinte que l'art m'a offerte.",
+  "manifesto_tr": "Benim için resim son derece kişisel bir alan. Hayatımızı şekillendiren o gelip geçici anların ve izlenimlerin ayrıntılarında teselli bulmanın bir yolu. Sevgi ve kayıp kendi izlerini bırakır; sanatım da bu duyguları keşfettiğim bir tuvaller bütününe dönüşür ve belleğin görünmez yankılarını somut bir şeye dönüştürür. Her fırça darbesi, doku ve renk; büyümenin, dönüşümün ve direncin bir ifadesidir.\n\nSanatım, dünyadaki güzelliği içimizde taşırken kendimizden de izler bırakarak dünyada nasıl var olduğumuzu yansıtır. Her şehir manzarasında yalnızca bir görünüm resmetmiyor; beni biçimlendiren bir anı, bir aşkı, bir kaybı, bir hatırayı tutuyorum. Eserlerim aracılığıyla, sanatın bana sunduğu o kucaklayıcı alan içinde başkalarının da kendi anılarını ve deneyimlerinin yansımasını bulabilmesini umuyorum.",
+  "works": [
+    {
+      "title": "London’s Modern Jewel",
+      "title_tr": "London’s Modern Jewel",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    },
+    {
+      "title": "Colosseum Dreams",
+      "title_tr": "Colosseum Dreams",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    },
+    {
+      "title": "Rome’s Wishing Stream",
+      "title_tr": "Rome’s Wishing Stream",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    },
+    {
+      "title": "Cappadocian Dawn",
+      "title_tr": "Cappadocian Dawn",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    },
+    {
+      "title": "Imperial Silhouettes",
+      "title_tr": "Imperial Silhouettes",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    },
+    {
+      "title": "Dome of Dreams",
+      "title_tr": "Dome of Dreams",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    },
+    {
+      "title": "Prayers by the Water",
+      "title_tr": "Prayers by the Water",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    },
+    {
+      "title": "Timeless Ramparts",
+      "title_tr": "Timeless Ramparts",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    },
+    {
+      "title": "Guardian of Time",
+      "title_tr": "Guardian of Time",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    },
+    {
+      "title": "Whispers of Gaudí",
+      "title_tr": "Whispers of Gaudí",
+      "year": "2025",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "30 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-sebnem-gencer-afis.png"
+    }
+  ]
 }
