@@ -3,10 +3,32 @@
   "country": "Syrie",
   "country_tr": "Suriye",
   "poster": "mostafa-sabbouh-afis.png",
-  "order": 38,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "Mostafa Sabbouh, sekiz yaşında çizime başladı ve Suriye’de Lazkiye ile İdlib’de uzman eğitmenlerden akademik sanat eğitimi aldı. O dönemde ülkedeki tek güzel sanatlar fakültesine kabul olanakları çok sınırlı olduğu için fakülteye giremedi; bunun üzerine Arap edebiyatı ve turizm bilimleri alanlarında üniversite eğitimi aldı. Suriye’de Halep ve Şam’da çeşitli heykel sergilerine katıldı. Ardından Beyrut’ta miras restorasyonu alanında çalıştı ve kentin simgesel arkeolojik anıtlarından biri olan Beyrut Aslanı’nın restorasyonunda yer aldı. Türkiye’ye yerleştikten sonra, Sivas’taki ünlü Divriği Ulu Camii başta olmak üzere farklı arkeolojik sitelerin restorasyon projelerinde görev aldı. Miras alanındaki çalışmalarının yanı sıra İstanbul, Ankara ve Bodrum’da pek çok sergiye katılarak yaratım, heykel ve restorasyon eksenindeki sanatsal yolculuğunu sürdürmektedir.",
+  "bio_fr": "Mostafa Sabbouh commence le dessin à l’âge de huit ans et reçoit une formation artistique académique auprès de professeurs spécialisés à Lattaquié et à Idlib, en Syrie. À l’époque, l’accès à l’unique faculté des beaux-arts du pays était très limité et il n’a pas pu y être admis. Il poursuit alors des études universitaires en littérature arabe ainsi qu’en sciences du tourisme. En Syrie, il participe à plusieurs expositions de sculpture à Alep et à Damas. Il travaille ensuite à Beyrouth dans le domaine de la restauration du patrimoine et participe notamment à la restauration du Lion de Beyrouth, l’un des monuments archéologiques emblématiques de la ville. Installé en Turquie, il prend part à différents projets de restauration de sites archéologiques, notamment à la célèbre mosquée de Divriği à Sivas. Parallèlement à son activité dans le domaine du patrimoine, il participe à de nombreuses expositions à Istanbul, Ankara et Bodrum, poursuivant ainsi son parcours artistique entre création, sculpture et restauration.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "the-cat-1",
+      "title": "The Cat",
+      "title_tr": "The Cat",
+      "year": "2024",
+      "medium": "Sculpture en marbre",
+      "medium_tr": "Heykel, mermer",
+      "dimensions": "",
+      "price": "5.000 USD",
+      "image": "ist-mostafa-sabbouh-01.jpeg"
+    },
+    {
+      "slug": "soyut-2",
+      "title": "Abstrait",
+      "title_tr": "Soyut",
+      "year": "2024",
+      "medium": "Sculpture en marbre",
+      "medium_tr": "Heykel, mermer",
+      "dimensions": "",
+      "price": "5.000 USD",
+      "image": "ist-mostafa-sabbouh-02.jpeg"
+    }
+  ]
 }
