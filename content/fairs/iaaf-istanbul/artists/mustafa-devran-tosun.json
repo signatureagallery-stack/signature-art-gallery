@@ -3,10 +3,62 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "mustafa-devran-tosun-afis.png",
-  "order": 5,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "1986 yılında Eskişehir’de doğan Mustafa Devran Tosun, 2004 yılında Eskişehir Anadolu Güzel Sanatlar Lisesi’nden, 2008 yılında Anadolu Üniversitesi Resim-İş Öğretmenliği bölümünden mezun oldu. 2014 yılında Dumlupınar Üniversitesi Sosyal Bilimler Enstitüsü Resim Anabilim Dalı’nda yüksek lisans eğitimini tamamladı.\n\nSanatsal çalışmalarını sürdürürken 2014 yılından itibaren Millî Eğitim Bakanlığı bünyesinde Görsel Sanatlar öğretmeni olarak görev yapan Tosun, ulusal ölçekte çeşitli resim yarışmalarında ödüller kazanmış ve birçok karma, kişisel ve yarışma sergisinde eserleriyle yer almıştır.\n\nSanatçı, resim yarışmalarında kazandığı mansiyon, derece ve sergileme ödüllerinin yanı sıra 2020 Colortone Resim Yarışması ikincilik ödülü, 2023 ve 2024 Ümraniye Belediyesi Resim Yarışmaları mansiyon ödülleri ve 2026 yılında da aynı yarışmada mansiyon ödülüne layık görülmüştür.\n\nTürkiye’nin çeşitli şehirlerinde düzenlenen sanat fuarlarında ve galerilerde eserlerini sergileyen Mustafa Devran Tosun, sanatsal üretimini ve resim pratiğini sürdürmektedir.",
+  "bio_fr": "Né en 1986 à Eskişehir, Mustafa Devran Tosun est diplômé du lycée des beaux-arts d'Anadolu à Eskişehir en 2004, puis du département d'enseignement des arts plastiques (Resim-İş Öğretmenliği) de l'université d'Anadolu en 2008. En 2014, il achève son master au département de peinture de l'institut des sciences sociales de l'université Dumlupınar.\n\nTout en poursuivant sa création artistique, il exerce depuis 2014 comme professeur d'arts visuels au sein du ministère de l'Éducation nationale ; il a remporté des prix lors de concours nationaux de peinture et a présenté ses œuvres dans de nombreuses expositions collectives, personnelles et de concours.\n\nOutre les mentions, distinctions et sélections obtenues dans divers concours de peinture, il a reçu le deuxième prix du concours de peinture Colortone en 2020, des mentions d'honneur aux concours de peinture de la municipalité d'Ümraniye en 2023 et 2024, et a de nouveau été distingué par une mention d'honneur lors de ce même concours en 2026.\n\nExposant régulièrement dans des foires d'art et galeries de différentes villes de Turquie, Mustafa Devran Tosun poursuit sa production artistique et sa pratique picturale.",
   "manifesto_tr": "",
-  "works": []
-}
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "light-night-serisi-30x30-1",
+      "title": "Light Night Serisi",
+      "title_tr": "Light Night Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "30 x 30 cm",
+      "price": "15.000 TL",
+      "image": "ist-mustafa-devran-tosun-01.jpeg"
+    },
+    {
+      "slug": "light-night-serisi-30x30-2",
+      "title": "Light Night Serisi",
+      "title_tr": "Light Night Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "30 x 30 cm",
+      "price": "15.000 TL",
+      "image": "ist-mustafa-devran-tosun-02.jpeg"
+    },
+    {
+      "slug": "light-night-serisi-30x30-3",
+      "title": "Light Night Serisi",
+      "title_tr": "Light Night Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "30 x 30 cm",
+      "price": "15.000 TL",
+      "image": "ist-mustafa-devran-tosun-03.jpeg"
+    },
+    {
+      "slug": "light-night-serisi-30x30-4",
+      "title": "Light Night Serisi",
+      "title_tr": "Light Night Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "30 x 30 cm",
+      "price": "15.000 TL",
+      "image": "ist-mustafa-devran-tosun-04.jpeg"
+    },
+    {
+      "slug": "light-night-serisi-80x80-1",
+      "title": "Light Night Serisi",
+      "title_tr": "Light Night Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "80 x 80 cm",
+      "price": "50.000 TL",
+      "image": "
