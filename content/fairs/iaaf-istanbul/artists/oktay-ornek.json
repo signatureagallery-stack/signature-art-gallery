@@ -3,10 +3,54 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "oktay-ornek-afis.png",
-  "order": 7,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "Erzurum doğumlu Oktay Örnek, 2000 yılında Atatürk Üniversitesi Güzel Sanatlar Fakültesi Resim Bölümü’nden mezun olmuştur. Sanat eğitmeni olarak görev yapan sanatçı, bugüne kadar dört kişisel sergi gerçekleştirmiş ve 100’ün üzerinde karma sergide yer almıştır. Halen Yalova’daki kendi atölyesinde sanatsal çalışmalarını sürdürmektedir.",
+  "bio_fr": "Né à Erzurum, Oktay Örnek est diplômé en 2000 du département de peinture de la faculté des beaux-arts de l'université Atatürk. Exerçant comme professeur d'art, il a présenté jusqu'à présent quatre expositions personnelles et participé à plus de 100 expositions collectives. Il poursuit actuellement son travail artistique dans son propre atelier à Yalova.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "anadolu-serisi-70x70-1",
+      "title": "Anadolu Serisi",
+      "title_tr": "Anadolu Serisi",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik boya",
+      "dimensions": "70 x 70 cm",
+      "price": "55.000 TL",
+      "image": "ist-oktay-ornek-01.jpeg"
+    },
+    {
+      "slug": "anadolu-serisi-70x70-2",
+      "title": "Anadolu Serisi",
+      "title_tr": "Anadolu Serisi",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik boya",
+      "dimensions": "70 x 70 cm",
+      "price": "55.000 TL",
+      "image": "ist-oktay-ornek-02.jpeg"
+    },
+    {
+      "slug": "anadolu-serisi-70x70-3",
+      "title": "Anadolu Serisi",
+      "title_tr": "Anadolu Serisi",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik boya",
+      "dimensions": "70 x 70 cm",
+      "price": "55.000 TL",
+      "image": "ist-oktay-ornek-03.jpeg"
+    },
+    {
+      "slug": "anadolu-serisi-70x70-4",
+      "title": "Anadolu Serisi",
+      "title_tr": "Anadolu Serisi",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik boya",
+      "dimensions": "70 x 70 cm",
+      "price": "55.000 TL",
+      "image": "ist-oktay-ornek-04.jpeg"
+    }
+  ]
 }
