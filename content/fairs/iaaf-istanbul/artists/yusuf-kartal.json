@@ -1,12 +1,67 @@
 {
-  "name": "Yusuf Kartal",
+  "name": "Yusuf Yağız Kartal",
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "yusuf-kartal-afis.png",
-  "order": 32,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "1998 yılında İstanbul’da doğdu. Lise eğitimini Alibeyköy Anadolu Lisesi’nde tamamladı. Lisedeki resim öğretmeninin teşviğiyle 2017 yılında Marmara Üniversitesi Eğitim Fakültesi Resim-iş Öğretmenliği Bölümünü kazandı. Ayrıca ana sanat dalı olarak seçtiği Fotoğraf alanında akademik eğitim gördü. 2021 yılında mezun oldu. Üniversite süresince fakülte bünyesinde çeşitli karma sergilere katıldı. Şu anda İstanbul’da yaşamakta, resim eğitmenliğine ve atölye çalışmalarına devam etmektedir.",
+  "bio_fr": "Né en 1998 à Istanbul, il a achevé ses études secondaires au lycée anatolien d'Alibeyköy. Encouragé par son professeur d'arts plastiques au lycée, il intègre en 2017 le département d'enseignement des arts plastiques (Resim-İş Öğretmenliği) de la faculté d'éducation de l'université de Marmara. Il a également suivi une formation académique en photographie, choisie comme discipline artistique principale, et a obtenu son diplôme en 2021. Au cours de ses études universitaires, il a participé à plusieurs expositions collectives organisées au sein de la faculté. Il vit actuellement à Istanbul où il poursuit l'enseignement de la peinture et son travail en atelier.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "baska-boyuta-sitem",
+      "title": "Başka Boyuta Sitem",
+      "title_tr": "Başka Boyuta Sitem",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzerine akrilik boya",
+      "dimensions": "135 x 150 cm",
+      "price": "140.000 TL",
+      "image": "ist-yusuf-kartal-01.jpeg"
+    },
+    {
+      "slug": "kaos",
+      "title": "Kaos",
+      "title_tr": "Kaos",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzerine akrilik boya",
+      "dimensions": "50 x 60 cm",
+      "price": "45.000 TL",
+      "image": "ist-yusuf-kartal-02.jpeg"
+    },
+    {
+      "slug": "yardim-eli",
+      "title": "Yardım Eli",
+      "title_tr": "Yardım Eli",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzerine akrilik boya",
+      "dimensions": "50 x 60 cm",
+      "price": "45.000 TL",
+      "image": "ist-yusuf-kartal-03.jpeg"
+    },
+    {
+      "slug": "boyut-3",
+      "title": "Boyut 3",
+      "title_tr": "Boyut 3",
+      "year": "2024",
+      "medium": "Technique mixte sur papier",
+      "medium_tr": "Kâğıt üzerine karışık teknik",
+      "dimensions": "35 x 50 cm",
+      "price": "35.000 TL",
+      "image": "ist-yusuf-kartal-04.jpeg"
+    },
+    {
+      "slug": "boyut-2",
+      "title": "Boyut 2",
+      "title_tr": "Boyut 2",
+      "year": "2022",
+      "medium": "Technique mixte sur papier",
+      "medium_tr": "Kâğıt üzerine karışık teknik",
+      "dimensions": "30 x 42 cm",
+      "price": "30.000 TL",
+      "image": "ist-yusuf-kartal-05.jpeg"
+    }
+  ]
 }
