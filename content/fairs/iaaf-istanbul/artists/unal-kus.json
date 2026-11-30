@@ -2,11 +2,44 @@
   "name": "Ünal Kuş",
   "country": "Turquie",
   "country_tr": "Türkiye",
-  "poster": "unal-kus-afis.png",
-  "order": 4,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "poster": "ist-unal-kus-afis.png",
+  "bio_tr": "1959 yılında Fatsa’da doğan Ünal Kuş, Dokuz Eylül Üniversitesi Güzel Sanatlar Fakültesi Resim Bölümü’nde lisans ve yüksek lisans eğitimini tamamlamıştır. Millî Eğitim Bakanlığı bünyesinde Adana Güzel Sanatlar Lisesi’nde kurucu öğretmen ve bölüm başkanı olarak görev yapmıştır. Yurt içinde on altı, yurt dışında bir kişisel resim sergisi gerçekleştirmiş; ulusal ve uluslararası çok sayıda karma resim sergisine katılmıştır. 61. Devlet Resim ve Heykel Sergisi ile Türkiye Büyük Millet Meclisi’nin 85. Yıl Millî Egemenlik Yağlı Boya Resim Yarışması’nda başarı ödülüne layık görülmüştür. Toplam 13 ödülü bulunan sanatçının eserleri Türkiye’nin yanı sıra Amerika, Rusya, Kuzey Osetya, Finlandiya, Hırvatistan, Hong Kong ve Fransa’da çeşitli kamu ve özel koleksiyonlarda yer almaktadır. Halen Hatay Mustafa Kemal Üniversitesi Eğitim Fakültesi Resim Bölümü’nde öğretim elemanı olarak görev yapmaktadır.",
+  "bio_fr": "Né en 1959 à Fatsa, Ünal Kuş a achevé sa licence et son master au département de peinture de la faculté des beaux-arts de l'université Dokuz Eylül. Il a exercé au sein du ministère de l'Éducation nationale en tant qu'enseignant fondateur et chef de département au lycée des beaux-arts d'Adana. Il a présenté seize expositions personnelles de peinture en Turquie et une à l'étranger, et a participé à de nombreuses expositions collectives nationales et internationales. Il a reçu des prix d'excellence lors de la 61e Exposition d'État de peinture et de sculpture ainsi qu'au concours de peinture à l'huile du 85e anniversaire de la Souveraineté nationale organisé par la Grande Assemblée nationale de Turquie. Comptant treize prix au total, ses œuvres figurent dans diverses collections publiques et privées en Turquie, aux États-Unis, en Russie, en Ossétie du Nord, en Finlande, en Croatie, à Hong Kong et en France. Il est actuellement enseignant au département de peinture de la faculté d'éducation de l'université Mustafa Kemal de Hatay.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "oeuvre-1-70x80",
+      "title": "Sans titre",
+      "title_tr": "İsimsiz",
+      "year": "2026",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "70 x 80 cm",
+      "price": "70.000 TL",
+      "image": "ist-unal-kus-01.jpeg"
+    },
+    {
+      "slug": "oeuvre-2-55x50",
+      "title": "Sans titre",
+      "title_tr": "İsimsiz",
+      "year": "2026",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "55 x 50 cm",
+      "price": "60.000 TL",
+      "image": "ist-unal-kus-02.jpeg"
+    },
+    {
+      "slug": "oeuvre-3-70x80",
+      "title": "Sans titre",
+      "title_tr": "İsimsiz",
+      "year": "2026",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "70 x 80 cm",
+      "price": "80.000 TL",
+      "image": "ist-unal-kus-03.jpeg"
+    }
+  ]
 }
