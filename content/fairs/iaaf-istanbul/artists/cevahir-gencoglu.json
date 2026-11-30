@@ -3,10 +3,76 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "cevahir-gencoglu-afis.png",
-  "order": 27,
-  "bio_fr": "",
   "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_fr": "",
+  "manifesto_tr": "Kasketli koyun için",
+  "manifesto_fr": "Pour le mouton à casquette",
+  "works": [
+    {
+      "slug": "untitled-35x50-1",
+      "title": "Untitled",
+      "title_tr": "Untitled",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "35 x 50 cm",
+      "price": "18.000 TL",
+      "image": "ist-cevahir-gencoglu-01.jpeg"
+    },
+    {
+      "slug": "untitled-35x50-2",
+      "title": "Untitled",
+      "title_tr": "Untitled",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "35 x 50 cm",
+      "price": "18.000 TL",
+      "image": "ist-cevahir-gencoglu-02.jpeg"
+    },
+    {
+      "slug": "untitled-35x50-3",
+      "title": "Untitled",
+      "title_tr": "Untitled",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "35 x 50 cm",
+      "price": "18.000 TL",
+      "image": "ist-cevahir-gencoglu-03.jpeg"
+    },
+    {
+      "slug": "untitled-35x50-4",
+      "title": "Untitled",
+      "title_tr": "Untitled",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "35 x 50 cm",
+      "price": "18.000 TL",
+      "image": "ist-cevahir-gencoglu-04.jpeg"
+    },
+    {
+      "slug": "untitled-35x50-5",
+      "title": "Untitled",
+      "title_tr": "Untitled",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "35 x 50 cm",
+      "price": "18.000 TL",
+      "image": "ist-cevahir-gencoglu-05.jpeg"
+    },
+    {
+      "slug": "untitled-70x100",
+      "title": "Untitled",
+      "title_tr": "Untitled",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik",
+      "dimensions": "70 x 100 cm",
+      "price": "55.000 TL",
+      "image": "ist-cevahir-gencoglu-06.jpeg"
+    }
+  ]
 }
