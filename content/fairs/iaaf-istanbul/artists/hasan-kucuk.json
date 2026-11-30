@@ -3,10 +3,65 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "hasan-kucuk-afis.png",
-  "order": 28,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "1965 doğumlu Eskişehir İktisat Fakültesi mezunuyum. Bilişim sektöründen emekliyim. Yurt içi ve yurt dışı çeşitli sergi ve fuarlara katıldım. Soft pastel tekniği ile resim yapıyorum. Evli ve iki çocuk babasıyım.",
+  "bio_fr": "Né en 1965 et diplômé de la faculté d'économie d'Eskişehir, je suis retraité du secteur informatique. J'ai participé à diverses expositions et foires en Turquie et à l'étranger. Je peins selon la technique du pastel sec (soft pastel). Je suis marié et père de deux enfants.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "melek",
+      "title": "Ange",
+      "title_tr": "Melek",
+      "year": "2026",
+      "medium": "Béton cellulaire",
+      "medium_tr": "Gaz beton",
+      "dimensions": "40 cm",
+      "price": "8.000 TL",
+      "image": "ist-hasan-kucuk-01.jpeg"
+    },
+    {
+      "slug": "mask",
+      "title": "Masque",
+      "title_tr": "Mask",
+      "year": "2026",
+      "medium": "Béton cellulaire",
+      "medium_tr": "Gaz beton",
+      "dimensions": "40 cm",
+      "price": "8.000 TL",
+      "image": "ist-hasan-kucuk-02.jpeg"
+    },
+    {
+      "slug": "baykus",
+      "title": "Hibou",
+      "title_tr": "Baykuş",
+      "year": "2026",
+      "medium": "Béton cellulaire",
+      "medium_tr": "Gaz beton",
+      "dimensions": "40 cm",
+      "price": "8.000 TL",
+      "image": "ist-hasan-kucuk-03.jpeg"
+    },
+    {
+      "slug": "sans-titre-50x70-soft-pastel",
+      "title": "Sans titre",
+      "title_tr": "İsimsiz",
+      "year": "2026",
+      "medium": "Pastel sec",
+      "medium_tr": "Soft pastel",
+      "dimensions": "50 x 70 cm",
+      "price": "35.000 TL",
+      "image": "ist-hasan-kucuk-04.jpeg"
+    },
+    {
+      "slug": "bellerin",
+      "title": "Bellerin",
+      "title_tr": "Bellerin",
+      "year": "2026",
+      "medium": "Pastel sec",
+      "medium_tr": "Soft pastel",
+      "dimensions": "50 x 70 cm",
+      "price": "35.000 TL",
+      "image": "ist-hasan-kucuk-05.jpeg"
+    }
+  ]
 }
