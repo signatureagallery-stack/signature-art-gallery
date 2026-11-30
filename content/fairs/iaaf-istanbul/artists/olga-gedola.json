@@ -1,12 +1,67 @@
 {
   "name": "Olga Gedola",
-  "country": "Pologne",
-  "country_tr": "Polonya",
+  "country": "Ukraine",
+  "country_tr": "Ukrayna",
   "poster": "ist-olga-gedola-afis.png",
-  "order": 37,
-  "bio_fr": "",
-  "bio_tr": "",
+  "bio_fr": "Olga Gedola est une artiste ukrainienne autodidacte qui vit et travaille actuellement à Ankara, en Turquie. Spécialisée dans les sculptures Pop Art et les créations figuratives, elle développe un langage artistique singulier à travers des formes audacieuses, des personnages expressifs et des éléments visuels vibrants.\n\nSa pratique sculpturale associe l'esthétique Pop Art contemporaine à des interprétations ludiques de la nature et de figures emblématiques, créant des objets distinctifs qui célèbrent l'individualité, la force et l'expression artistique.\n\nUne collision audacieuse entre la nature sauvage et l'art.\n\nCette collection célèbre la puissance primitive, l'expression vibrante et une élégance assumée. Chaque pièce est une icône sculptée — indomptée et irrésistiblement unique.",
+  "bio_tr": "Olga Gedola, halen Türkiye'nin Ankara kentinde yaşayan ve üreten Ukraynalı otodidakt sanatçıdır. Pop Art heykeller ve figüratif üretimler alanında uzmanlaşan sanatçı; cesur formlar, ifadeli karakterler ve canlı görsel unsurlar aracılığıyla kendine özgü bir sanatsal dil geliştirir.\n\nHeykel pratiği, çağdaş Pop Art estetiğini doğanın ve ikonik figürlerin oyunbaz yorumlarıyla birleştirerek bireyselliği, gücü ve sanatsal ifadeyi kutlayan özgün nesneler ortaya koyar.\n\nYaban doğası ile sanatın cesur bir buluşması.\n\nBu koleksiyon ilkel gücü, canlı ifadeyi ve ödünsüz zarafeti kutlar. Her parça yontulmuş bir ikon; evcilleştirilmemiş ve karşı konulmaz biçimde benzersizdir.",
   "manifesto_fr": "",
   "manifesto_tr": "",
-  "works": []
+  "works": [
+    {
+      "slug": "petrykivka-icons-find-a-parrot",
+      "title": "Petrykivka Icons Collection – Find a Parrot",
+      "title_tr": "Petrykivka Icons Collection – Find a Parrot",
+      "year": "2026",
+      "medium": "Sculpture en fibre de polyester",
+      "medium_tr": "Heykel, polyester fiber",
+      "dimensions": "20 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-olga-gedola-01.jpeg"
+    },
+    {
+      "slug": "petrykivka-icons-soft-power",
+      "title": "Petrykivka Icons Collection – Soft Power",
+      "title_tr": "Petrykivka Icons Collection – Soft Power",
+      "year": "2026",
+      "medium": "Sculpture en fibre de polyester",
+      "medium_tr": "Heykel, polyester fiber",
+      "dimensions": "20 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-olga-gedola-02.jpeg"
+    },
+    {
+      "slug": "petrykivka-icons-boss-of-the-wild",
+      "title": "Petrykivka Icons Collection – Boss of the Wild",
+      "title_tr": "Petrykivka Icons Collection – Boss of the Wild",
+      "year": "2026",
+      "medium": "Sculpture en fibre de polyester",
+      "medium_tr": "Heykel, polyester fiber",
+      "dimensions": "20 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-olga-gedola-03.jpeg"
+    },
+    {
+      "slug": "petrykivka-icons-beastique",
+      "title": "Petrykivka Icons Collection – Beastique",
+      "title_tr": "Petrykivka Icons Collection – Beastique",
+      "year": "2026",
+      "medium": "Sculpture en fibre de polyester",
+      "medium_tr": "Heykel, polyester fiber",
+      "dimensions": "20 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-olga-gedola-04.jpeg"
+    },
+    {
+      "slug": "petrykivka-icons-urban-savage",
+      "title": "Petrykivka Icons Collection – Urban Savage",
+      "title_tr": "Petrykivka Icons Collection – Urban Savage",
+      "year": "2026",
+      "medium": "Sculpture en fibre de polyester",
+      "medium_tr": "Heykel, polyester fiber",
+      "dimensions": "20 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-olga-gedola-05.jpeg"
+    }
+  ]
 }
