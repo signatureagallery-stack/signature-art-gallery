@@ -3,10 +3,54 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "ugur-akin-afis.png",
-  "order": 8,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "Uğur Akın, sanat eğitimine Eskişehir Anadolu Güzel Sanatlar Lisesi’nde başlamış ve 2008 yılında Anadolu Üniversitesi Eğitim Fakültesi Resim-İş Öğretmenliği Bölümü’nden mezun olmuştur. Öğrencilik yıllarında çeşitli resim ve fotoğraf karma sergilerine katılmış; 2007 yılında Kütahya’da düzenlenen Ahmet Yakupoğlu Resim Yarışması ile Ankara’daki Art Forum Ankara 3. Resim Yarışması’nda eserleri sergilenmiştir. 2013 ve 2014 yıllarında Artpark Gallery’de ilk iki kişisel resim sergisini gerçekleştirmiştir. Uluslararası alanda Saatchi Art aracılığıyla ABD’deki koleksiyonerlere ulaşan sanatçı, 2017 yılında resim tekniğini geliştirerek Untitled adlı serisiyle çalışmalarını sürdürmüştür. Farklı sanat fuarları ve çalıştaylara da katılan sanatçı; 2019 yılında Çayyolu Rotary Kulübü Resim Yarışması’nda mansiyon, 2021 yılında Eskişehir Sanat Derneği Sanat Ödülleri’nde Resim Ödülü ve 2022 yılında Lüleburgaz Belediyesi tarafından Göç temasıyla düzenlenen Ulusal Resim Yarışması’nda ikincilik ödülü almıştır. 2017-2025 yılları arasında çeşitli ulusal resim yarışmalarında eserleri sergilenmiştir. Eserleri ayrıca Isparta’daki Prof. Dr. Turan Yazgan Etnografya Müzesi ve Ankara’daki Gazi Üniversitesi Resim ve Heykel Müzesi Koleksiyonu’nda yer almaktadır.",
+  "bio_fr": "Uğur Akın a débuté sa formation artistique au lycée des beaux-arts d'Anadolu à Eskişehir et a obtenu en 2008 son diplôme au département d'enseignement des arts plastiques (Resim-İş Öğretmenliği) de la faculté d'éducation de l'université d'Anadolu. Durant ses études, il a participé à diverses expositions collectives de peinture et de photographie ; en 2007, ses œuvres ont été exposées au concours de peinture Ahmet Yakupoğlu à Kütahya ainsi qu'au 3e concours de peinture Art Forum Ankara. En 2013 et 2014, il a présenté ses deux premières expositions personnelles de peinture à l'Artpark Gallery. Ayant rejoint des collectionneurs aux États-Unis à l'international via Saatchi Art, il a fait évoluer sa technique picturale en 2017 en poursuivant son travail avec la série intitulée Untitled. Participant également à diverses foires d'art et ateliers, il a reçu une mention honorable au concours de peinture du Rotary Club de Çayyolu en 2019, le prix de peinture aux prix d'art de l'association d'art d'Eskişehir en 2021 et le deuxième prix au concours national de peinture sur le thème de la migration organisé par la municipalité de Lüleburgaz en 2022. Entre 2017 et 2025, ses œuvres ont été exposées dans plusieurs concours nationaux de peinture. Ses créations figurent également au musée ethnographique Prof. Dr. Turan Yazgan à Isparta et dans la collection du musée de peinture et de sculpture de l'université Gazi à Ankara.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "untitled-no-128",
+      "title": "Untitled no 128",
+      "title_tr": "Untitled no 128",
+      "year": "2022",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzerine akrilik boya",
+      "dimensions": "100 x 120 x 4 cm",
+      "price": "50.000 TL",
+      "image": "ist-ugur-akin-01.jpeg"
+    },
+    {
+      "slug": "untitled-no-175",
+      "title": "Untitled no 175",
+      "title_tr": "Untitled no 175",
+      "year": "2024",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzerine akrilik boya",
+      "dimensions": "120 x 100 x 4,3 cm",
+      "price": "50.000 TL",
+      "image": "ist-ugur-akin-02.jpeg"
+    },
+    {
+      "slug": "untitled-no-255",
+      "title": "Untitled no 255",
+      "title_tr": "Untitled no 255",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzerine akrilik boya",
+      "dimensions": "110 x 100 x 3 cm",
+      "price": "48.000 TL",
+      "image": "ist-ugur-akin-03.jpeg"
+    },
+    {
+      "slug": "bahar-5",
+      "title": "Bahar 5",
+      "title_tr": "Bahar 5",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzerine akrilik boya",
+      "dimensions": "90 x 100 x 4 cm",
+      "price": "46.000 TL",
+      "image": "ist-ugur-akin-04.jpeg"
+    }
+  ]
 }
