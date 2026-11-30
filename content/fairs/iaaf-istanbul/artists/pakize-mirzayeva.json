@@ -1,0 +1,56 @@
+{
+  "name": "Pakize Mirzayeva",
+  "country": "Azerbaïdjan",
+  "country_tr": "Azerbaycan",
+  "poster": "pakize-mirzayeva-afis.png",
+  "bio_tr": "Pakize Mirzayeva, Azerbaycan doğumlu, çalışmalarını Antalya'da sürdüren bir ressamdır. Yağlı boya eserlerinde gerçekçilik ve masalsı anlatımı bir araya getirir. Çeşitli sergi ve sanat etkinliklerine katılmış, eserleri yurt içinde ve birçok farklı ülkede sanatseverlerle buluşmuştur. Eserlerinde hayal gücünü, duyguları ve kendine özgü renk dünyasını yansıtır.",
+  "bio_fr": "Née en Azerbaïdjan, Pakize Mirzayeva est une artiste peintre qui poursuit ses créations à Antalya. Dans ses peintures à l'huile, elle conjugue le réalisme et une narration féerique. Elle a participé à diverses expositions et manifestations artistiques, et ses œuvres ont rencontré les amateurs d'art en Turquie ainsi que dans de nombreux autres pays. À travers ses tableaux, elle reflète son imagination, ses émotions et un univers chromatique qui lui est propre.",
+  "manifesto_tr": "",
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "sonbaharda-huzur",
+      "title": "Sérénité en automne",
+      "title_tr": "Sonbaharda Huzur",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "100 x 100 cm",
+      "price": "80.000 TL",
+      "image": "ist-pakize-mirzayeva-01.jpeg"
+    },
+    {
+      "slug": "ask-mevsimi",
+      "title": "Saison de l'amour",
+      "title_tr": "Aşk Mevsimi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "70 x 100 cm",
+      "price": "65.000 TL",
+      "image": "ist-pakize-mirzayeva-02.jpeg"
+    },
+    {
+      "slug": "gokyuzune-yolculuk",
+      "title": "Voyage vers le ciel",
+      "title_tr": "Gökyüzüne Yolculuk",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "60 x 80 cm",
+      "price": "55.000 TL",
+      "image": "ist-pakize-mirzayeva-03.jpeg"
+    },
+    {
+      "slug": "nar-mevsimi",
+      "title": "Saison des grenades",
+      "title_tr": "Nar Mevsimi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "25 x 35 cm",
+      "price": "10.000 TL",
+      "image": "ist-pakize-mirzayeva-04.jpeg"
+    }
+  ]
+}
