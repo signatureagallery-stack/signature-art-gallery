@@ -11,6 +11,7 @@
   "manifesto_tr": "Benim için resim son derece kişisel bir alan. Hayatımızı şekillendiren o gelip geçici anların ve izlenimlerin ayrıntılarında teselli bulmanın bir yolu. Sevgi ve kayıp kendi izlerini bırakır; sanatım da bu duyguları keşfettiğim bir tuvaller bütününe dönüşür ve belleğin görünmez yankılarını somut bir şeye dönüştürür. Her fırça darbesi, doku ve renk; büyümenin, dönüşümün ve direncin bir ifadesidir.\n\nSanatım, dünyadaki güzelliği içimizde taşırken kendimizden de izler bırakarak dünyada nasıl var olduğumuzu yansıtır. Her şehir manzarasında yalnızca bir görünüm resmetmiyor; beni biçimlendiren bir anı, bir aşkı, bir kaybı, bir hatırayı tutuyorum. Eserlerim aracılığıyla, sanatın bana sunduğu o kucaklayıcı alan içinde başkalarının da kendi anılarını ve deneyimlerinin yansımasını bulabilmesini umuyorum.",
   "works": [
     {
+      "slug": "londons-modern-jewel",
       "title": "London’s Modern Jewel",
       "title_tr": "London’s Modern Jewel",
       "year": "2025",
@@ -21,6 +22,7 @@
       "image": "ist-sebnem-gencer-01.jpeg"
     },
     {
+      "slug": "colosseum-dreams",
       "title": "Colosseum Dreams",
       "title_tr": "Colosseum Dreams",
       "year": "2025",
@@ -31,6 +33,7 @@
       "image": "ist-sebnem-gencer-02.jpeg"
     },
     {
+      "slug": "romes-wishing-stream",
       "title": "Rome’s Wishing Stream",
       "title_tr": "Rome’s Wishing Stream",
       "year": "2025",
@@ -41,6 +44,7 @@
       "image": "ist-sebnem-gencer-03.jpeg"
     },
     {
+      "slug": "cappadocian-dawn",
       "title": "Cappadocian Dawn",
       "title_tr": "Cappadocian Dawn",
       "year": "2025",
@@ -51,6 +55,7 @@
       "image": "ist-sebnem-gencer-04.jpeg"
     },
     {
+      "slug": "imperial-silhouettes",
       "title": "Imperial Silhouettes",
       "title_tr": "Imperial Silhouettes",
       "year": "2025",
@@ -61,6 +66,7 @@
       "image": "ist-sebnem-gencer-05.jpeg"
     },
     {
+      "slug": "dome-of-dreams",
       "title": "Dome of Dreams",
       "title_tr": "Dome of Dreams",
       "year": "2025",
@@ -71,6 +77,7 @@
       "image": "ist-sebnem-gencer-06.jpeg"
     },
     {
+      "slug": "prayers-by-the-water",
       "title": "Prayers by the Water",
       "title_tr": "Prayers by the Water",
       "year": "2025",
@@ -81,6 +88,7 @@
       "image": "ist-sebnem-gencer-07.jpeg"
     },
     {
+      "slug": "timeless-ramparts",
       "title": "Timeless Ramparts",
       "title_tr": "Timeless Ramparts",
       "year": "2025",
@@ -91,6 +99,7 @@
       "image": "ist-sebnem-gencer-08.jpeg"
     },
     {
+      "slug": "guardian-of-time",
       "title": "Guardian of Time",
       "title_tr": "Guardian of Time",
       "year": "2025",
@@ -101,6 +110,7 @@
       "image": "ist-sebnem-gencer-09.jpeg"
     },
     {
+      "slug": "whispers-of-gaudi",
       "title": "Whispers of Gaudí",
       "title_tr": "Whispers of Gaudí",
       "year": "2025",
