@@ -3,10 +3,65 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "necla-bicer-afis.png",
-  "order": 15,
-  "bio_fr": "",
   "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_fr": "",
+  "manifesto_tr": "SAYE ART GALLERY — Doğadan ilham, yaşam alanlarınıza sanatla dokunur.\n\nBloom & Wings – No: 2 (Bloom & Wings Watercolor Collection)\nDoğanın zarafetinden ilham alan eser, gülün katmanlı dokusunu kelebek ve yusufçuğun özgür ruhuyla buluşturuyor. Mercan ve pembe tonlarının derin yeşiller ve altın renkli detaylarla oluşturduğu kontrast, esere güçlü ve zamansız bir estetik kazandırıyor.\n\nPeony Harmony (Watercolor Collection — İkili eser seti / Diptik)\nŞakayık çiçeklerinin zarafetinden ilham alan Peony Harmony, doğanın romantik ve zamansız güzelliğini yansıtıyor. Mercan, pembe ve bordo tonlarının doğal yeşillerle buluştuğu ikili kompozisyon, suluboyanın şeffaf ve akışkan dokusuyla bütünleşerek yaşam alanlarına sıcaklık, huzur ve zarafet katıyor.\n\nSaklı Bahçe (Watercolor Collection)\nDoğanın saklı güzelliklerinden ilham alan Saklı Bahçe, çiçeklerin büyüleyici dünyasını güçlü renk geçişleri ve zengin bir kompozisyonla yansıtıyor. Bordo, fuşya ve mercan tonlarının derin yeşiller ve altın renkli detaylarla buluşması, esere hem romantik hem de etkileyici bir karakter kazandırıyor. Suluboyanın özgün dokusu ve renklerin enerjisiyle yaşam alanlarına derinlik, zarafet ve zamansız bir estetik katıyor.\n\nBloom & Wings – No: 1 (Bloom & Wings Watercolor Collection)\nDoğanın zarafeti ile özgürlüğün buluşmasını simgeleyen Bloom & Wings No: 1, çiçeğin büyüleyici güzelliğini kanatlarını açmış bir kuş figürüyle bütünleştiriyor. Mercan, şeftali ve kırmızı tonlarının derin lacivert, turkuaz ve altın renkli geçişlerle oluşturduğu güçlü kontrast, esere dinamik ve etkileyici bir karakter kazandırıyor. Yaşamın, özgürlüğün ve yeniden doğuşun izlerini taşıyan eser, yaşam alanlarına sanatsal derinlik ve zamansız bir zarafet katıyor.\n\nCrimson Symphony – No: 3 (Bloom & Wings Watercolor Collection)\nKırmızının tutkusu, renklerin özgür dansı ve altın detayların zarafeti… Bloom & Wings koleksiyonunun üçüncü eseri olan Crimson Symphony – No: 3, doğanın büyüleyici renklerinden ve yusufçuğun simgelediği özgürlükten ilham alıyor. Yoğun kırmızı tonlarının turkuaz, mor ve turuncuyla oluşturduğu güçlü kontrast, altın detaylarla bütünleşerek esere ihtişamlı ve etkileyici bir karakter kazandırıyor. Tutkunun, özgürlüğün ve yaşam enerjisinin sanatsal bir ifadesi olan eser, bulunduğu mekâna güçlü bir kimlik ve zamansız bir zarafet katıyor.",
+  "manifesto_fr": "SAYE ART GALLERY — L'inspiration de la nature touche vos espaces de vie par l'art.\n\nBloom & Wings – No: 2 (Bloom & Wings Watercolor Collection)\nInspirée par l'élégance de la nature, l'œuvre associe la texture superposée de la rose à l'esprit libre du papillon et de la libellule. Le contraste formé par les nuances corail et rose avec des verts profonds et des détails dorés confère à l'œuvre une esthétique forte et intemporelle.\n\nPeony Harmony (Watercolor Collection — Ensemble de deux œuvres / Diptyque)\nInspiré par la grâce des pivoines, Peony Harmony reflète la beauté romantique et intemporelle de la nature. Cette composition en duo où les tons corail, rose et bordeaux rencontrent les verts naturels s'allie à la texture transparente et fluide de l'aquarelle pour apporter chaleur, sérénité et élégance aux espaces de vie.\n\nSaklı Bahçe (Watercolor Collection)\nInspiré par les beautés cachées de la nature, Saklı Bahçe traduit l'univers fascinant des fleurs à travers de puissants dégradés et une composition riche. L'alliance des tons bordeaux, fushia et corail avec des verts profonds et des touches dorées donne à l'œuvre un caractère à la fois romantique et saisissant, ajoutant profondeur, élégance et esthétique intemporelle grâce à la texture singulière de l'aquarelle et à l'énergie des couleurs.\n\nBloom & Wings – No: 1 (Bloom & Wings Watercolor Collection)\nSymbole de la rencontre entre la grâce de la nature et la liberté, Bloom & Wings No: 1 réunit la beauté captivante de la fleur et la figure d'un oiseau aux ailes déployées. Le fort contraste créé par les teintes corail, pêche et rouge avec des transitions bleu marine profond, turquoise et or confère à l'œuvre un caractère dynamique et expressif, porteur de vie, de liberté et de renaissance.\n\nCrimson Symphony – No: 3 (Bloom & Wings Watercolor Collection)\nLa passion du rouge, la danse libre des couleurs et l'élégance des détails dorés… Troisième pièce de la collection Bloom & Wings, Crimson Symphony – No: 3 s'inspire des couleurs envoûtantes de la nature et de la liberté symbolisée par la libellule. Le contraste marqué des rouges intenses avec le turquoise, le violet et l'orange, rehaussé de détails dorés, lui donne une présence éclatante et une identité affirmée.",
+  "works": [
+    {
+      "slug": "bloom-and-wings-no-2",
+      "title": "Bloom & Wings – No: 2",
+      "title_tr": "Bloom & Wings – No: 2",
+      "year": "2026",
+      "medium": "Aquarelle",
+      "medium_tr": "Suluboya",
+      "dimensions": "56 x 76 cm",
+      "price": "60.000 TL",
+      "image": "ist-necla-bicer-01.jpeg"
+    },
+    {
+      "slug": "peony-harmony",
+      "title": "Peony Harmony",
+      "title_tr": "Peony Harmony",
+      "year": "2026",
+      "medium": "Aquarelle (diptyque)",
+      "medium_tr": "Suluboya (ikili eser seti / diptik)",
+      "dimensions": "35 x 50 cm (chaque œuvre)",
+      "price": "35.000 TL",
+      "image": "ist-necla-bicer-02.jpeg"
+    },
+    {
+      "slug": "sakli-bahce",
+      "title": "Saklı Bahçe",
+      "title_tr": "Saklı Bahçe",
+      "year": "2026",
+      "medium": "Aquarelle",
+      "medium_tr": "Suluboya",
+      "dimensions": "70 x 100 cm",
+      "price": "75.000 TL",
+      "image": "ist-necla-bicer-03.jpeg"
+    },
+    {
+      "slug": "bloom-and-wings-no-1",
+      "title": "Bloom & Wings – No: 1",
+      "title_tr": "Bloom & Wings – No: 1",
+      "year": "2026",
+      "medium": "Aquarelle",
+      "medium_tr": "Suluboya",
+      "dimensions": "76 x 70 cm",
+      "price": "65.000 TL",
+      "image": "ist-necla-bicer-04.jpeg"
+    },
+    {
+      "slug": "crimson-symphony-no-3",
+      "title": "Crimson Symphony – No: 3",
+      "title_tr": "Crimson Symphony – No: 3",
+      "year": "2026",
+      "medium": "Aquarelle enrichie de détails dorés",
+      "medium_tr": "Altın detaylarla zenginleştirilmiş suluboya",
+      "dimensions": "76 x 70 cm",
+      "price": "65.000 TL",
+      "image": "ist-necla-bicer-05.jpeg"
+    }
+  ]
 }
