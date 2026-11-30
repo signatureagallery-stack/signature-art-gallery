@@ -2,11 +2,11 @@
   "name": "Zülal Karslı",
   "country": "Turquie",
   "country_tr": "Türkiye",
-  "poster": "zulal-karsli-afis.png",
+  "poster": "ist-zulal-karsli-afis.png",
   "bio_tr": "1978 yılında Ankara’da doğdu. İlk, orta ve lise eğitimini Ankara’da tamamladı. 1998–2001 yılları arasında Ankara’da Denge Animasyon Şirketi’nde çizgi film çizeri olarak çalıştı. 2003 yılına kadar çeşitli yayınevlerinde görev aldı.\n\n2007 yılında Bolu Abant İzzet Baysal Üniversitesi Güzel Sanatlar Eğitim Fakültesi’nden mezun oldu. Aynı yıl Millî Eğitim Bakanlığı bünyesinde Görsel Sanatlar öğretmeni olarak göreve başladı ve çalışmalarını eğitim ile sanat üretimini birlikte sürdürerek devam ettirmektedir.\n\nResimlerinde insanın iç dünyası, hafıza ve varoluş katmanları üzerine yoğunlaşır. Figür, renk ve katmanlı yüzeyler aracılığıyla görünür olan ile görünmeyen arasındaki ilişkiyi araştırır.\n\nEğitim\nBolu Abant İzzet Baysal Üniversitesi Güzel Sanatlar Eğitim Fakültesi — 2007\nSeramik Eğitimi — 2019–2020\nSanat Terapisi — 2022\n\nDeneyim ve Çalışmalar\nDenge Animasyon Çizgi Film Şirketi — 1998–2001\nPasifik Yayınevi / Boyut Yayınevi — 2001–2003\nMEB Görsel Sanatlar Öğretmenliği — 2008–\n2014 — Eğitim-Sen “Kadına Şiddet” konulu kişisel sergi\n2019–2020 — 46’lık Fikir, Sanat, Edebiyat, Psikoloji Dergisi’nde çizimleri yayımlandı\n2025 — İsmet Kanber’in Şehirden İçeri adlı kitabının resimlemesi",
   "bio_fr": "Née en 1978 à Ankara, où elle a suivi ses études primaires, secondaires et lycéennes. De 1998 à 2001, elle a travaillé comme dessinatrice de dessins animés chez Denge Animasyon à Ankara, puis a collaboré avec plusieurs maisons d'édition jusqu'en 2003.\n\nEn 2007, elle est diplômée de la faculté d'éducation aux beaux-arts de l'université Abant İzzet Baysal de Bolu. La même année, elle devient professeure d'arts visuels au sein du ministère de l'Éducation nationale (MEB) et poursuit conjointement l'enseignement et la création artistique.\n\nDans sa peinture, elle se concentre sur le monde intérieur de l'être humain, la mémoire et les strates de l'existence, explorant à travers la figure, la couleur et les surfaces superposées le lien entre le visible et l'invisible.\n\nFormation\nUniversité Abant İzzet Baysal de Bolu, Faculté d'éducation aux beaux-arts — 2007\nFormation céramique — 2019–2020\nArt-thérapie — 2022\n\nParcours et réalisations\nDenge Animasyon (dessin animé) — 1998–2001\nMaisons d'édition Pasifik / Boyut — 2001–2003\nEnseignante d'arts visuels au MEB — 2008–\n2014 — Exposition personnelle sur le thème « Violence à l'égard des femmes » (Eğitim-Sen)\n2019–2020 — Publications de dessins dans la revue 46’lık (idée, art, littérature, psychologie)\n2025 — Illustration du livre Şehirden İçeri d'İsmet Kanber",
-  "manifesto_tr": "",
-  "manifesto_fr": "",
+  "manifesto_tr": "Ağaçlı olan için metamorfoz (Ben değişiyorum)\nBedenin üstündeki dallar düşünce ve bilinç hali dönüşüm izleri, bedeni sarmalayan dallar insan ile doğanın birbirine geçmesi ve en son ayakların köke dönüşmesi, insanın başka bir varoluş biçimine geçmesi. Değişim, dönüşüm, metamorfoz.",
+  "manifesto_fr": "Métamorphose pour l'œuvre à l'arbre (Je change)\nLes branches au-dessus du corps sont les traces de transformation de la pensée et de l'état de conscience, les branches qui entourent le corps traduisent l'interpénétration de l'humain et de la nature, et enfin les pieds qui deviennent racines marquent le passage de l'humain vers une autre forme d'existence. Changement, transformation, métamorphose.",
   "works": [
     {
       "slug": "kimlikler-3",
@@ -17,7 +17,9 @@
       "medium_tr": "Tuval üzeri yağlı boya",
       "dimensions": "100 x 80 cm",
       "price": "80.000 TL",
-      "image": "ist-zulal-karsli-01.jpeg"
+      "image": "ist-zulal-karsli-01.jpeg",
+      "manifesto_tr": "Kadın, yaşamı boyunca kendisine biçilen, öğretilen, beklenen ve zamanla içselleştirilen kimliklerin arasında kendi özünü arar. Birbirinin içinden beliren yüzler, yalnızca farklı benlikleri değil; toplumsal kabullerin, geçmişin, hafızanın ve görünmez yüklerin iç içe geçtiği bir varoluş alanını temsil eder. Bu çoğalan kimlikler arasında gerçek benliğin sınırları bulanıklaşırken, arayış bir başkasına dönüşmekten çok, kendine ait olmayanı fark edip ayırma çabasına dönüşür. Figürlerin iç içe geçişi, kimliğin sabit ve tekil olmadığını, ancak bütün bu katmanların arasında kişinin kendi özüne ulaşma ihtimalini de taşır. Kadının kendisine yüklenen kimliklerin ötesinde, kendi varlığını yeniden tanımlama ve kendine dönme arayışının görünür hali.",
+      "manifesto": "Tout au long de sa vie, la femme cherche son essence profonde parmi les identités qui lui sont assignées, enseignées, attendues et qu'elle finit par intérioriser. Les visages qui émergent les uns des autres ne représentent pas seulement des soi différents, mais un espace d'existence où s'entrelacent conventions sociales, passé, mémoire et fardeaux invisibles. Tandis que les frontières du moi véritable se brouillent au milieu de ces identités multiples, la quête devient moins le fait de se transformer en un autre que l'effort de reconnaître et de distinguer ce qui ne nous appartient pas. L'imbrication des figures montre que l'identité n'est ni fixe ni unique, tout en portant la possibilité d'atteindre son essence à travers toutes ces strates : l'expression visible de la quête d'une femme qui redéfinit son existence et revient à elle-même au-delà des identités imposées."
     },
     {
       "slug": "kimlikler-4",
@@ -28,7 +30,9 @@
       "medium_tr": "Tuval üzeri yağlı boya",
       "dimensions": "100 x 80 cm",
       "price": "80.000 TL",
-      "image": "ist-zulal-karsli-02.jpeg"
+      "image": "ist-zulal-karsli-02.jpeg",
+      "manifesto_tr": "Kadın, yaşamı boyunca kendisine biçilen, öğretilen, beklenen ve zamanla içselleştirilen kimliklerin arasında kendi özünü arar. Birbirinin içinden beliren yüzler, yalnızca farklı benlikleri değil; toplumsal kabullerin, geçmişin, hafızanın ve görünmez yüklerin iç içe geçtiği bir varoluş alanını temsil eder. Bu çoğalan kimlikler arasında gerçek benliğin sınırları bulanıklaşırken, arayış bir başkasına dönüşmekten çok, kendine ait olmayanı fark edip ayırma çabasına dönüşür. Figürlerin iç içe geçişi, kimliğin sabit ve tekil olmadığını, ancak bütün bu katmanların arasında kişinin kendi özüne ulaşma ihtimalini de taşır. Kadının kendisine yüklenen kimliklerin ötesinde, kendi varlığını yeniden tanımlama ve kendine dönme arayışının görünür hali.",
+      "manifesto": "Tout au long de sa vie, la femme cherche son essence profonde parmi les identités qui lui sont assignées, enseignées, attendues et qu'elle finit par intérioriser. Les visages qui émergent les uns des autres ne représentent pas seulement des soi différents, mais un espace d'existence où s'entrelacent conventions sociales, passé, mémoire et fardeaux invisibles. Tandis que les frontières du moi véritable se brouillent au milieu de ces identités multiples, la quête devient moins le fait de se transformer en un autre que l'effort de reconnaître et de distinguer ce qui ne nous appartient pas. L'imbrication des figures montre que l'identité n'est ni fixe ni unique, tout en portant la possibilité d'atteindre son essence à travers toutes ces strates : l'expression visible de la quête d'une femme qui redéfinit son existence et revient à elle-même au-delà des identités imposées."
     },
     {
       "slug": "esik-3",
@@ -39,7 +43,9 @@
       "medium_tr": "Tuval üzeri yağlı boya",
       "dimensions": "60 x 60 cm",
       "price": "60.000 TL",
-      "image": "ist-zulal-karsli-03.jpeg"
+      "image": "ist-zulal-karsli-03.jpeg",
+      "manifesto_tr": "Eşik, insanın kendi iç dünyası ile dışarıdan biçimlendirilmiş varoluşu arasında durduğu o görünmez sınırı temsil eder. Merkezdeki figür, çevresini saran organik formlar içinde yalnızca korunmayı değil, dönüşümün ve yeniden doğuşun olasılığını da taşır. Sarmallar, içe doğru çekilmenin, birikmiş deneyimlerin ve kendine ulaşmak için kat edilen yolların sembolü olarak belirir. Bu alan, ne bütünüyle geçmişe ne de henüz adım atılmamış geleceğe aittir; değişimin gerçekleşmek üzere olduğu bir ara mekândır. Eşik, insanın kendine doğru attığı adımın aynı zamanda yeni bir varoluşa açılabileceğini hatırlatır. «Kapı açılır eşikten geçersin. Meğer eşik senin eşiğinmiş.»",
+      "manifesto": "Le seuil représente cette frontière invisible où l'être humain se tient entre son monde intérieur et son existence façonnée de l'extérieur. Au milieu des formes organiques qui l'entourent, la figure centrale ne porte pas seulement un besoin de protection, mais aussi la possibilité de la transformation et de la renaissance. Les spirales apparaissent comme le symbole du repli intérieur, des expériences accumulées et des chemins parcourus pour se retrouver. Cet espace n'appartient ni tout à fait au passé ni à un avenir encore intact : c'est un lieu intermédiaire où le changement est sur le point de s'accomplir. Le seuil rappelle que le pas fait vers soi peut aussi ouvrir sur une existence nouvelle. « La porte s'ouvre, tu franchis le seuil. Il s'avère que le seuil était le tien. »"
     },
     {
       "slug": "metamorfoz-5",
@@ -50,7 +56,9 @@
       "medium_tr": "Tuval üzeri yağlı boya",
       "dimensions": "100 x 60 cm",
       "price": "70.000 TL",
-      "image": "ist-zulal-karsli-04.jpeg"
+      "image": "ist-zulal-karsli-04.jpeg",
+      "manifesto_tr": "Ağaçlı olan için metamorfoz (Ben değişiyorum). Bedenin üstündeki dallar düşünce ve bilinç hali dönüşüm izleri, bedeni sarmalayan dallar insan ile doğanın birbirine geçmesi ve en son ayakların köke dönüşmesi, insanın başka bir varoluş biçimine geçmesi. Değişim, dönüşüm, metamorfoz.",
+      "manifesto": "Métamorphose pour l'œuvre à l'arbre (Je change). Les branches au-dessus du corps sont les traces de transformation de la pensée et de l'état de conscience, les branches qui entourent le corps traduisent l'interpénétration de l'humain et de la nature, et enfin les pieds qui deviennent racines marquent le passage de l'humain vers une autre forme d'existence. Changement, transformation, métamorphose."
     },
     {
       "slug": "metamorfoz-6",
@@ -61,7 +69,9 @@
       "medium_tr": "Tuval üzeri yağlı boya",
       "dimensions": "60 x 60 cm",
       "price": "60.000 TL",
-      "image": "ist-zulal-karsli-05.jpeg"
+      "image": "ist-zulal-karsli-05.jpeg",
+      "manifesto_tr": "Ağaçlı olan için metamorfoz (Ben değişiyorum). Bedenin üstündeki dallar düşünce ve bilinç hali dönüşüm izleri, bedeni sarmalayan dallar insan ile doğanın birbirine geçmesi ve en son ayakların köke dönüşmesi, insanın başka bir varoluş biçimine geçmesi. Değişim, dönüşüm, metamorfoz.",
+      "manifesto": "Métamorphose pour l'œuvre à l'arbre (Je change). Les branches au-dessus du corps sont les traces de transformation de la pensée et de l'état de conscience, les branches qui entourent le corps traduisent l'interpénétration de l'humain et de la nature, et enfin les pieds qui deviennent racines marquent le passage de l'humain vers une autre forme d'existence. Changement, transformation, métamorphose."
     }
   ]
 }
