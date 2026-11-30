@@ -3,10 +3,54 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "arlet-turkmen-afis.png",
-  "order": 39,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_tr": "Trakya Üniversitesi Cam ve Seramik Bölümü'nden mezun oldu. Çalışmaları beden, mekân, doğa ve kadınlık kavramlarına odaklanmaktadır. Sanat pratiği, elle şekillendirme teknikleri aracılığıyla bedenin bir bellek alanı olarak ele alınmasını ve mekânsal-maddesel ilişkilerinin araştırılmasını temel alır. Üretimlerinde form, yalnızca fiziksel bir yapı değil; kavramsal ve deneyimsel bir taşıyıcı olarak konumlanır. Şimdiye kadar pek çok karma ve grup sergisi ile uluslararası sergide yer aldı.",
+  "bio_fr": "Diplômée du département du verre et de la céramique de l'université de Trakya, elle consacre son travail aux notions de corps, d'espace, de nature et de féminité. Sa pratique artistique repose sur l'exploration du corps comme espace de mémoire à travers des techniques de façonnage manuel et sur l'étude de ses relations spatiales et matérielles. Dans ses créations, la forme n'est pas seulement une structure physique, mais un vecteur conceptuel et expérientiel. Elle a participé à de nombreuses expositions collectives, de groupe et internationales.",
+  "manifesto_tr": "Altın Elma\nBu eser, Japon Kintsugi felsefesinden ilham alarak kırılmanın ve onarımın estetik değerini vurgular. Kintsugi tekniğinde kırıklar gizlenmez, aksine altın tonlarıyla görünür kılınarak eserin hikâyesinin bir parçası haline getirilir. Elma formu, doğanın döngüsünü, yenilenmeyi ve kusurların güzelliğini temsil eder. Parlak kırmızı yüzey üzerindeki altın damarlar, kırılmanın bir son değil dönüşümün başlangıcı olduğunu hatırlatır.\n\nLimon Çiçeği\nBu eser, doğanın canlılığından ve yenilenme döngüsünden ilham alarak yaşamın enerjisini ve doğayla kurduğumuz bağı simgeler. Parlak sarı yüzeyiyle güneşin sıcaklığını ve enerjisini yansıtan eser, beyaz çiçekleriyle başlangıcı ve yenilenmeyi, yeşil yapraklarıyla ise doğanın sürekliliğini temsil eder. Yüzey boyunca birbirine bağlanarak ilerleyen dallar, yaşamın görünmez bağlantılarını ve her şeyin birbiriyle olan ilişkisini anlatır. El işçiliğiyle şekillendirilen bu eser, doğanın kendine özgü güzelliğini seramik sanatının özgün dokusuyla bir araya getirir.\n\nPark Güell Rüyası\nBarselona'da bulunan Gaudi eserinden ilham alınarak yapılmıştır.\n\nYüzler\nBeden, mekân, doğa ve kadınlık kavramları ile formun kavramsal ve deneyimsel taşıyıcı olarak ele alındığı seramik çalışması.",
+  "manifesto_fr": "Pomme d'or\nInspirée de la philosophie japonaise du Kintsugi, cette œuvre souligne la valeur esthétique de la fracture et de la réparation. Dans la technique du Kintsugi, les fissures ne sont pas dissimulées, mais rendues visibles par des tonalités dorées afin d'intégrer l'histoire même de l'œuvre. La forme de la pomme symbolise le cycle de la nature, le renouveau et la beauté des imperfections. Les veines d'or sur la surface rouge brillante rappellent que la rupture n'est pas une fin, mais le début d'une transformation.\n\nFleur de citronnier\nS'inspirant de la vitalité de la nature et du cycle du renouveau, cette œuvre symbolise l'énergie de la vie et le lien qui nous unit au monde naturel. Reflétant la chaleur et l'énergie du soleil par sa surface jaune éclatant, elle évoque le commencement et le renouveau à travers ses fleurs blanches et la continuité de la nature par ses feuilles vertes. Les branches qui se rejoignent le long de la surface racontent les liens invisibles de la vie et l'interdépendance de toute chose. Façonnée à la main, cette pièce unit la beauté singulière de la nature à la texture propre de l'art céramique.\n\nRêve du parc Güell\nRéalisée en s'inspirant de l'œuvre de Gaudí située à Barcelone.\n\nVisages\nCréation en céramique explorant les notions de corps, d'espace, de nature et de féminité, où la forme agit comme un vecteur conceptuel et expérientiel.",
+  "works": [
+    {
+      "slug": "altin-elma",
+      "title": "Pomme d'or",
+      "title_tr": "Altın Elma",
+      "year": "2024",
+      "medium": "Céramique façonnée à la main, émail artistique et technique Kintsugi",
+      "medium_tr": "Seramik elle şekillendirme, artistik sır ve Kintsugi tekniği",
+      "dimensions": "33 x 45 cm",
+      "price": "1.600 Euro",
+      "image": "ist-arlet-turkmen-01.jpeg"
+    },
+    {
+      "slug": "limon-cicegi",
+      "title": "Lemon Blossom",
+      "title_tr": "Limon Çiçeği",
+      "year": "2025",
+      "medium": "Céramique façonnée à la main et technique Sculpture Painting",
+      "medium_tr": "Seramik elle şekillendirme ve Sculpture Painting tekniği",
+      "dimensions": "33 x 33 cm",
+      "price": "1.400 Euro",
+      "image": "ist-arlet-turkmen-02.jpeg"
+    },
+    {
+      "slug": "park-guell-ruyasi",
+      "title": "Park Güell Dream",
+      "title_tr": "Park Güell Rüyası",
+      "year": "2025",
+      "medium": "Façonnage manuel, émail importé et mosaïque",
+      "medium_tr": "Elle şekillendirme, ithal sır ve mozaik",
+      "dimensions": "40 x 50 cm",
+      "price": "1.650 Euro",
+      "image": "ist-arlet-turkmen-03.jpeg"
+    },
+    {
+      "slug": "yuzler",
+      "title": "Faces",
+      "title_tr": "Yüzler",
+      "year": "2025",
+      "medium": "Façonnage manuel et émail importé",
+      "medium_tr": "Elle şekillendirme ve ithal sır",
+      "dimensions": "20 x 30 cm",
+      "price": "30.000 TL",
+      "image": "ist-arlet-turkmen-04.jpeg"
+    }
+  ]
 }
