@@ -3,10 +3,87 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "selmani-baki-kocaispir-afis.png",
-  "order": 1,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "Kadirli doğumlu Selmani Baki Kocaisipir, ilk ve ortaöğrenimini Kadirli’de tamamladı. 2005-2009 yılları arasında Hatay Mustafa Kemal Üniversitesi Güzel Sanatlar Eğitimi Bölümü Resim-İş Öğretmenliği Programı’nda eğitim alarak mezun oldu. Mersin Üniversitesi Güzel Sanatlar Enstitüsü Resim Anasanat Dalı’nda yüksek lisans eğitimine devam etmektedir. Sanatsal çalışmalarının yanı sıra birçok sergi ve çalıştayda küratörlük üstlenmiş, ulusal ve uluslararası çok sayıda sanat etkinliğine katılmıştır. Dört ödülü bulunan sanatçının eserleri müzelerde ve çeşitli özel koleksiyonlarda yer almaktadır. Aynı zamanda Millî Eğitim Bakanlığı bünyesinde Görsel Sanatlar Öğretmeni olarak görev yapmakta ve çalışmalarını kişisel atölyesinde sürdürmektedir.",
+  "bio_fr": "Né à Kadirli, Selmani Baki Kocaispir a achevé sa scolarité primaire et secondaire à Kadirli. De 2005 à 2009, il s'est formé et a obtenu son diplôme au programme d'enseignement des arts plastiques (Resim-İş Öğretmenliği) du département d'éducation artistique de l'université Mustafa Kemal de Hatay. Il poursuit actuellement un master au département de peinture de l'institut des beaux-arts de l'université de Mersin. En parallèle de sa pratique artistique, il a assuré le commissariat de nombreuses expositions et ateliers et a participé à de nombreux événements artistiques nationaux et internationaux. Lauréat de quatre prix, ses œuvres figurent dans des musées et diverses collections privées. Il exerce également en tant que professeur d'arts visuels au sein du ministère de l'Éducation nationale et poursuit son travail dans son atelier personnel.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "zeytin-agac-serisi-50x50-40k",
+      "title": "Zeytin Ağaç Serisi",
+      "title_tr": "Zeytin Ağaç Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "50 x 50 cm",
+      "price": "40.000 TL",
+      "image": "ist-selmani-baki-kocaispir-01.jpeg"
+    },
+    {
+      "slug": "zeytin-agac-serisi-50x60-50k",
+      "title": "Zeytin Ağaç Serisi",
+      "title_tr": "Zeytin Ağaç Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "50 x 60 cm",
+      "price": "50.000 TL",
+      "image": "ist-selmani-baki-kocaispir-02.jpeg"
+    },
+    {
+      "slug": "zeytin-agac-serisi-70x80-70k",
+      "title": "Zeytin Ağaç Serisi",
+      "title_tr": "Zeytin Ağaç Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "70 x 80 cm",
+      "price": "70.000 TL",
+      "image": "ist-selmani-baki-kocaispir-03.jpeg"
+    },
+    {
+      "slug": "zeytin-agac-serisi-30x30-4-adet",
+      "title": "Zeytin Ağaç Serisi (4 adet)",
+      "title_tr": "Zeytin Ağaç Serisi (4 adet)",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "30 x 30 cm",
+      "price": "20.000 TL",
+      "image": "ist-selmani-baki-kocaispir-04.jpeg"
+    },
+    {
+      "slug": "zeytin-agac-serisi-20x20-4-adet",
+      "title": "Zeytin Ağaç Serisi (4 adet)",
+      "title_tr": "Zeytin Ağaç Serisi (4 adet)",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "20 x 20 cm",
+      "price": "15.000 TL",
+      "image": "ist-selmani-baki-kocaispir-05.jpeg"
+    },
+    {
+      "slug": "zeytin-agac-serisi-50x50-2-adet",
+      "title": "Zeytin Ağaç Serisi (2 adet)",
+      "title_tr": "Zeytin Ağaç Serisi (2 adet)",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "50 x 50 cm",
+      "price": "45.000 TL",
+      "image": "ist-selmani-baki-kocaispir-06.jpeg"
+    },
+    {
+      "slug": "zeytin-agac-serisi-40x40-4-adet",
+      "title": "Zeytin Ağaç Serisi (4 adet)",
+      "title_tr": "Zeytin Ağaç Serisi (4 adet)",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "40 x 40 cm",
+      "price": "35.000 TL",
+      "image": "ist-selmani-baki-kocaispir-07.jpeg"
+    }
+  ]
 }
