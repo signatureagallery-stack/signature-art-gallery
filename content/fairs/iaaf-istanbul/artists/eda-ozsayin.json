@@ -2,11 +2,22 @@
   "name": "Eda Özsayın",
   "country": "Turquie",
   "country_tr": "Türkiye",
-  "poster": "eda-ozsayin-afis.png",
-  "order": 12,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "poster": "ist-eda-ozsayin-afis.png",
+  "bio_tr": "Sürrealizm ve metamorfoz kavramlarını merkezine alan ressam ve çağdaş sanatçı Eda Özsayın, sanat üretimini doğa, renk, biçimlerin dönüşümü ve insanın iç dünyası üzerine şekillendirmektedir. Yağlı boya ve akrilik teknikleriyle çalışan sanatçı; sürrealizm, metamorfoz, kimlik, dönüşüm ve duygu kavramlarını eserlerinin temel ekseninde ele almaktadır.\n\nAdana doğumlu Özsayın’ın sanat yolculuğu, resmin yanı sıra tasarım alanındaki çalışmalarıyla da gelişmiştir. Yapı ressamlığı eğitiminin ardından iç mekân, mağaza ve vitrin tasarımı ile kıyafet tasarımı alanlarında çalışmalar gerçekleştirmiştir. Moda tasarımı ve stilistlik eğitimleriyle tasarım pratiğini geliştiren sanatçı, özellikle sürrealist yaklaşım ve metamorfoz kavramından beslenerek özgün tasarımlar üretmiştir. Resim çalışmalarında ise biçimlerin ve figürlerin dönüşümü üzerinden gerçeklik ile hayal dünyası arasında özgün bir görsel alan kurarak insanın içsel dünyasını ve duygusal dönüşümlerini ifade etmektedir.",
+  "bio_fr": "Peintre et artiste contemporaine plaçant le surréalisme et la métamorphose au centre de sa démarche, Eda Özsayın structure sa création artistique autour de la nature, de la couleur, de la transformation des formes et du monde intérieur de l'être humain. Travaillant à l'huile et à l'acrylique, elle aborde les notions de surréalisme, métamorphose, identité, transformation et émotion au cœur de ses œuvres.\n\nNée à Adana, Eda Özsayın a également développé son parcours artistique à travers le design. Après une formation de peintre en bâtiment, elle a réalisé des projets d'architecture intérieure, d'agencement de boutiques et de vitrines ainsi que de création vestimentaire. Ayant approfondi sa pratique du design par des formations en stylisme et mode, elle conçoit des créations singulières nourries par une approche surréaliste et le concept de métamorphose. Dans sa peinture, par la transformation des formes et des figures, elle établit un espace visuel singulier entre réalité et imaginaire afin d'exprimer l'univers intérieur et les mutations émotionnelles.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "askin-portresi",
+      "title": "Aşkın Portresi",
+      "title_tr": "Aşkın Portresi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "150 x 100 cm",
+      "price": "200.000 TL",
+      "image": "eda-ozsayin.jpeg"
+    }
+  ]
 }
