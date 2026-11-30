@@ -3,10 +3,109 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "sener-boran-afis.png",
-  "order": 3,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_tr": "1963 yılında Ankara/Polatlı’da doğmuştur. 1985 yılında Eskişehir Anadolu Üniversitesi İktisadî ve İdarî Bilimler Fakültesi İktisat Bölümünden mezun olmuştur. Kamu sektöründen 2024 yılında emekli olmuştur.\n\n2011 yılından sonra Ankara’da; kısa bir dönem Mustafa AYAZ’dan, bir dönem Süleyman KARAKUL’dan, yaklaşık beş yıl Svetlana İNAÇ’tan yağlıboya resim dersleri almıştır.\n\nÇalışmalarında kendine özgü bir tarz arayışı ile deniz teması üzerine yoğunlaşmıştır. Sahilde oynayan çocuklar, aileler, figürler, yat ve tekne konularını son dönemde bolca işlemektedir. Huzurun ve dinginliğin simgesi olan denizin mavisi, denizin iyileştirici ve sakinleştirici etkisi, sahildeki mutlu insanlar gibi konularla, izleyicinin denizle ilgili anılarına gönderme yaparak nostalji duyguları uyandıran temaları ele almaktadır. İzlenimci tarzda, renkçi denemelerle bu etkiyi daha da güçlendirmeye çalışmaktadır.\n\nÇalışmalarını Ankara’da, evindeki atölyesinde sürdürmektedir.",
+  "bio_fr": "Né en 1963 à Polatlı (Ankara). En 1985, il est diplômé du département d'économie de la faculté des sciences économiques et administratives de l'université Anadolu d'Eskişehir. Il a pris sa retraite du secteur public en 2024.\n\nAprès 2011, à Ankara, il a suivi des cours de peinture à l'huile pendant une courte période auprès de Mustafa Ayaz, un trimestre auprès de Süleyman Karakul et pendant environ cinq ans auprès de Svetlana İnaç.\n\nDans sa démarche à la recherche d'un style propre, il se concentre sur le thème de la mer. Il aborde fréquemment ces derniers temps les enfants jouant sur la plage, les familles, les figures, les yachts et les bateaux. À travers le bleu de la mer — symbole de paix et de sérénité —, son effet apaisant et réparateur et des scènes de personnes heureuses au bord de l'eau, il traite des thèmes éveillant la nostalgie en faisant écho aux souvenirs maritimes du spectateur, cherchant à amplifier cet effet par des recherches coloristes d'inspiration impressionniste.\n\nIl poursuit son travail dans son atelier à domicile à Ankara.",
+  "manifesto_tr": "YAZ DÜŞLERİ\nBu sergi, sadece boyadan ibaret değil; hayatın en değerli anlarına yapılmış bir göndermedir.\n\nHer tuvalde, deniz kenarının dinginliği ile içten bir mutluluğun coşkusu bir araya gelir. Kalın ve özgür fırça darbeleriyle yaratılan bu izlenimci dünyada, amaç kusursuz bir görüntü yakalamak değil, bir anın ruhunu yakalamaktır. Tıpkı Monet'nin fısıltıları gibi, bu resimler de ışıkla, suyla ve duyguyla dans eder.\n\nResimlerde ağırlıklı olarak kullanılan yumuşak pastel ve mor tonlar, denizin üzerindeki sakinliği ve gökyüzünün sonsuz huzurunu temsil eder. Bu renkler, size huzurlu, telaşsız ve sıcak bir yuva hissi vermeyi hedefler. Burada, hayatın tüm gürültüsünü geride bırakıp, sadece mutlu anların sesini dinlersiniz.\n\nBu sergide aradığımız his:\n• Güneş kremi kokusu,\n• Dalgaların ritmik sesi,\n• Çocukların kahkahaları,\n• Sevdiklerinizle paylaştığınız o değerli saniyeler.\n\nSizleri, tuvaldeki o anın içine çekmeye, kayıp bir yaz gününü yeniden yaşamaya ve o tanıdık, iç ısıtan huzuru kalbinizin derinliklerinde hissetmeye, denizin iyileştirici gücü ve mutluluğun pastel tonları ile bu sergide buluşmaya davet ediyorum.",
+  "manifesto_fr": "RÊVES D'ÉTÉ\nCette exposition ne se résume pas à de la peinture ; elle est un clin d'œil aux instants les plus précieux de la vie.\n\nSur chaque toile, la sérénité du bord de mer rencontre l'élan d'un bonheur sincère. Dans cet univers impressionniste façonné par des touches de pinceau épaisses et libres, le but n'est pas de saisir une image parfaite, mais de capter l'âme d'un instant. Comme les murmures de Monet, ces tableaux dansent avec la lumière, l'eau et l'émotion.\n\nLes tons pastel doux et violets, dominants dans ces œuvres, représentent le calme à la surface de la mer et la paix infinie du ciel. Ces couleurs visent à offrir la sensation d'un foyer paisible, apaisé et chaleureux. Ici, vous laissez derrière vous tout le bruit du quotidien pour n'écouter que le son des moments heureux.\n\nLe ressenti que nous recherchons dans cette exposition :\n• L'odeur de la crème solaire,\n• Le bruit rythmique des vagues,\n• Les rires des enfants,\n• Ces précieuses secondes partagées avec ceux que vous aimez.\n\nJe vous invite à vous plonger dans cet instant sur la toile, à revivre un jour d'été retrouvé et à ressentir au fond de votre cœur cette paix familière et réconfortante, en nous rejoignant dans cette exposition portée par la force apaisante de la mer et les tons pastel du bonheur.",
+  "works": [
+    {
+      "slug": "liman-gun-batimi",
+      "title": "Liman Gün Batımı",
+      "title_tr": "Liman Gün Batımı",
+      "year": "2026",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "70 x 70 cm",
+      "price": "46.000 TL",
+      "image": "ist-sener-boran-01.jpeg"
+    },
+    {
+      "slug": "kizil-ufka-giden-yelkenli",
+      "title": "Kızıl Ufka Giden Yelkenli",
+      "title_tr": "Kızıl Ufka Giden Yelkenli",
+      "year": "2026",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "45 x 50 cm",
+      "price": "26.000 TL",
+      "image": "ist-sener-boran-02.jpeg"
+    },
+    {
+      "slug": "sahilde-oyun-2",
+      "title": "Sahilde Oyun-2",
+      "title_tr": "Sahilde Oyun-2",
+      "year": "2026",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "50 x 35 cm",
+      "price": "25.000 TL",
+      "image": "ist-sener-boran-03.jpeg"
+    },
+    {
+      "slug": "kaplumbagali-cocuk",
+      "title": "Kaplumbağalı Çocuk",
+      "title_tr": "Kaplumbağalı Çocuk",
+      "year": "2026",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "50 x 35 cm",
+      "price": "25.000 TL",
+      "image": "ist-sener-boran-04.jpeg"
+    },
+    {
+      "slug": "anne-ve-cocuk-4",
+      "title": "Anne ve Çocuk 4",
+      "title_tr": "Anne ve Çocuk 4",
+      "year": "2026",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "50 x 35 cm",
+      "price": "25.000 TL",
+      "image": "ist-sener-boran-05.jpeg"
+    },
+    {
+      "slug": "kirmizi-yelkenli",
+      "title": "Kırmızı Yelkenli",
+      "title_tr": "Kırmızı Yelkenli",
+      "year": "2026",
+      "medium": "Acrylique et huile sur toile",
+      "medium_tr": "Tuval üzeri akrilik / yağlıboya",
+      "dimensions": "50 x 35 cm",
+      "price": "25.000 TL",
+      "image": "ist-sener-boran-06.jpeg"
+    },
+    {
+      "slug": "durgun-ciglik",
+      "title": "Durgun Çığlık",
+      "title_tr": "Durgun Çığlık",
+      "year": "2025",
+      "medium": "Acrylique et huile sur toile",
+      "medium_tr": "Tuval üzeri akrilik / yağlıboya",
+      "dimensions": "40 x 40 cm",
+      "price": "21.000 TL",
+      "image": "ist-sener-boran-07.jpeg"
+    },
+    {
+      "slug": "yat-12",
+      "title": "Yat 12",
+      "title_tr": "Yat 12",
+      "year": "2025",
+      "medium": "Acrylique et huile sur toile",
+      "medium_tr": "Tuval üzeri akrilik / yağlıboya",
+      "dimensions": "45 x 30 cm",
+      "price": "19.000 TL",
+      "image": "ist-sener-boran-08.jpeg"
+    },
+    {
+      "slug": "limanda-yatlar",
+      "title": "Limanda Yatlar",
+      "title_tr": "Limanda Yatlar",
+      "year": "2026",
+      "medium": "Acrylique et huile sur toile",
+      "medium_tr": "Tuval üzeri akrilik / yağlıboya",
+      "dimensions": "70 x 70 cm",
+      "price": "46.000 TL",
+      "image": "ist-sener-boran-09.jpeg"
+    }
+  ]
 }
