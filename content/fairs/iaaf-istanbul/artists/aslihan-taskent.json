@@ -3,10 +3,65 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "aslihan-taskent-afis.png",
-  "order": 26,
-  "bio_fr": "",
   "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_fr": "",
+  "manifesto_tr": "Epidemik Yalnızlık\nBireylerin, çevresinde insanlar olsa bile derin ve anlamlı bağlar kuramaması, kendini izole hissederek kronik bir boşluk yaşamasını anlatıyor. Farklı boyutlarda pencerelerden oluşuyor; farklı dizilimlerle toplam kapladıkları ölçü 80x100 olarak düşünülebilir.\n\nConnection 1\nİnsanların, diğer insanlar ve doğa ile bir bütün olduğu ve aralarında görünmez bir bağ olduğunu hatırlatmak isteyen bir çalışma.",
+  "manifesto_fr": "Solitude épidémique\nÉvoque l'incapacité des individus à tisser des liens profonds et significatifs même entourés d'autres personnes, et le sentiment d'isolement menant à un vide chronique. Composée de fenêtres de différentes dimensions, l'ensemble peut être envisagé autour d'une emprise globale de 80 x 100 cm selon la disposition.\n\nConnection 1\nUne œuvre visant à rappeler que les humains forment un tout avec les autres et avec la nature, unis par un lien invisible.",
+  "works": [
+    {
+      "slug": "epidemik-yalnizlik",
+      "title": "Solitude épidémique",
+      "title_tr": "Epidemik Yalnızlık",
+      "year": "2026",
+      "medium": "Coulage et façonnage libre en céramique, verre fusionné et thermoformage du verre",
+      "medium_tr": "Seramik döküm ve serbest şekillendirme, füzyon cam tekniği ve cam çökertme tekniği",
+      "dimensions": "80 x 100 cm",
+      "price": "550.000 TL",
+      "image": "ist-aslihan-taskent-01.jpeg"
+    },
+    {
+      "slug": "connection-1",
+      "title": "Connection 1",
+      "title_tr": "Connection 1",
+      "year": "2026",
+      "medium": "Verre fusionné, façonnage au four",
+      "medium_tr": "Füzyon cam, fırında şekillendirme tekniği",
+      "dimensions": "80 x 80 cm",
+      "price": "450.000 TL",
+      "image": "ist-aslihan-taskent-02.jpeg"
+    },
+    {
+      "slug": "isimsiz-1",
+      "title": "Sans titre",
+      "title_tr": "İsimsiz",
+      "year": "2026",
+      "medium": "Verre fusionné, façonnage au four",
+      "medium_tr": "Füzyon cam, fırında şekillendirme tekniği",
+      "dimensions": "52 x 52 cm",
+      "price": "65.000 TL",
+      "image": "ist-aslihan-taskent-03.jpeg"
+    },
+    {
+      "slug": "isimsiz-2",
+      "title": "Sans titre",
+      "title_tr": "İsimsiz",
+      "year": "2026",
+      "medium": "Verre fusionné, façonnage au four",
+      "medium_tr": "Füzyon cam, fırında şekillendirme tekniği",
+      "dimensions": "52 x 52 cm",
+      "price": "65.000 TL",
+      "image": "ist-aslihan-taskent-04.jpeg"
+    },
+    {
+      "slug": "isimsiz-3",
+      "title": "Sans titre",
+      "title_tr": "İsimsiz",
+      "year": "2026",
+      "medium": "Verre fusionné, façonnage au four",
+      "medium_tr": "Füzyon cam, fırında şekillendirme tekniği",
+      "dimensions": "52 x 52 cm",
+      "price": "65.000 TL",
+      "image": "ist-aslihan-taskent-05.jpeg"
+    }
+  ]
 }
