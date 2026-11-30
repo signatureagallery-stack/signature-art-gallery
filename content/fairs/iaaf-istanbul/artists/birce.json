@@ -3,10 +3,32 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "birce-afis.png",
-  "order": 30,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "Birce, sanat eğitimini 9 Eylül Üniversitesi Resim-iş öğretmenliği bölümünde almıştır. Atatürk’ün izinde yürüyen, Çağdaş Türkiye’nin Cumhuriyet kadınıdır.\n\nProf. Dr. Türkan Saylan'ın:\n\"Her eğitimli kadının bu Cumhuriyet'e borcu vardır\" sözünün misyonuyla, resimlerinde Türkiye Cumhuriyeti'nin kültürel değerlerinden biri olan “Yörük kadınlarını”, kendi deyişiyle “Yerli Frida”lara resimlerinde yer vermiştir.",
+  "bio_fr": "Birce a suivi sa formation artistique au département d'enseignement des arts plastiques (Resim-İş Öğretmenliği) de l'université Dokuz Eylül. Marchant sur les traces d'Atatürk, elle est une femme de la République dans la Turquie contemporaine.\n\nPortée par la mission inspirée des mots du Prof. Dr. Türkan Saylan : « Chaque femme éduquée a une dette envers cette République », elle met à l'honneur dans ses peintures l'une des valeurs culturelles de la République de Turquie : les « femmes yörük », qu'elle désigne selon sa propre expression comme des « Frida locales ».",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "yoruk-genc",
+      "title": "Yörük Genç",
+      "title_tr": "Yörük Genç",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "60 x 90 cm",
+      "price": "",
+      "image": "ist-birce-02.jpeg"
+    },
+    {
+      "slug": "yoruk-serisi",
+      "title": "Yörük Serisi",
+      "title_tr": "Yörük Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "70 x 100 cm",
+      "price": "",
+      "image": "ist-birce-01.jpeg"
+    }
+  ]
 }
