@@ -1,12 +1,23 @@
 {
-  "name": "Mina Golnaz",
+  "name": "Mina Golzar",
   "country": "Iran",
   "country_tr": "İran",
-  "poster": "mina-golnaz-afis.png",
-  "order": 36,
-  "bio_fr": "",
+  "poster": "mina-golzar-afis.png",
   "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_fr": "",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "gecis",
+      "title": "Transition",
+      "title_tr": "Geçiş",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik boya",
+      "dimensions": "60 x 90 cm",
+      "price": "45.000 TL",
+      "image": "ist-mina-golzar-01.jpeg"
+    }
+  ]
 }
