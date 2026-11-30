@@ -47,7 +47,7 @@
       "title_tr": "Işık Halkaları — Rings of Light",
       "year": "2026",
       "medium": "Époxy et encre sur plexiglas, bord cadre doré",
-      "medium_tr": "Pleksi glass üzerine epoksi et mürekkep, altın çerçeve kenarlı",
+      "medium_tr": "Pleksi glass üzerine epoksi ve mürekkep, altın çerçeve kenarlı",
       "dimensions": "50 x 50 x 5 cm",
       "price": "70.000 TL",
       "image": "ist-mehtap-demirdoven-04.jpeg"
@@ -106,6 +106,17 @@
       "dimensions": "35 x 35 x 5 cm",
       "price": "50.000 TL",
       "image": "ist-mehtap-demirdoven-09.jpeg"
+    },
+    {
+      "slug": "fusya-yanki-fuchsia-echo",
+      "title": "Fuşya Yankı — Fuchsia Echo",
+      "title_tr": "Fuşya Yankı — Fuchsia Echo",
+      "year": "2026",
+      "medium": "Époxy et encre sur plexiglas, détail cadre doré",
+      "medium_tr": "Pleksi glass üzerine epoksi ve mürekkep, altın çerçeve detaylı",
+      "dimensions": "35 x 35 x 5 cm",
+      "price": "40.000 TL",
+      "image": "ist-mehtap-demirdoven-10.jpeg"
     }
   ]
 }
