@@ -3,10 +3,21 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "cahide-sart-afis.png",
-  "order": 25,
-  "bio_fr": "",
   "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_fr": "",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "kuplerim",
+      "title": "Mes cubes",
+      "title_tr": "Küplerim",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "70 x 100 cm",
+      "price": "45.000 TL",
+      "image": "ist-cahide-sart-01.jpeg"
+    }
+  ]
 }
