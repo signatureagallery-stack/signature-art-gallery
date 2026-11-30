@@ -3,10 +3,21 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "muhittin-arikan-afis.png",
-  "order": 31,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_tr": "Muhittin Arıkan, Mersin/Tarsus doğumluyum. Kayseri'de yaşayan ressam-sanat eğitmenidir. TÜZDEV'de (Türkiye Üstün Zekalılar Ve Dahi Çocuklar Eğitim Vakfı) görev yapan sanatçı; eserlerinde Sembolizm ve Dışavurumculuk sınırlarında gezinen, özgün ve mitolojik anlatıya sahip bir yaklaşım sergilemektedir. Eserleri, kadim mitolojileri, evrensel döngüleri ve içsel/kozmik bir ritüeli merkeze alan çağdaş sembolik-dışavurumçu anlatı olarak değerlendirilebilir. Sanatçı, renklerin ve dokuların ruh halini, duygusal gerilimi ve kozmik atmosferi yansıtacak şekilde özgürce kullanmıştır. Teknik olarak biçimlerin birebir gerçeği yansıtmasından çok uyandırdığı hisse odaklanmıştır.",
+  "bio_fr": "Né à Tarsus (Mersin), Muhittin Arıkan est un artiste peintre et éducateur artistique vivant à Kayseri. Exerçant au sein de TÜZDEV (Fondation turque pour l'éducation des enfants surdoués et de génie), il déploie dans ses œuvres une approche singulière à la narration mythologique, évoluant aux confins du symbolisme et de l'expressionnisme. Ses créations peuvent être envisagées comme un récit symbolique et expressionniste contemporain plaçant au centre les mythologies anciennes, les cycles universels et un rituel intérieur et cosmique. L'artiste utilise librement les couleurs et les textures afin de traduire l'état d'âme, la tension émotionnelle et l'atmosphère cosmique, en privilégiant sur le plan technique l'émotion suscitée plutôt que la reproduction littérale des formes.",
+  "manifesto_tr": "« İÇSEL DÜŞLER »\nGenel Hatlarıyla Eser;\n• Kadim mitolojileri,\n• Evrensel döngüleri ve\n• İçsel kozmik bir ritüeli merkeze alan çağdaş bir sembolik-dışavurumcu anlatı olarak değerlendirilebilir.\n\nİnsanın evrendeki yeri, yalnızlığı ve kozmik bütünlük içindeki geçiciliği üzerine güçlü bir varoluşsal sorgulama taşır.\n\nResmin üst kısmında duran devasa kütle; bireyin karşısındaki evrenin büyüklüğünü, bilinmezliğini ve ezici gücünü temsil eder.\n\nEkspresyonist (Dışavurumcu) Etkiler;\nRenklerin ve dokuların ruh halini, duygusal gerilimi ve kozmik atmosferi yansıtacak şekilde özgürce kullanılması; gökyüzünün sert, taramalı ve karanlık dokusu ile zemin arasındaki kontrast, dışavurumcu bir estetiğe işaret eder. Teknik olarak biçimlerin birebir gerçeği yansıtmasından çok, uyandırdığı hisse odaklanılmıştır.\n\nKadim Döngü ve Zaman Bilinci;\nÇember oluşturan dikey figürlü yapılar; bireyin zamansızlık içindeki tekrarlarını, toplumsal aidiyetlerini veya nesiller boyu süren insanlık hallerini düşündürür.\n\nSembolist Yaklaşım;\nEserdeki çember düzeni ve yukarıdaki devasa kozmik kütle, gerçekçi bir sahneden ziyade soyut fikirleri, evrensel döngüleri, kadim ritüelleri ve kolektif belleği temsil eder.\n\nBu eser belirli bir tek sanat akımının (örneğin: saf ekspresyonizm veya sürrealizm gibi) kalıplarına tam oturtulmaktan ziyade, barındırdığı güçlü simgesel ve mistik unsurlar nedeniyle Sembolizm (Simgecilik) ve Dışavurumculuk (Ekspresyonizm) sınırlarında gezinen, özgün ve mitolojik anlatıya sahip bir yaklaşımla şekillenmiştir.",
+  "manifesto_fr": "« RÊVES INTÉRIEURS »\nDans ses grandes lignes, l'œuvre peut être perçue comme un récit symbolique et expressionniste contemporain plaçant au centre :\n• Les mythologies anciennes,\n• Les cycles universels et\n• Un rituel intérieur et cosmique.\n\nElle porte un questionnement existentiel fort sur la place de l'être humain dans l'univers, sa solitude et sa précarité au sein de la totalité cosmique.\n\nLa masse monumentale qui se dresse dans la partie supérieure du tableau représente l'immensité, l'inconnu et la force écrasante de l'univers face à l'individu.\n\nInfluences expressionnistes ;\nL'usage libre des couleurs et des textures pour traduire l'état d'âme, la tension émotionnelle et l'atmosphère cosmique, ainsi que le contraste entre la texture sombre, hachurée et dure du ciel et le sol, révèlent une esthétique expressionniste. Sur le plan technique, l'accent est mis davantage sur le ressenti éveillé que sur la restitution littérale des formes.\n\nCycle ancien et conscience du temps ;\nLes structures à figures verticales formant un cercle évoquent les répétitions de l'individu dans l'intemporalité, les appartenances sociales ou les conditions humaines qui traversent les générations.\n\nApproche symboliste ;\nL'organisation circulaire de l'œuvre et la masse cosmique qui domine en haut représentent, plutôt qu'une scène réaliste, des idées abstraites, des cycles universels, des rituels anciens et la mémoire collective.\n\nPlutôt que de s'enfermer dans le cadre d'un seul courant artistique (comme l'expressionnisme pur ou le surréalisme), cette œuvre s'est construite selon une approche singulière à la narration mythologique, évoluant aux confins du symbolisme et de l'expressionnisme en raison des puissants éléments symboliques et mystiques qu'elle recèle.",
+  "works": [
+    {
+      "slug": "icsel-dusler",
+      "title": "İçsel Düşler",
+      "title_tr": "İçsel Düşler",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "90 x 90 cm",
+      "price": "60.000 TL",
+      "image": "ist-muhittin-arikan-01.jpeg"
+    }
+  ]
 }
