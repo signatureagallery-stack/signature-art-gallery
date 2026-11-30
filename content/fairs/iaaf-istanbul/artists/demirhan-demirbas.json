@@ -3,10 +3,76 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "demirhan-demirbas-afis.png",
-  "order": 23,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "Demirhan Demirbaş, Mimar Sinan Güzel Sanatlar Üniversitesi Seramik Bölümü mezunudur. Sanat eğitiminin yanı sıra grafik tasarım alanında da eğitim almış olan Demirbaş, seramik ve görsel sanatlar alanındaki çalışmalarını uzun yıllara yayılan sanatsal deneyimiyle sürdürmektedir.\n\n1998 yılından itibaren üniversite etkinlikleri, karma sergiler, sanat atölyeleri ve çeşitli sanat organizasyonlarında yer alan sanatçı, 2006 yılında İstanbul Devlet Güzel Sanatlar Galerisi ve Yıldız Teknik Üniversitesi'nde kişisel sergiler gerçekleştirmiştir. Türkiye'de farklı sanat platformlarında ve Romanya Köstence'deki Muzeul de Arta Constanta'da düzenlenen sergi dahil olmak üzere çeşitli ulusal ve uluslararası sergilere katılmıştır.\n\nSanatsal üretiminin yanı sıra eğitim alanında da aktif olan Demirbaş, 2000 yılından itibaren seramik, resim, karakalem ve grafik tasarım alanlarında atölye ve öğretmenlik deneyimi edinmiştir. 2006–2008 yıllarında Yıldız Teknik Üniversitesi'nde, 2009 yılında Beşiktaş Halk Eğitim Merkezi'nde ve Nişantaşı Rüştü Uzel Meslek Lisesi'nde görev yapmış; 2010–2013 yılları arasında Maçka Akif Tuncel Meslek Lisesi Sanat Tasarım Bölümü'nde öğretmenlik yapmıştır.\n\n2013 yılından itibaren Beşiktaş Biladım Eğitim Merkezi'nde Güzel Sanatlara Hazırlık eğitimi alanında öğretmen ve yönetici olarak çalışmalarını sürdürmektedir.\n\nSanatsal üretimi ve eğitimci kimliğini bir arada geliştiren Demirhan Demirbaş, seramik ve görsel sanatlar alanındaki deneyimini farklı sergi ve eğitim platformlarına taşımaktadır.",
+  "bio_fr": "Demirhan Demirbaş est diplômé du département de céramique de l'université des beaux-arts Mimar Sinan. Ayant également suivi une formation en design graphique parallèlement à sa formation artistique, il poursuit ses travaux dans les domaines de la céramique et des arts visuels forts d'une longue expérience artistique.\n\nPrésent depuis 1998 dans des événements universitaires, expositions collectives, ateliers d'art et diverses manifestations artistiques, il a réalisé en 2006 des expositions personnelles à la galerie d'État des beaux-arts d'Istanbul et à l'université technique de Yıldız. Il a participé à plusieurs expositions nationales et internationales, sur différentes plateformes artistiques en Turquie ainsi qu'au Muzeul de Arta Constanța à Constantza en Roumanie.\n\nÉgalement actif dans l'enseignement en complément de sa création artistique, il a acquis depuis 2000 une expérience d'atelier et d'enseignement en céramique, peinture, fusain/crayon et design graphique. Il a exercé de 2006 à 2008 à l'université technique de Yıldız, en 2009 au centre d'éducation populaire de Beşiktaş et au lycée professionnel Rüştü Uzel de Nişantaşı, puis de 2010 à 2013 comme enseignant au département art et design du lycée professionnel Akif Tuncel de Maçka.\n\nDepuis 2013, il poursuit son activité d'enseignant et de responsable au sein du centre éducatif Biladım de Beşiktaş, dans la préparation aux facultés des beaux-arts.\n\nDéveloppant conjointement sa pratique artistique et son identité d'enseignant, Demirhan Demirbaş transmet son expérience en céramique et en arts visuels à travers différentes plateformes d'exposition et de formation.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "perspektif-120x100",
+      "title": "Perspektif",
+      "title_tr": "Perspektif",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik",
+      "dimensions": "120 x 100 cm",
+      "price": "70.000 TL",
+      "image": "ist-demirhan-demirbas-01.jpeg"
+    },
+    {
+      "slug": "istanbul-siluet-20x60",
+      "title": "İstanbul Silüet",
+      "title_tr": "İstanbul Silüet",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik",
+      "dimensions": "20 x 60 cm",
+      "price": "20.000 TL",
+      "image": "ist-demirhan-demirbas-02.jpeg"
+    },
+    {
+      "slug": "istanbul-siluet-32x72",
+      "title": "İstanbul Silüet",
+      "title_tr": "İstanbul Silüet",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik",
+      "dimensions": "32 x 72 cm",
+      "price": "22.000 TL",
+      "image": "ist-demirhan-demirbas-03.jpeg"
+    },
+    {
+      "slug": "budapeste-dogru-tren",
+      "title": "Budapeşte'ye Doğru Tren",
+      "title_tr": "Budapeşte'ye Doğru Tren",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik",
+      "dimensions": "48 x 72 cm",
+      "price": "40.000 TL",
+      "image": "ist-demirhan-demirbas-04.jpeg"
+    },
+    {
+      "slug": "perspektif-35x50-1",
+      "title": "Perspektif",
+      "title_tr": "Perspektif",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik",
+      "dimensions": "35 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-demirhan-demirbas-05.jpeg"
+    },
+    {
+      "slug": "perspektif-35x50-2",
+      "title": "Perspektif",
+      "title_tr": "Perspektif",
+      "year": "2026",
+      "medium": "Acrylique",
+      "medium_tr": "Akrilik",
+      "dimensions": "35 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-demirhan-demirbas-06.jpeg"
+    }
+  ]
 }
