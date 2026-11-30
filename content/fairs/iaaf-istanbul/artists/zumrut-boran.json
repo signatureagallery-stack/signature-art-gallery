@@ -3,10 +3,32 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "ist-zumrut-boran-afis.png",
-  "order": 13,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "Zümrüt Boran, Yeditepe Üniversitesi Güzel Sanatlar Fakültesi Plastik Sanatlar Bölümü’nden Ergin İnan, Zahit Büyükişleyen ve Özdemir Altan ile çalışarak mezun olmuştur. Yaklaşık yirmi yıldır İstanbul’da üretmektedir.\n\nFigüratif ve soyut ekspresyonizm arasında gidip gelen katmanlı ve renkli tabloları, iç benlik ile dışa yansıtılan kimlik arasındaki gerilimi araştırmaktadır.\n\nSon dönem üretimi iki seride yoğunlaşmaktadır. Silent Clown; kırılganlığı, bastırılmış duyguları ve görünür olma baskısını incelerken kırmızı burun dışarıdan dayatılan bir ifadeyi simgeler. XOX – Let’s Play ise bir çocukluk oyununu hayatın tekrarlayan seçimlerinin, karşılaşmalarının ve yeni başlangıçlarının metaforuna dönüştürür.\n\nBu iki seri birlikte, zorluklara rağmen süren içsel bir enerjiyi ve yaşama sevincini koruma kararlılığını ortaya koyar.\n\nİstanbul, İzmir, Adana ve Antalya’da kişisel ve karma sergiler ile sanat fuarlarında yer almıştır.",
+  "bio_fr": "Zümrüt Boran est diplômée du département d'arts plastiques de la faculté des beaux-arts de l'université Yeditepe, où elle a étudié auprès d'Ergin İnan, Zahit Büyükişleyen et Özdemir Altan. Elle travaille à Istanbul depuis une vingtaine d'années.\n\nOscillant entre expressionnisme figuratif et abstrait, ses peintures superposées et colorées explorent la tension entre le moi intérieur et l'identité projetée vers l'extérieur.\n\nSon travail récent s'articule autour de deux séries. Silent Clown examine la vulnérabilité, les émotions réprimées et la pression d'être visible ; le nez rouge symbolise une expression imposée de l'extérieur. XOX – Let’s Play transforme un jeu d'enfance en métaphore des choix récurrents, des rencontres et des nouveaux départs de la vie.\n\nEnsemble, elles révèlent une énergie intérieure qui persiste malgré l'adversité et la volonté de préserver la joie de vivre.\n\nElle a exposé dans des expositions personnelles et collectives ainsi que dans des foires d'art à Istanbul, Izmir, Adana et Antalya.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "xox-serisi-100x80",
+      "title": "XOX Serisi",
+      "title_tr": "XOX Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "100 x 80 cm",
+      "price": "80.000 TL",
+      "image": "ist-zumrut-boran-01.jpeg"
+    },
+    {
+      "slug": "xox-serisi-100x100",
+      "title": "XOX Serisi",
+      "title_tr": "XOX Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "100 x 100 cm",
+      "price": "90.000 TL",
+      "image": "ist-zumrut-boran-02.jpeg"
+    }
+  ]
 }
