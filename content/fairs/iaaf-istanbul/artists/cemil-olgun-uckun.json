@@ -2,11 +2,22 @@
   "name": "Cemil Olgun Uçkun",
   "country": "Turquie",
   "country_tr": "Türkiye",
-  "poster": "cemil-olgun-uckun-afis.png",
-  "order": 29,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "poster": "ist-cemil-olgun-uckun-afis.png",
+  "bio_tr": "Multidisipliner teknik.",
+  "bio_fr": "Technique multidisciplinaire.",
+  "manifesto_tr": "Endüstriyel birimleri estetik bir dile dönüştürerek parçadan bütüne ilerleyen noktacılık temelli bir teknikle, duygu ve düşünceyi fiziksel yüzeye aktardığım sanatsal çalışmalar üretiyorum.",
+  "manifesto_fr": "Je réalise des œuvres artistiques dans lesquelles je transfère l'émotion et la pensée sur la surface physique grâce à une technique fondée sur le pointillisme progressant de la partie vers le tout, en transformant des unités industrielles en un langage esthétique.",
+  "works": [
+    {
+      "slug": "piksel-serisi-90x120",
+      "title": "Piksel Serisi",
+      "title_tr": "Piksel Serisi",
+      "year": "2026",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "90 x 120 cm",
+      "price": "60.000 TL",
+      "image": "ist-cemil-olgun-uckun-01.jpeg"
+    }
+  ]
 }
