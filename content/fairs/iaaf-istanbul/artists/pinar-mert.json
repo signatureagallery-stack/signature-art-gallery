@@ -3,10 +3,54 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "pinar-mert-afis.png",
-  "order": 35,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_tr": "EĞİTİM\n1980 Artvin doğumlu Pınar Mert, mali müşavir olarak çalışırken sanata duyduğu ilgiyi akademik bir temele oturtmak için Bahçeşehir Üniversitesi’nde Sanat ve Kültür Yönetimi eğitimi aldı. İkinci üniversite kapsamında İstanbul Üniversitesi Grafik Tasarımı Bölümü’nde öğrenim gördü. Ressam Mustafa Albayrak’tan aldığı özel resim dersleriyle farklı teknikler üzerinde çalışarak resim pratiğini derinleştirdi.\n\nSANATSAL FAALİYETLER\nEserleri çeşitli karma sergilerde yer aldı. Bunun yanında sergilerde küratör yardımcısı ve koordinatör olarak görev yaptı; kültür-sanat organizasyonlarının planlanmasından hayata geçirilmesine kadar sürecin her aşamasında aktif rol üstlendi. Böylece sanata hem üreten hem de sergiyi kuran tarafından bakma deneyimi kazandı.",
+  "bio_fr": "FORMATION\nNée en 1980 à Artvin, Pınar Mert a suivi une formation en gestion de l'art et de la culture à l'université Bahçeşehir afin d'ancrer sur des bases académiques son intérêt pour l'art tout en exerçant comme expert-comptable. Dans le cadre d'un second cursus universitaire, elle a étudié au département de design graphique de l'université d'Istanbul. Elle a approfondi sa pratique picturale en travaillant différentes techniques grâce à des cours particuliers de peinture auprès de l'artiste peintre Mustafa Albayrak.\n\nACTIVITÉS ARTISTIQUES\nSes œuvres ont figuré dans diverses expositions collectives. Parallèlement, elle a exercé en tant que commissaire adjointe et coordinatrice d'expositions, assumant un rôle actif à chaque étape des projets culturels et artistiques, de leur conception à leur réalisation. Elle a ainsi acquis une double expérience, tant du côté de la création que de la construction de l'exposition.",
+  "manifesto_tr": "SANAT ANLAYIŞI\nMert’in resimlerinin çıkış noktası çiçek formları ve bitkisel imgelerdir. Doğadan edindiği görsel izlenimleri birebir betimlemez; onları kişisel bir yorumla yeniden kurarak doğa temelli soyutlamalara dönüştürür. Doğa ile insan arasındaki ilişkiyi renk, biçim ve doku üzerinden araştırır. Spatula ile fırçayı bir arada kullanarak yüzeyde katmanlar ve hareket duygusu yaratır. Yoğun boya dokuları, serbest fırça darbeleri ve renklerin birbiriyle kurduğu diyalog, eserlerinin plastik dilini belirler. Sonuçta doğanın çeşitliliği ve canlılığı, tuval üzerinde soyut ama hissedilir bir enerji olarak izleyiciye ulaşır.",
+  "manifesto_fr": "DÉMARCHE ARTISTIQUE\nLe point de départ des peintures de Mert réside dans les formes florales et les motifs végétaux. Elle ne reproduit pas littéralement les impressions visuelles tirées de la nature, mais les réinterprète personnellement pour les transformer en abstractions inspirées du vivant. Elle explore la relation entre la nature et l'être humain à travers la couleur, la forme et la texture. Associant couteau et pinceau, elle crée des couches et une impression de mouvement à la surface. Des empâtements denses, des touches libres et le dialogue des couleurs façonnent son langage plastique. Au final, la diversité et la vitalité de la nature parviennent au spectateur sur la toile comme une énergie abstraite mais palpable.",
+  "works": [
+    {
+      "slug": "my-flowers-1",
+      "title": "My Flowers",
+      "title_tr": "My Flowers",
+      "year": "2024",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik boya",
+      "dimensions": "40 x 40 cm",
+      "price": "30.000 TL",
+      "image": "ist-pinar-mert-01.jpeg"
+    },
+    {
+      "slug": "my-flowers-2",
+      "title": "My Flowers",
+      "title_tr": "My Flowers",
+      "year": "2024",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik boya",
+      "dimensions": "40 x 40 cm",
+      "price": "30.000 TL",
+      "image": "ist-pinar-mert-02.jpeg"
+    },
+    {
+      "slug": "my-flowers-3",
+      "title": "My Flowers",
+      "title_tr": "My Flowers",
+      "year": "2024",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik boya",
+      "dimensions": "40 x 40 cm",
+      "price": "30.000 TL",
+      "image": "ist-pinar-mert-03.jpeg"
+    },
+    {
+      "slug": "my-flowers-4",
+      "title": "My Flowers",
+      "title_tr": "My Flowers",
+      "year": "2024",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik boya",
+      "dimensions": "40 x 40 cm",
+      "price": "30.000 TL",
+      "image": "ist-pinar-mert-04.jpeg"
+    }
+  ]
 }
