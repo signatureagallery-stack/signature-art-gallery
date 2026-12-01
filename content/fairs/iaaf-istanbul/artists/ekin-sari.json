@@ -3,10 +3,98 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "ekin-sari-afis.png",
-  "order": 11,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "7 Nisan 1983 tarihinde Ankara’da doğdu. 3 yaşında resim yapmaya başladı. Yeditepe Üniversitesi Moda ve Tekstil Tasarımı Bölümü’nden dereceyle mezun oldu. Mezun olduktan sonra İstanbul’daki hazır giyim endüstrisindeki firmalarda tasarımcı olarak çalıştı, koleksiyon hazırladı.\n\nKariyerini ilerletmek için Moda Tasarımı Master’ını Domus Academy Milano, İtalya’da tamamladı. Milano’da yaşadığı 3 sene boyunca hem hazırladığı projelerde, hem çalıştığı işlerde sanat çalışmalarına moda bakış açısıyla devam etti.\n\nİşini kendi tasarımlarını yapabileceği bir şekle dönüştürüp, sonunda hep istediği kendi markası olan Funkshion by Ekin Sarı’yı 2021 yılında kurdu. Markasıyla sınırlı sayıda üretilen Limited Edition ürünler yaparak, çok yüksek adette, hızlı ve çabuk tüketilen ve doğaya zarar veren üretimi sorgulamayı ve harekete geçmeyi amaçlıyor.\n\n2022 yılından itibaren de çok sevdiği resim yapmaya ağırlık vermeye başladı. Soyut Figüratif stilde canlı renklerle yaptığı resimleri karışık teknik olarak çalışıyor. Dijital sanat çalışmaları da yapan sanatçının eserlerinde hareket etkisi hissediliyor. Moda ve sanat çalışmaları birbirini besliyor. Yaptığı resimleri ve desenleri tasarladığı giysilerin üzerinde de yaşatıyor.\n\nİstanbul’da 2 solo sergisi: Rising from the Fire (2024) Kaffa Miro Balat ve Resonance (2025) Art is Art Gallery Caddebostan’da gerçekleşmiştir. Ayrıca Türkiye’de ve uluslararası çalıştığı galerilerle çeşitli sergilerde ve fuarlarda eserleri yer almaktadır.",
+  "bio_fr": "Née le 7 avril 1983 à Ankara, elle commence à peindre à l'âge de trois ans et obtient son diplôme avec mention au département de design de mode et de textile de l'université Yeditepe. Après l'obtention de son diplôme, elle travaille comme designer et élabore des collections pour des entreprises du prêt-à-porter à Istanbul.\n\nPour faire évoluer sa carrière, elle achève un master en design de mode à la Domus Academy de Milan, en Italie. Pendant les trois années passées à Milan, elle poursuit sa démarche artistique à travers le prisme de la mode, tant dans ses projets personnels que dans ses expériences professionnelles.\n\nTransformant son activité pour pouvoir créer ses propres modèles, elle fonde en 2021 sa propre marque, Funkshion by Ekin Sarı. Avec cette marque, elle conçoit des pièces en édition limitée en quantités restreintes afin de questionner la surproduction, la consommation rapide et l'impact environnemental, tout en passant à l'action.\n\nÀ partir de 2022, elle consacre une part croissante à la peinture qu'elle affectionne particulièrement. Elle réalise en technique mixte des toiles aux couleurs vives dans un style figuratif abstrait. Également active dans l'art numérique, elle insuffle un effet de mouvement à ses œuvres. Mode et création picturale se nourrissent mutuellement, et elle fait vivre ses peintures et motifs jusque sur les vêtements qu'elle conçoit.\n\nElle a présenté deux expositions personnelles à Istanbul : Rising from the Fire (2024) à Kaffa Miro Balat et Resonance (2025) à Art is Art Gallery Caddebostan. Ses œuvres figurent également dans diverses expositions et foires en Turquie et à l'international avec les galeries qui l'accompagnent.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "allure",
+      "title": "Allure",
+      "title_tr": "Allure",
+      "year": "2025",
+      "medium": "Technique mixte sur papier",
+      "medium_tr": "Kağıt üzeri karışık teknik",
+      "dimensions": "40 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-ekin-sari-01.jpeg"
+    },
+    {
+      "slug": "spirit",
+      "title": "Spirit",
+      "title_tr": "Spirit",
+      "year": "2026",
+      "medium": "Technique mixte sur papier",
+      "medium_tr": "Kağıt üzeri karışık teknik",
+      "dimensions": "40 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-ekin-sari-02.jpeg"
+    },
+    {
+      "slug": "walking-by-the-sea",
+      "title": "Walking by the Sea",
+      "title_tr": "Walking by the Sea",
+      "year": "2025",
+      "medium": "Technique mixte sur papier",
+      "medium_tr": "Kağıt üzeri karışık teknik",
+      "dimensions": "40 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-ekin-sari-03.jpeg"
+    },
+    {
+      "slug": "skyline",
+      "title": "Skyline",
+      "title_tr": "Skyline",
+      "year": "2025",
+      "medium": "Technique mixte sur papier",
+      "medium_tr": "Kağıt üzeri karışık teknik",
+      "dimensions": "40 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-ekin-sari-04.jpeg"
+    },
+    {
+      "slug": "moodgirl",
+      "title": "Moodgirl",
+      "title_tr": "Moodgirl",
+      "year": "2024",
+      "medium": "Impression sur toile",
+      "medium_tr": "Tuval üzerine baskı",
+      "dimensions": "40 x 40 cm",
+      "price": "15.000 TL",
+      "image": "ist-ekin-sari-05.jpeg"
+    },
+    {
+      "slug": "between-the-lines",
+      "title": "Between The Lines",
+      "title_tr": "Between The Lines",
+      "year": "2026",
+      "medium": "Art numérique (diptyque)",
+      "medium_tr": "Dijital art (dipleks)",
+      "dimensions": "50 x 70 cm",
+      "price": "25.000 TL",
+      "image": "ist-ekin-sari-06.jpeg"
+    },
+    {
+      "slug": "blue-monday",
+      "title": "Blue Monday",
+      "title_tr": "Blue Monday",
+      "year": "2026",
+      "medium": "Art numérique (diptyque)",
+      "medium_tr": "Dijital art (dipleks)",
+      "dimensions": "50 x 70 cm",
+      "price": "25.000 TL",
+      "image": "ist-ekin-sari-07.jpeg"
+    },
+    {
+      "slug": "fragile-balance",
+      "title": "Fragile Balance",
+      "title_tr": "Fragile Balance",
+      "year": "2025",
+      "medium": "Technique mixte sur toile",
+      "medium_tr": "Tuval üzeri karışık teknik",
+      "dimensions": "60 x 60 cm",
+      "price": "30.000 TL",
+      "image": "ist-ekin-sari-08.jpeg"
+    }
+  ]
 }
