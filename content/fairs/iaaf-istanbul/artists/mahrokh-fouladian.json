@@ -3,10 +3,76 @@
   "country": "Iran",
   "country_tr": "İran",
   "poster": "mahrokh-fouladian-afis.png",
-  "order": 20,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_tr": "Tahran’da doğan Mahrokh Fouladian, Güzel Sanatlar ve Genel Psikoloji eğitimi aldı. On yıldır Türkiye’de yaşayan sanatçı, bu sergiyle üçüncü kişisel sergisini gerçekleştiriyor.",
+  "bio_fr": "Née à Téhéran, Mahrokh Fouladian a étudié les beaux-arts et la psychologie générale. Installée en Turquie depuis dix ans, l'artiste présente avec cette exposition sa troisième exposition personnelle.",
+  "manifesto_tr": "Resimleri bir görüntüden çok bir histen yola çıkıyor. Serginin adı Hiçlikte İhtimal Var, boşluğun ve sonun bile yeni bir başlangıç potansiyeli taşıdığı fikrini ifade ediyor. Mevlana ve Yunus Emre gibi mutasavvıfların düşüncelerinden ilham alan sanatçı, hiçliği bir boşluk değil, dönüşüm ve yeni oluşum için bir alan olarak görüyor.\n\nSanatçının ilham kaynakları arasında terzi olan annesi, İran minyatürleri, halıları ve kilimleri ile Anadolu’nun motifleri, nakışları, iğne oyaları ve dokumaları yer alıyor. Tekstil, eserlerine dokusal zenginlik, katman, kontrast ve derinlik kazandırıyor. Resimlerinde kadınlar annelik, üretkenlik ve koruyuculuğu; gözler farkındalık ve tanıklığı; eller iletişim, emek, dua ve şefkati; bacaklar değişim ve ilerlemeyi; balıklar ise özgürlüğü, ışığı ve hayatın akışıyla uyumu simgeliyor. Sanatçı, izleyiciyi eserlerini açıklamaktan çok hissetmeye ve kendi hikâyesini keşfetmeye davet ediyor.",
+  "manifesto_fr": "Ses peintures partent davantage d'une émotion que d'une simple image. Le titre de l'exposition, « Hiçlikte İhtimal Var » (Il y a du possible dans le néant), exprime l'idée que le vide et la fin recèlent eux aussi le potentiel d'un nouveau commencement. S'inspirant de la pensée de mystiques tels que Mevlânâ et Yunus Emre, l'artiste conçoit le néant non comme une absence, mais comme un espace de transformation et de renouveau.\n\nParmi ses sources d'inspiration figurent sa mère couturière, les miniatures, tapis et kilims iraniens, ainsi que les motifs, broderies, dentelles à l'aiguille et tissages d'Anatolie. Le textile apporte à ses œuvres richesse tactile, superposition, contraste et profondeur. Dans ses tableaux, les femmes symbolisent la maternité, la fécondité et la protection ; les yeux, l'éveil et le témoignage ; les mains, la communication, l'effort, la prière et la tendresse ; les jambes, le changement et l'avancée ; les poissons, la liberté, la lumière et l'harmonie avec le flux de la vie. L'artiste invite le spectateur à ressentir ses œuvres plutôt qu'à les expliquer, et à découvrir sa propre histoire.",
+  "works": [
+    {
+      "slug": "hiclikte-ihtimal-var-serisi-35x50",
+      "title": "Série Il y a du possible dans le néant",
+      "title_tr": "Hiçlikte İhtimal Var Serisi",
+      "year": "2026",
+      "medium": "Collage et peinture acrylique sur toile — technique mixte",
+      "medium_tr": "Tual üzerine kolaj ve akrilik boya - mixed media",
+      "dimensions": "35 x 50 cm",
+      "price": "25.000 TL",
+      "image": "ist-mahrokh-fouladian-01.jpeg"
+    },
+    {
+      "slug": "hiclikte-ihtimal-var-serisi-20x31",
+      "title": "Série Il y a du possible dans le néant",
+      "title_tr": "Hiçlikte İhtimal Var Serisi",
+      "year": "2026",
+      "medium": "Collage et peinture acrylique sur toile — technique mixte",
+      "medium_tr": "Tual üzerine kolaj ve akrilik boya - mixed media",
+      "dimensions": "20 x 31 cm",
+      "price": "15.000 TL",
+      "image": "ist-mahrokh-fouladian-02.jpeg"
+    },
+    {
+      "slug": "hiclikte-ihtimal-var-serisi-27x27-1",
+      "title": "Série Il y a du possible dans le néant",
+      "title_tr": "Hiçlikte İhtimal Var Serisi",
+      "year": "2026",
+      "medium": "Collage et peinture acrylique sur toile — technique mixte",
+      "medium_tr": "Tual üzerine kolaj ve akrilik boya - mixed media",
+      "dimensions": "27 x 27 cm",
+      "price": "10.000 TL",
+      "image": "ist-mahrokh-fouladian-03.jpeg"
+    },
+    {
+      "slug": "hiclikte-ihtimal-var-serisi-27x27-2",
+      "title": "Série Il y a du possible dans le néant",
+      "title_tr": "Hiçlikte İhtimal Var Serisi",
+      "year": "2026",
+      "medium": "Collage et peinture acrylique sur toile — technique mixte",
+      "medium_tr": "Tual üzerine kolaj ve akrilik boya - mixed media",
+      "dimensions": "27 x 27 cm",
+      "price": "10.000 TL",
+      "image": "ist-mahrokh-fouladian-04.jpeg"
+    },
+    {
+      "slug": "hiclikte-ihtimal-var-serisi-27x27-3",
+      "title": "Série Il y a du possible dans le néant",
+      "title_tr": "Hiçlikte İhtimal Var Serisi",
+      "year": "2026",
+      "medium": "Collage et peinture acrylique sur toile — technique mixte",
+      "medium_tr": "Tual üzerine kolaj ve akrilik boya - mixed media",
+      "dimensions": "27 x 27 cm",
+      "price": "10.000 TL",
+      "image": "ist-mahrokh-fouladian-05.jpeg"
+    },
+    {
+      "slug": "hiclikte-ihtimal-var-serisi-60x50",
+      "title": "Série Il y a du possible dans le néant",
+      "title_tr": "Hiçlikte İhtimal Var Serisi",
+      "year": "2026",
+      "medium": "Collage et peinture acrylique sur toile — technique mixte",
+      "medium_tr": "Tual üzerine kolaj ve akrilik boya - mixed media",
+      "dimensions": "60 x 50 cm",
+      "price": "45.000 TL",
+      "image": "ist-mahrokh-fouladian-06.jpeg"
+    }
+  ]
 }
