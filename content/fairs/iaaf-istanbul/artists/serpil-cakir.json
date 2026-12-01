@@ -3,10 +3,87 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "serpil-cakir-afis.png",
-  "order": 10,
-  "bio_fr": "",
   "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_fr": "",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "kirmizi-siyah-serisi-50x70",
+      "title": "Série Rouge et Noir",
+      "title_tr": "Kırmızı Siyah Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "50 x 70 cm",
+      "price": "45.000 TL",
+      "image": "ist-serpil-cakir-01.jpeg"
+    },
+    {
+      "slug": "kirmizi-siyah-serisi-50x50",
+      "title": "Série Rouge et Noir",
+      "title_tr": "Kırmızı Siyah Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "50 x 50 cm",
+      "price": "35.000 TL",
+      "image": "ist-serpil-cakir-02.jpeg"
+    },
+    {
+      "slug": "siyah-beyaz-serisi-1",
+      "title": "Série Noir et Blanc",
+      "title_tr": "Siyah Beyaz Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "35 x 50 cm",
+      "price": "30.000 TL",
+      "image": "ist-serpil-cakir-03.jpeg"
+    },
+    {
+      "slug": "siyah-beyaz-serisi-2",
+      "title": "Série Noir et Blanc",
+      "title_tr": "Siyah Beyaz Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "35 x 50 cm",
+      "price": "30.000 TL",
+      "image": "ist-serpil-cakir-04.jpeg"
+    },
+    {
+      "slug": "kirmizi-beyaz-serisi-1",
+      "title": "Série Rouge et Blanc",
+      "title_tr": "Kırmızı Beyaz Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "35 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-serpil-cakir-05.jpeg"
+    },
+    {
+      "slug": "kirmizi-beyaz-serisi-2",
+      "title": "Série Rouge et Blanc",
+      "title_tr": "Kırmızı Beyaz Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "35 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-serpil-cakir-06.jpeg"
+    },
+    {
+      "slug": "kirmizi-beyaz-serisi-3",
+      "title": "Série Rouge et Blanc",
+      "title_tr": "Kırmızı Beyaz Serisi",
+      "year": "2026",
+      "medium": "Huile sur toile",
+      "medium_tr": "Tuval üzeri yağlı boya",
+      "dimensions": "35 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-serpil-cakir-07.jpeg"
+    }
+  ]
 }
