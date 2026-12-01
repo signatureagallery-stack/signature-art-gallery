@@ -3,10 +3,76 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "oya-candar-afis.png",
-  "order": 14,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_tr": "Resim Öğretmeni / Sanatçı.\n\n• 2012 (Balıkesir Ünv. Geleneksel El Sanatları)\n• 2018 (Güzel Sanatlar Fakültesi) Resim Ana bilim dalından mezun olmuştur.\n• 2020 (Uludağ Üniversitesi) pedagojik formasyon eğitimini tamamlamıştır.\n• Bursa’nın Nilüfer ilçesinde yaşamını sürdürmektedir.\n• Sanat alanında Workshoplar vermektedir.\n• Eserleri; Sanatçı Geleneksel sanatlar ile modernize edilmiş doku konseptini birleştirerek Osmanlı’nın ihtişamını barındıran etkiler ile kişiye özel özgün tarz benimsemiştir.",
+  "bio_fr": "Professeur d'arts plastiques / Artiste.\n\n• Diplômée en 2012 en arts traditionnels à l'université de Balıkesir.\n• Diplômée en 2018 du département de peinture de la faculté des beaux-arts.\n• A achevé sa formation pédagogique en 2020 à l'université d'Uludağ.\n• Vit dans le district de Nilüfer à Bursa.\n• Anime des ateliers (workshops) dans le domaine artistique.\n• À travers ses œuvres, l'artiste associe les arts traditionnels à un concept de texture modernisé, adoptant un style singulier et personnel nourri de la splendeur ottomane.",
+  "manifesto_tr": "Sanat’ın doğadan beslendiğini savunan bir bakış açısına sahibim; ağaç gövdesindeki dokular ile başlayan doku ve hacim, arka plana yansıyan görüntüler beni oldukça etkilemiştir. Ürünlerimde hazır boyalardan çok formül elde etmeyi tercih ediyorum, evladiyelik ve kalıcı gücü savunuyorum. Çini sanatına hayranlığım olduğu için geleneklerimizin motifini günümüzün hızlı dünyasına vererek dokularda sert geçişler ile bu duyguyu destekliyorum. Özetle şöyle söyleyebilirim: ben geçmişimle birlikte ben olabildim diyerek zanaatkarlık ile günümüz resim dengesini birleştirdim.\n\nTeknik Notlar: Seramik çamuru ile bronz tozu karışımı arka plan dekor ile beraberinde kullanılan kadife tozu kumaş etkisi verilerek geleneksel motif işlemeleri ile Osmanlı sanatının gösterişli renklerinden hazırlanılmıştır (serbest teknik). Tuval üzerine seramik çalışması/alçı ve rölyef işlemeler ile desteklenmiş seri; Osmanlı renk ve bronz tozu ile harmanlanmış renk formülleri mevcuttur, iç simleri karanlıkta parlar ve Osmanlı işlemeleri yer alır.",
+  "manifesto_fr": "J'adopte une vision selon laquelle l'art se nourrit de la nature ; les textures et le volume qui naissent des écorces d'arbres ainsi que les images qui se reflètent en arrière-plan m'ont profondément marquée. Dans mes créations, je préfère élaborer mes propres formules plutôt que d'utiliser des peintures toutes faites, et je défends une force durable qui se transmet. Animée par mon admiration pour l'art de l'İznik (çini), j'insuffle les motifs de nos traditions dans le rythme rapide de notre époque en soutenant cette émotion par des contrastes marqués dans les textures. En résumé, en affirmant que j'ai pu devenir moi-même avec mon passé, j'ai réuni l'artisanat et l'équilibre de la peinture contemporaine.\n\nNotes techniques : Réalisé en technique libre à partir d'un mélange d'argile céramique et de poudre de bronze en décor de fond, associé à de la poudre de velours offrant un effet textile, avec des motifs traditionnels et les couleurs fastueuses de l'art ottoman. Série sur toile enrichie d'un travail céramique/plâtre et de reliefs, utilisant des formules de couleurs mêlant teintes ottomanes et poudre de bronze, avec des paillettes intérieures qui brillent dans l'obscurité et des ornements ottomans.",
+  "works": [
+    {
+      "slug": "saltanat-1",
+      "title": "Saltanat",
+      "title_tr": "Saltanat",
+      "year": "2026",
+      "medium": "Technique mixte / libre (argile céramique, poudre de bronze, poudre de velours et motifs traditionnels)",
+      "medium_tr": "Serbest teknik (seramik çamuru, bronz tozu, kadife tozu ve geleneksel motif işlemeleri)",
+      "dimensions": "50 x 70 cm",
+      "price": "60.000 TL",
+      "image": "ist-oya-candar-01.jpeg"
+    },
+    {
+      "slug": "saltanat-2",
+      "title": "Saltanat",
+      "title_tr": "Saltanat",
+      "year": "2026",
+      "medium": "Technique mixte / libre (argile céramique, poudre de bronze, poudre de velours et motifs traditionnels)",
+      "medium_tr": "Serbest teknik (seramik çamuru, bronz tozu, kadife tozu ve geleneksel motif işlemeleri)",
+      "dimensions": "50 x 70 cm",
+      "price": "60.000 TL",
+      "image": "ist-oya-candar-02.jpeg"
+    },
+    {
+      "slug": "eser-40x40",
+      "title": "Œuvre 40 x 40 cm",
+      "title_tr": "Eser (40 x 40 cm)",
+      "year": "2026",
+      "medium": "Technique mixte sur toile (céramique/plâtre, relief, couleurs ottomanes et poudre de bronze)",
+      "medium_tr": "Tuval üzeri karma teknik (seramik/alçı, rölyef, Osmanlı renkleri ve bronz tozu)",
+      "dimensions": "40 x 40 cm",
+      "price": "28.000 TL",
+      "image": "ist-oya-candar-03.jpeg"
+    },
+    {
+      "slug": "eser-35x50",
+      "title": "Œuvre 35 x 50 cm",
+      "title_tr": "Eser (35 x 50 cm)",
+      "year": "2026",
+      "medium": "Technique mixte sur toile (céramique/plâtre, relief, couleurs ottomanes et poudre de bronze)",
+      "medium_tr": "Tuval üzeri karma teknik (seramik/alçı, rölyef, Osmanlı renkleri ve bronz tozu)",
+      "dimensions": "35 x 50 cm",
+      "price": "20.000 TL",
+      "image": "ist-oya-candar-04.jpeg"
+    },
+    {
+      "slug": "cini-tabak-1",
+      "title": "Assiette en çini",
+      "title_tr": "Çini Tabak",
+      "year": "2026",
+      "medium": "Çini / Céramique",
+      "medium_tr": "Çini",
+      "dimensions": "30 cm çap",
+      "price": "15.000 TL",
+      "image": "ist-oya-candar-05.jpeg"
+    },
+    {
+      "slug": "cini-tabak-2",
+      "title": "Assiette en çini",
+      "title_tr": "Çini Tabak",
+      "year": "2026",
+      "medium": "Çini / Céramique",
+      "medium_tr": "Çini",
+      "dimensions": "30 cm çap",
+      "price": "15.000 TL",
+      "image": "ist-oya-candar-06.jpeg"
+    }
+  ]
 }
