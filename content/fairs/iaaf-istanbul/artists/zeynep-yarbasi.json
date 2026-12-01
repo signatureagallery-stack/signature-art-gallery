@@ -3,10 +3,54 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "ist-zeynep-yarbasi-afis.png",
-  "order": 18,
-  "bio_fr": "",
   "bio_tr": "",
-  "manifesto_fr": "",
-  "manifesto_tr": "",
-  "works": []
+  "bio_fr": "",
+  "manifesto_tr": "Aura Royal\nAura Royal, ışığın ve enerjinin zarafetle buluştuğu özgün bir sanat parçasıdır. El işçiliğiyle hayat bulan bu özel tasarımın merkezinde sitrin, ametist ve kristal kuvars taşları yer alır; her biri bolluk, denge ve arınma enerjisini estetik bir bütünlük içinde yansıtır. Lüks iç mekânlar için tasarlanan Aurora Royal, modern zarafeti sanatsal ifade ile birleştiren seçkin bir imza parçadır.\n\nAtatürk\nMustafa Kemal Atatürk’ün silüeti ve imzasını merkezine alan bu özel eser, yalnızca estetik bir kompozisyon değil; aynı zamanda zarafet, vizyon ve tarihsel hafızaya duyulan derin saygının güçlü bir yansımasıdır. İnce işçilikle şekillenen çizgisel yapı, sade ama etkileyici bir anlatım dili kurarak esere asil ve zamansız bir karakter kazandırır.\n\nZamansız Harmoni\nHeykelsi etkisi ve incelikle örülmüş kompozisyonuyla bu eser, materyalin zarafetini sanatsal bir prestije dönüştürüyor. Güçlü duruşu ve dengeli paletiyle seçkin mekânlarda sofistike bir atmosfer kuruyor.\n\nSessiz Çığlık\nDerin kırmızının çarpıcı yoğunluğu ile siyah formun güçlü duruşunu bir araya getirerek duygunun en rafine halini görünür kılar. İçsel gerilim, asalet ve ifade gücü arasında kurduğu dengeli ilişki sayesinde eser, yalnızca bir görsel kompozisyon değil; aynı zamanda mekânda güçlü bir karakter yaratan sanatsal bir odak noktasıdır.",
+  "manifesto_fr": "Aura Royal\nAura Royal est une création artistique singulière où la lumière et l'énergie rencontrent l'élégance. Au cœur de cette pièce façonnée à la main prennent place la citrine, l'améthyste et le quartz cristal ; chacune reflète l'énergie d'abondance, d'équilibre et de purification dans une unité esthétique. Conçue pour les intérieurs raffinés, cette œuvre signature allie élégance moderne et expression artistique.\n\nAtatürk\nCentrée sur la silhouette et la signature de Mustafa Kemal Atatürk, cette œuvre particulière dépasse la simple composition esthétique : elle traduit avec force l'élégance, la vision et un profond respect envers la mémoire historique. Sa structure linéaire façonnée avec finesse instaure un langage sobre mais saisissant, conférant à l'œuvre un caractère noble et intemporel.\n\nHarmonie intemporelle (Zamansız Harmoni)\nPar son effet sculptural et sa composition tressée avec délicatesse, cette œuvre transforme l'élégance du matériau en un prestige artistique. Sa présence affirmée et sa palette équilibrée créent une atmosphère sophistiquée dans des espaces choisis.\n\nCri silencieux (Sessiz Çığlık)\nEn réunissant l'intensité saisissante d'un rouge profond et la force de la forme noire, l'œuvre rend visible l'émotion dans sa forme la plus épurée. Grâce à l'équilibre qu'elle tisse entre tension intérieure, noblesse et puissance d'expression, elle constitue non seulement une composition visuelle, mais aussi un point focal artistique qui imprime une forte identité à l'espace.",
+  "works": [
+    {
+      "slug": "aura-royal",
+      "title": "Aura Royal",
+      "title_tr": "Aura Royal",
+      "year": "2026",
+      "medium": "Filographie (avec citrine, améthyste et quartz cristal)",
+      "medium_tr": "Filografi (sitrin, ametist ve kristal kuvars taşlı)",
+      "dimensions": "120 x 60 cm",
+      "price": "76.000 TL",
+      "image": "ist-zeynep-yarbasi-01.jpeg"
+    },
+    {
+      "slug": "ataturk",
+      "title": "Atatürk",
+      "title_tr": "Atatürk",
+      "year": "2026",
+      "medium": "Filographie sur miroir",
+      "medium_tr": "Ayna üzeri filografi",
+      "dimensions": "50 x 40 cm",
+      "price": "38.000 TL",
+      "image": "ist-zeynep-yarbasi-02.jpeg"
+    },
+    {
+      "slug": "zamansiz-harmoni",
+      "title": "Harmonie intemporelle",
+      "title_tr": "Zamansız Harmoni",
+      "year": "2026",
+      "medium": "Filographie",
+      "medium_tr": "Filografi",
+      "dimensions": "50 x 50 cm",
+      "price": "45.000 TL",
+      "image": "ist-zeynep-yarbasi-03.jpeg"
+    },
+    {
+      "slug": "sessiz-ciglik",
+      "title": "Cri silencieux",
+      "title_tr": "Sessiz Çığlık",
+      "year": "2026",
+      "medium": "Filographie",
+      "medium_tr": "Filografi",
+      "dimensions": "40 x 55 cm",
+      "price": "48.000 TL",
+      "image": "ist-zeynep-yarbasi-04.jpeg"
+    }
+  ]
 }
