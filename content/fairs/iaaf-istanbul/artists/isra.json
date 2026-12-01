@@ -3,10 +3,43 @@
   "country": "Turquie",
   "country_tr": "Türkiye",
   "poster": "isra-afis.png",
-  "order": 19,
-  "bio_fr": "",
-  "bio_tr": "",
-  "manifesto_fr": "",
+  "bio_tr": "İçimden gelenleri resmediyorum. Biraz his, bolca resim, iç sesim. Eserler, kumaş üzerine yağlı boya tekniği. Retro pop-art. Bursa.",
+  "bio_fr": "Je peins ce qui vient de mon intérieur. Un peu d'émotion, beaucoup de peinture, ma voix intérieure. Œuvres réalisées à la peinture à l'huile sur tissu. Pop-art rétro. Bursa.",
   "manifesto_tr": "",
-  "works": []
+  "manifesto_fr": "",
+  "works": [
+    {
+      "slug": "pop-art-1",
+      "title": "Pop Art",
+      "title_tr": "Pop Art",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik boya",
+      "dimensions": "50 x 70 cm",
+      "price": "20.000 TL",
+      "image": "ist-isra-01.jpeg"
+    },
+    {
+      "slug": "pop-art-2",
+      "title": "Pop Art",
+      "title_tr": "Pop Art",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik boya",
+      "dimensions": "50 x 70 cm",
+      "price": "20.000 TL",
+      "image": "ist-isra-02.jpeg"
+    },
+    {
+      "slug": "pop-art-3",
+      "title": "Pop Art",
+      "title_tr": "Pop Art",
+      "year": "2026",
+      "medium": "Acrylique sur toile",
+      "medium_tr": "Tuval üzeri akrilik boya",
+      "dimensions": "50 x 70 cm",
+      "price": "20.000 TL",
+      "image": "ist-isra-03.jpeg"
+    }
+  ]
 }
