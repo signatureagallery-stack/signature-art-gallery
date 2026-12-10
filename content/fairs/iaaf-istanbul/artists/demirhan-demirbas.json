@@ -61,6 +61,9 @@
       "medium_tr": "Akrilik",
       "dimensions": "35 x 50 cm",
       "price": "20.000 TL",
+      "status": "sold",
+      "status_tr": "Satıldı",
+      "status_fr": "Vendu",
       "image": "ist-demirhan-demirbas-05.jpeg"
     },
     {
@@ -72,6 +75,9 @@
       "medium_tr": "Akrilik",
       "dimensions": "35 x 50 cm",
       "price": "20.000 TL",
+      "status": "sold",
+      "status_tr": "Satıldı",
+      "status_fr": "Vendu",
       "image": "ist-demirhan-demirbas-06.jpeg"
     }
   ]
