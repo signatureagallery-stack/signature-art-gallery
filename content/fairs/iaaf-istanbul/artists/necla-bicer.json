@@ -28,6 +28,9 @@
       "medium_tr": "Suluboya (ikili eser seti / diptik)",
       "dimensions": "35 x 50 cm (chaque œuvre)",
       "price": "35.000 TL",
+      "status": "sold",
+      "status_tr": "Satıldı",
+      "status_fr": "Vendu",
       "image": "ist-necla-bicer-02.jpeg"
     },
     {
