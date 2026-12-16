@@ -7,9 +7,12 @@
 // exposition. Aucune œuvre, aucun placement, aucune salle Three.js.
 const { formidable } = require('formidable');
 const fs = require('fs');
+const path = require('path');
 const sharp = require('sharp');
 const { isValidSession } = require('./_auth');
 const { githubPutFile } = require('./_github');
+
+const ALLOWED_AUDIO_EXT = ['mp3', 'wav', 'ogg', 'm4a', 'aac'];
 
 async function handler(req, res) {
   if (!isValidSession(req)) {
@@ -25,11 +28,15 @@ async function handler(req, res) {
     // Plafond relevé par rapport à add-artwork.js : un fichier audio est
     // généralement plus volumineux qu'une image. Même mécanisme (formidable),
     // pas de nouveau système.
-    // allowEmptyFiles: true — nécessaire car le champ audio (facultatif)
-    // envoie un fichier vide (0 octet) quand rien n'est sélectionné ;
-    // sans ça, formidable rejette l'intégralité du formulaire avant même
+    // allowEmptyFiles: true + minFileSize: 0 — nécessaire car le champ audio
+    // (facultatif) peut envoyer un fichier vide (0 octet) quand rien n'est
+    // sélectionné ; sans ça, formidable rejette le formulaire avant même
     // d'atteindre la vérification "audio fourni ou non" ci-dessous.
-    const form = formidable({ maxFileSize: 30 * 1024 * 1024, allowEmptyFiles: true }); // 30 Mo max en entrée
+    const form = formidable({
+      maxFileSize: 30 * 1024 * 1024, // 30 Mo max en entrée
+      allowEmptyFiles: true,
+      minFileSize: 0,
+    });
     const [fields, files] = await form.parse(req);
 
     const get = (f) => (Array.isArray(fields[f]) ? fields[f][0] : fields[f]) || '';
@@ -55,6 +62,35 @@ async function handler(req, res) {
       return;
     }
 
+    // Validation complète de la couverture et de l'audio avant tout traitement
+    // Sharp ou publication sur GitHub, afin qu'aucun média ne soit publié si
+    // une validation échoue.
+    const imageFile = Array.isArray(files.cover_image) ? files.cover_image[0] : files.cover_image;
+    if (!imageFile || !imageFile.filepath || typeof imageFile.size !== 'number' || imageFile.size <= 0) {
+      res.status(400).json({ error: 'Image de couverture manquante ou vide.' });
+      return;
+    }
+
+    const audioFile = Array.isArray(files.audio) ? files.audio[0] : files.audio;
+    let hasValidAudio = false;
+    let audioExt = '';
+
+    if (audioFile && typeof audioFile.size === 'number' && audioFile.size > 0) {
+      if (!audioFile.filepath) {
+        res.status(400).json({ error: 'Fichier audio invalide.' });
+        return;
+      }
+      const sourceName = audioFile.originalFilename || audioFile.newFilename || '';
+      const rawExt = path.extname(sourceName).replace(/^\./, '').toLowerCase();
+      audioExt = rawExt || (sourceName.includes('.') ? sourceName.split('.').pop().toLowerCase() : '');
+
+      if (!ALLOWED_AUDIO_EXT.includes(audioExt)) {
+        res.status(400).json({ error: 'Format audio non supporté (mp3, wav, ogg, m4a, aac).' });
+        return;
+      }
+      hasValidAudio = true;
+    }
+
     const slugify = (s) =>
       s
         .toLowerCase()
@@ -66,12 +102,6 @@ async function handler(req, res) {
     const baseSlug = slugify(title) || `exposition-${Date.now()}`;
     const uniqueSuffix = Date.now().toString(36);
     const slug = `${baseSlug}-${uniqueSuffix}`;
-
-    const imageFile = Array.isArray(files.cover_image) ? files.cover_image[0] : files.cover_image;
-    if (!imageFile) {
-      res.status(400).json({ error: 'Image de couverture manquante.' });
-      return;
-    }
 
     // Redimensionnement + compression avant envoi (build.js optimisera en WebP au build)
     const buffer = fs.readFileSync(imageFile.filepath);
@@ -93,21 +123,11 @@ async function handler(req, res) {
     // aux œuvres. Même mécanisme de publication que la couverture
     // (githubPutFile), aucun nouveau système de stockage. Pas de traitement
     // Sharp ici (réservé aux images).
-    const audioFile = Array.isArray(files.audio) ? files.audio[0] : files.audio;
     let audioFileName = null;
 
-    if (audioFile && audioFile.size > 0) {
-      const ALLOWED_AUDIO_EXT = ['mp3', 'wav', 'ogg', 'm4a', 'aac'];
-      const originalName = audioFile.originalFilename || '';
-      const ext = originalName.includes('.') ? originalName.split('.').pop().toLowerCase() : '';
-
-      if (!ALLOWED_AUDIO_EXT.includes(ext)) {
-        res.status(400).json({ error: 'Format audio non supporté (mp3, wav, ogg, m4a, aac).' });
-        return;
-      }
-
+    if (hasValidAudio) {
       const audioBuffer = fs.readFileSync(audioFile.filepath);
-      audioFileName = `${slug}-audio.${ext}`;
+      audioFileName = `${slug}-audio.${audioExt}`;
 
       await githubPutFile(
         `assets/audio/expositions/${audioFileName}`,
