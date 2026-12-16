@@ -1,0 +1,29 @@
+{
+  "exhibition_slug": "birbirden-uluslararasi-karma-sergisi",
+  "placements": [
+    {
+      "artwork_id": "art-msyjyrat-4w8v",
+      "room": "room1",
+      "wall": "south",
+      "position_m": 1.28
+    },
+    {
+      "artwork_id": "art-mspmj5p4-9mfg",
+      "room": "room1",
+      "wall": "south",
+      "position_m": 2.78
+    },
+    {
+      "artwork_id": "art-mspmi0c1-4vfp",
+      "room": "room1",
+      "wall": "south",
+      "position_m": 4.43
+    },
+    {
+      "artwork_id": "art-mspmgxh3-mg69",
+      "room": "room1",
+      "wall": "west",
+      "position_m": 1.56
+    }
+  ]
+}
