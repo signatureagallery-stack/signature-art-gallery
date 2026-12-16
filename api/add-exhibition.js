@@ -76,20 +76,34 @@ async function handler(req, res) {
     let audioExt = '';
 
     if (audioFile && typeof audioFile.size === 'number' && audioFile.size > 0) {
-      if (!audioFile.filepath) {
-        res.status(400).json({ error: 'Fichier audio invalide.' });
-        return;
-      }
-      const sourceName = audioFile.originalFilename || audioFile.newFilename || '';
-      const rawExt = path.extname(sourceName).replace(/^\./, '').toLowerCase();
-      audioExt = rawExt || (sourceName.includes('.') ? sourceName.split('.').pop().toLowerCase() : '');
+  if (!audioFile.filepath) {
+    res.status(400).json({ error: 'Fichier audio invalide.' });
+    return;
+  }
 
-      if (!ALLOWED_AUDIO_EXT.includes(audioExt)) {
-        res.status(400).json({ error: 'Format audio non supporté (mp3, wav, ogg, m4a, aac).' });
-        return;
-      }
-      hasValidAudio = true;
-    }
+  const originalName = typeof audioFile.originalFilename === 'string'
+    ? audioFile.originalFilename.trim()
+    : '';
+
+  if (!originalName) {
+    res.status(400).json({ error: 'Nom de fichier audio original manquant.' });
+    return;
+  }
+
+  audioExt = path.extname(originalName).replace(/^\./, '').toLowerCase();
+
+  if (!audioExt) {
+    res.status(400).json({ error: 'Extension du fichier audio manquante.' });
+    return;
+  }
+
+  if (!ALLOWED_AUDIO_EXT.includes(audioExt)) {
+    res.status(400).json({ error: 'Format audio non supporté (mp3, wav, ogg, m4a, aac).' });
+    return;
+  }
+
+  hasValidAudio = true;
+}
 
     const slugify = (s) =>
       s
