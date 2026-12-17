@@ -94,18 +94,6 @@
         <div class="hint">Optimisée automatiquement au prochain déploiement (WebP + miniature).</div>
       </div>
 
-      <div class="field">
-        <label>Audio de l'exposition (facultatif)</label>
-        <input type="file" id="audio-input" name="audio" accept="audio/*">
-        <div class="hint">Son d'ambiance de la visite. Facultatif — une exposition peut ne pas en avoir.</div>
-        <div id="audio-preview-wrap" style="display:none; margin-top:10px;">
-          <audio id="audio-preview" controls style="width:100%;"></audio>
-          <div style="margin-top:8px;">
-            <button type="button" id="audio-clear-btn" class="secondary-btn">Retirer l'audio</button>
-          </div>
-        </div>
-      </div>
-
       <button type="submit" id="submit-btn">Créer l'exposition</button>
       <div id="create-error" class="error-msg"></div>
       <div id="create-success" class="success-msg"></div>
@@ -144,30 +132,6 @@
     if (e.key === 'Enter') document.getElementById('login-btn').click();
   });
 
-  const audioInput = document.getElementById('audio-input');
-  const audioPreviewWrap = document.getElementById('audio-preview-wrap');
-  const audioPreview = document.getElementById('audio-preview');
-  let audioObjectUrl = null;
-
-  audioInput.addEventListener('change', () => {
-    if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
-    const file = audioInput.files[0];
-    if (!file) {
-      audioPreviewWrap.style.display = 'none';
-      return;
-    }
-    audioObjectUrl = URL.createObjectURL(file);
-    audioPreview.src = audioObjectUrl;
-    audioPreviewWrap.style.display = 'block';
-  });
-
-  document.getElementById('audio-clear-btn').addEventListener('click', () => {
-    audioInput.value = '';
-    if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
-    audioPreview.removeAttribute('src');
-    audioPreviewWrap.style.display = 'none';
-  });
-
   function logout() {
     document.cookie = 'sag_session=; Max-Age=0; Path=/;';
     location.reload();
@@ -184,21 +148,12 @@
     btn.textContent = 'Création en cours…';
 
     const formData = new FormData(e.target);
-    const audioFile = audioInput && audioInput.files ? audioInput.files[0] : null;
-    if (!audioFile || audioFile.size === 0) {
-      formData.delete('audio');
-    }
-
     try {
       const r = await fetch('/api/add-exhibition', { method: 'POST', body: formData });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || 'Erreur inconnue');
       okEl.textContent = "Exposition créée ! Le site se met à jour automatiquement (1-2 minutes).";
       e.target.reset();
-      if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
-      audioObjectUrl = null;
-      audioPreview.removeAttribute('src');
-      audioPreviewWrap.style.display = 'none';
     } catch (err) {
       errEl.textContent = err.message;
     } finally {
