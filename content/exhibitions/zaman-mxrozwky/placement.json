@@ -1,0 +1,29 @@
+{
+  "exhibition_slug": "zaman-mxrozwky",
+  "placements": [
+    {
+      "artwork_id": "art-msyjyrat-4w8v",
+      "room": "room1",
+      "wall": "south",
+      "position_m": 3.06
+    },
+    {
+      "artwork_id": "art-mspmj5p4-9mfg",
+      "room": "room1",
+      "wall": "south",
+      "position_m": 6.51
+    },
+    {
+      "artwork_id": "art-mspmi0c1-4vfp",
+      "room": "room1",
+      "wall": "west",
+      "position_m": 3.61
+    },
+    {
+      "artwork_id": "art-mspmgxh3-mg69",
+      "room": "room1",
+      "wall": "west",
+      "position_m": 11.06
+    }
+  ]
+}
