@@ -124,6 +124,16 @@
   let placements = []; // { artwork_id, room, wall, position_m }
   let currentSlug = null;
 
+  function getRequestedSlugFromUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search || '');
+      const slug = params.get('slug');
+      return slug ? slug.trim() : '';
+    } catch {
+      return '';
+    }
+  }
+
   async function checkSession() {
     const r = await fetch('/api/artworks');
     if (r.status === 200) { showApp(); init(); }
@@ -162,10 +172,16 @@
     const data = await r.json();
     const list = data.exhibitions || [];
     if (list.length === 0) {
-     sel.innerHTML = "<option>Aucune exposition – créez-en une d'abord</option>";
+      sel.innerHTML = "<option>Aucune exposition – créez-en une d'abord</option>";
       return;
     }
     sel.innerHTML = list.map(e => `<option value="${e.slug}">${e.title} (${e.status})</option>`).join('');
+
+    const requestedSlug = getRequestedSlugFromUrl();
+    if (requestedSlug && list.some(e => e.slug === requestedSlug)) {
+      sel.value = requestedSlug;
+    }
+
     document.getElementById('save-btn').disabled = false;
     await onExhibitionChange();
   }
@@ -242,8 +258,6 @@
 
         if (payload.type === 'new') {
           if (placements.some(p => p.artwork_id === payload.artwork_id)) {
-            // Une œuvre de la bibliothèque n'occupe qu'un seul emplacement dans
-            // CETTE exposition à la fois — on la déplace plutôt que la dupliquer.
             const existing = placements.find(p => p.artwork_id === payload.artwork_id);
             existing.room = room; existing.wall = wall; existing.position_m = positionM;
           } else {
