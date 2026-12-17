@@ -148,6 +148,7 @@
     btn.textContent = 'Création en cours…';
 
     const formData = new FormData(e.target);
+formData.delete('audio');
     try {
       const r = await fetch('/api/add-exhibition', { method: 'POST', body: formData });
       const data = await r.json();
