@@ -7,12 +7,9 @@
 // exposition. Aucune œuvre, aucun placement, aucune salle Three.js.
 const { formidable } = require('formidable');
 const fs = require('fs');
-const path = require('path');
 const sharp = require('sharp');
 const { isValidSession } = require('./_auth');
 const { githubPutFile } = require('./_github');
-
-const ALLOWED_AUDIO_EXT = ['mp3', 'wav', 'ogg', 'm4a', 'aac'];
 
 async function handler(req, res) {
   if (!isValidSession(req)) {
@@ -25,13 +22,6 @@ async function handler(req, res) {
   }
 
   try {
-    // Plafond relevé par rapport à add-artwork.js : un fichier audio est
-    // généralement plus volumineux qu'une image. Même mécanisme (formidable),
-    // pas de nouveau système.
-    // allowEmptyFiles: true + minFileSize: 0 — nécessaire car le champ audio
-    // (facultatif) peut envoyer un fichier vide (0 octet) quand rien n'est
-    // sélectionné ; sans ça, formidable rejette le formulaire avant même
-    // d'atteindre la vérification "audio fourni ou non" ci-dessous.
     const form = formidable({
       maxFileSize: 30 * 1024 * 1024, // 30 Mo max en entrée
       allowEmptyFiles: true,
@@ -62,48 +52,11 @@ async function handler(req, res) {
       return;
     }
 
-    // Validation complète de la couverture et de l'audio avant tout traitement
-    // Sharp ou publication sur GitHub, afin qu'aucun média ne soit publié si
-    // une validation échoue.
     const imageFile = Array.isArray(files.cover_image) ? files.cover_image[0] : files.cover_image;
     if (!imageFile || !imageFile.filepath || typeof imageFile.size !== 'number' || imageFile.size <= 0) {
       res.status(400).json({ error: 'Image de couverture manquante ou vide.' });
       return;
     }
-
-    const audioFile = Array.isArray(files.audio) ? files.audio[0] : files.audio;
-    let hasValidAudio = false;
-    let audioExt = '';
-
-    if (audioFile && typeof audioFile.size === 'number' && audioFile.size > 0) {
-  if (!audioFile.filepath) {
-    res.status(400).json({ error: 'Fichier audio invalide.' });
-    return;
-  }
-
-  const originalName = typeof audioFile.originalFilename === 'string'
-    ? audioFile.originalFilename.trim()
-    : '';
-
-  if (!originalName) {
-    res.status(400).json({ error: 'Nom de fichier audio original manquant.' });
-    return;
-  }
-
-  audioExt = path.extname(originalName).replace(/^\./, '').toLowerCase();
-
-  if (!audioExt) {
-    res.status(400).json({ error: 'Extension du fichier audio manquante.' });
-    return;
-  }
-
-  if (!ALLOWED_AUDIO_EXT.includes(audioExt)) {
-    res.status(400).json({ error: 'Format audio non supporté (mp3, wav, ogg, m4a, aac).' });
-    return;
-  }
-
-  hasValidAudio = true;
-}
 
     const slugify = (s) =>
       s
@@ -133,26 +86,8 @@ async function handler(req, res) {
       `Ajout couverture exposition : ${title}`
     );
 
-    // Audio de l'exposition (facultatif) — appartient à l'exposition, pas
-    // aux œuvres. Même mécanisme de publication que la couverture
-    // (githubPutFile), aucun nouveau système de stockage. Pas de traitement
-    // Sharp ici (réservé aux images).
-    let audioFileName = null;
-
-    if (hasValidAudio) {
-      const audioBuffer = fs.readFileSync(audioFile.filepath);
-      audioFileName = `${slug}-audio.${audioExt}`;
-
-      await githubPutFile(
-        `assets/audio/expositions/${audioFileName}`,
-        audioBuffer.toString('base64'),
-        `Ajout audio exposition : ${title}`
-      );
-    }
-
     // Structure conforme au schéma exhibition.json déjà en production
-    // (Module A). Aucun champ "artworks"/"rooms" à ce stade — Étape 1
-    // uniquement, l'attribution des œuvres viendra dans une étape suivante.
+    // (Module A), sans champ audio. Aucun champ "artworks"/"rooms" à ce stade.
     const exhibitionData = {
       slug,
       status,
@@ -164,7 +99,6 @@ async function handler(req, res) {
       date_start: dateStart,
       date_end: dateEnd,
       cover_image: imageName,
-      audio: audioFileName, // null si aucun fichier fourni (champ facultatif)
     };
 
     const jsonPath = `content/exhibitions/${slug}/exhibition.json`;
