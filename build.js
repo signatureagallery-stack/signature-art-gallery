@@ -443,15 +443,15 @@ function exhibitionIndexPage(exhibitions, lang) {
     visit: isTR ? 'Sergiyi Ziyaret Et' : "Visiter l'exposition",
   };
 
-  // Seules les expositions publiées apparaissent sur le site public (jamais les brouillons)
-  const publicExhibitions = exhibitions.filter(e => e.status !== 'brouillon');
+  // Seules les expositions en ligne apparaissent dans les listes publiques.
+const activePublicExhibitions = exhibitions.filter(e => e.status === 'en_ligne');
 
   const statusLabel = (status) => {
     if (status === 'archivee') return t.archived;
     return t.ongoing;
   };
 
-  const cards = publicExhibitions.map(exh => {
+  const cards = activePublicExhibitions.map(exh => {
     const title = isTR ? (exh.title_tr || exh.title) : exh.title;
     const dates = `${exh.date_start} — ${exh.date_end}`;
     const href = birbirden.hasArtists(ROOT, exh.slug) ? `expositions/${exh.slug}/` : `expositions/${exh.slug}.html`;    const cover = exh.coverThumb || '';
@@ -472,7 +472,7 @@ function exhibitionIndexPage(exhibitions, lang) {
   </div>`;
   }).join('\n');
 
-  const gridOrEmpty = publicExhibitions.length
+  const gridOrEmpty = activePublicExhibitions.length
     ? `<div class="exhibitions-grid">\n${cards}\n</div>`
     : `<div class="exhibitions-empty">${t.no_exhibitions}</div>`;
 
@@ -696,7 +696,11 @@ async function main() {
   fs.writeFileSync(path.join(ROOT, 'tr', 'expositions.html'), exhibitionIndexPage(exhibitions, 'tr'), 'utf-8');
 
   console.log('→ Génération des pages exposition (FR)...');
-  const publicExhibitions = exhibitions.filter(e => e.status !== 'brouillon' && !birbirden.hasArtists(ROOT, e.slug));  if (!fs.existsSync(path.join(ROOT, 'expositions'))) fs.mkdirSync(path.join(ROOT, 'expositions'));
+  const publicExhibitions = exhibitions.filter(e => e.status === 'en_ligne' && !birbirden.hasArtists(ROOT, e.slug));
+
+if (!fs.existsSync(path.join(ROOT, 'expositions'))) {
+  fs.mkdirSync(path.join(ROOT, 'expositions'));
+}
   for (const exh of publicExhibitions) {
     fs.writeFileSync(path.join(ROOT, 'expositions', `${exh.slug}.html`), exhibitionPage(exh, 'fr'), 'utf-8');
   }
