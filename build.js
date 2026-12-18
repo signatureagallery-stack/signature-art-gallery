@@ -304,16 +304,12 @@ function expoPage(expo, lang) {
     intro: "Signature Art Gallery'nin dijital sergileri, sanatçıların ve eserlerinin uluslararası bir kitle nezdinde görünürlüğünü artırmayı amaçlamaktadır.",
     intro2: "Bu format, İstanbul dışında veya yurt dışında ikamet eden sanatçıların, eserlerinin bir fotoğrafı üzerinden profesyonel bir sergiye katılmasına imkân tanırken; nakliye, sigorta ve taşıma sırasında hasar riskiyle ilgili maliyetleri de azaltır.",
     no_expo: "Şu anda aktif bir sergi bulunmuyor. Yakında.",
-    pricing_label: "Katılım Ücretleri",
-    p1: "1-3 eser", p1price: "2.500 TL", p2: "4-6 eser", p2price: "4.800 TL",
     candidater: "Başvur →", instagram: "Instagram ↗", retour: "← Geri",
   } : {
     label: "Exposition virtuelle", title: expo.title || "Exposition virtuelle",
     intro: "Les expositions virtuelles de Signature Art Gallery ont pour objectif d'accroître la visibilité des artistes et de leurs œuvres auprès d'un public international.",
     intro2: "Ce format permet aux artistes résidant hors d'Istanbul ou à l'étranger de participer à une exposition professionnelle à partir d'une photographie de leur œuvre, tout en réduisant les coûts liés au transport, aux assurances et aux risques de détérioration pendant l'expédition.",
     no_expo: "Aucune exposition active pour le moment. À venir.",
-    pricing_label: "Tarifs de participation",
-    p1: "1 à 3 œuvres", p1price: "2 500 TL", p2: "4 à 6 œuvres", p2price: "4 800 TL",
     candidater: "Candidater →", instagram: "Instagram ↗", retour: "← Retour",
   };
 
@@ -347,17 +343,6 @@ function expoPage(expo, lang) {
   </div>
 
   ${viewer}
-
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:500px; margin:48px 0;">
-    <div style="border:1px solid rgba(11,11,12,0.15); padding:20px;">
-      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6; text-transform:uppercase; margin-bottom:8px;">${t.p1}</div>
-      <div style="font-family:'Fraunces',serif; font-size:26px; color:var(--signature);">${t.p1price}</div>
-    </div>
-    <div style="border:1px solid rgba(11,11,12,0.15); padding:20px;">
-      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6; text-transform:uppercase; margin-bottom:8px;">${t.p2}</div>
-      <div style="font-family:'Fraunces',serif; font-size:26px; color:var(--signature);">${t.p2price}</div>
-    </div>
-  </div>
 
   <a href="${candidatureHref}" style="display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase; background:var(--signature); color:#fff; padding:16px 32px;">${t.candidater}</a>
 </section>
