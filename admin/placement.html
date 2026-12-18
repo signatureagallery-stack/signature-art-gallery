@@ -90,6 +90,7 @@
   <div class="toolbar">
     <select id="exhibition-select"><option>Chargement des expositions…</option></select>
     <button id="save-btn" disabled>Enregistrer le placement</button>
+    <button id="preview-gallery-btn" type="button" disabled style="background:#0b0b0c; border:1px solid #0b0b0c;">Voir la galerie 3D</button>
     <span id="save-feedback" style="font-family:'IBM Plex Mono',monospace; font-size:11px;"></span>
   </div>
   <div class="scale-note">Échelle : 1 m ≈ 40 px. Placement libre — aucun nombre maximal d'œuvres par mur.</div>
@@ -158,6 +159,10 @@
     await loadExhibitions();
     document.getElementById('exhibition-select').addEventListener('change', onExhibitionChange);
     document.getElementById('save-btn').addEventListener('click', savePlacement);
+    document.getElementById('preview-gallery-btn').addEventListener('click', () => {
+      if (!currentSlug) return;
+      window.open(`/admin/gallery-test.html?slug=${encodeURIComponent(currentSlug)}`, '_blank', 'noopener');
+    });
   }
 
   async function loadArtworks() {
@@ -183,6 +188,7 @@
     }
 
     document.getElementById('save-btn').disabled = false;
+    document.getElementById('preview-gallery-btn').disabled = false;
     await onExhibitionChange();
   }
 
@@ -213,8 +219,8 @@
         <div class="lib-item${used ? ' used' : ''}" draggable="true" data-id="${a.id}">
           <img src="/assets/images/artworks/${a.image || ''}" alt="">
           <div class="meta">
-            <div class="t">${a.titre_fr || '(sans titre)'}</div>
-            <div>${a.artiste || ''}</div>
+            <div class="t">${a.title_fr || '(sans titre)'}</div>
+            <div>${a.artist || ''}</div>
             <div class="d">${dim} — ${a.category}</div>
           </div>
         </div>`;
@@ -330,7 +336,7 @@
     }
     el.innerHTML = '<ol>' + ordered.map(p => {
       const a = artworkById(p.artwork_id);
-      return `<li>${a ? (a.titre_fr || '(sans titre)') : '(œuvre introuvable)'} — ${ROOM_LABEL[p.room]}, mur ${WALL_LABEL[p.wall]}</li>`;
+      return `<li>${a ? (a.title_fr || '(sans titre)') : '(œuvre introuvable)'} — ${ROOM_LABEL[p.room]}, mur ${WALL_LABEL[p.wall]}</li>`;
     }).join('') + '</ol>';
   }
 
