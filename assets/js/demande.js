@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       website: document.getElementById('website').value
     };
     try {
-      const response = await fetch('/api/sales-requests', {
+      const response = await fetch('/api/public-gallery', {
         method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify(payload)
       });
