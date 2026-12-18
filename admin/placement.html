@@ -92,6 +92,7 @@
     <select id="exhibition-select"><option>Chargement des expositions…</option></select>
     <button id="save-btn" disabled>Enregistrer le placement</button>
     <button id="preview-gallery-btn" type="button" disabled style="background:#0b0b0c; border:1px solid #0b0b0c;">Voir la galerie 3D</button>
+    <button id="public-gallery-btn" type="button" disabled style="background:#fff; color:#0b0b0c; border:1px solid #0b0b0c;">Voir la galerie publique</button>
     <span id="save-feedback" style="font-family:'IBM Plex Mono',monospace; font-size:11px;"></span>
   </div>
   <div class="scale-note">Échelle : 1 m ≈ 40 px. Placement libre — aucun nombre maximal d'œuvres par mur.</div>
@@ -164,6 +165,10 @@
       if (!currentSlug) return;
       window.open(`/admin/gallery-test.html?slug=${encodeURIComponent(currentSlug)}`, '_blank', 'noopener');
     });
+    document.getElementById('public-gallery-btn').addEventListener('click', () => {
+      if (!currentSlug) return;
+      window.open(`/galerie.html?slug=${encodeURIComponent(currentSlug)}`, '_blank', 'noopener');
+    });
   }
 
   async function loadArtworks() {
@@ -190,6 +195,7 @@
 
     document.getElementById('save-btn').disabled = false;
     document.getElementById('preview-gallery-btn').disabled = false;
+    document.getElementById('public-gallery-btn').disabled = false;
     await onExhibitionChange();
   }
 
