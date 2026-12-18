@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Signature Art Gallery — Exposition virtuelle (version test)</title>
+<title>Signature Art Gallery — Exposition virtuelle</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #141210; overflow: hidden; font-family: -apple-system, sans-serif; }
@@ -217,6 +217,7 @@ async function boot() {
     const res = await fetch(`/assets/data/expositions/${encodeURIComponent(exhibitionSlug)}.json`);
     if (!res.ok) throw new Error("Exposition introuvable ou pas encore publiée.");
     const data = await res.json();
+    document.getElementById('label-right').textContent = data.title || exhibitionSlug;
     const items = data.artworks || [];
     // Reconstruction des deux collections attendues par le moteur (inchangé
     // en aval) à partir du fichier public unique — aucune autre ligne du
@@ -237,12 +238,7 @@ async function boot() {
   }
 
   document.getElementById('loading-overlay').style.display = 'none';
-  const { grouped, missing } = buildWallContents(placements, artworks);
-  const diagEl = document.getElementById('diagnostics');
-  diagEl.style.display = 'block';
-  diagEl.innerHTML = `Placements : ${placements.length - missing.length}/${placements.length} résolus` +
-    (missing.length ? `<div class="missing">Orphelins : ${missing.join(', ')}</div>` : '');
-
+  const { grouped } = buildWallContents(placements, artworks);
   initScene(grouped);
 }
 
@@ -428,7 +424,7 @@ function initScene(grouped) {
   document.getElementById('btn-exit').onclick = () => {
     playing = false; updatePlayBtn();
     if (confirm('Quitter la visite et revenir à la liste des expositions ?')) {
-      window.location.href = 'expositions.html';
+      window.location.href = `/expositions/${encodeURIComponent(exhibitionSlug)}.html`;
     }
   };
   function updatePlayBtn() { document.getElementById('btn-play').textContent = playing ? 'Pause' : 'Play'; }
