@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
       return;
     }
 
-    const datePattern = /^\\d{4}-\\d{2}-\\d{2}$/;
+    const datePattern = /^\d{4}-\\d{2}-\\d{2}$/;
     if (!datePattern.test(exhibition.date_start || '') || !datePattern.test(exhibition.date_end || '')) {
       res.status(404).json({ error: 'Les dates de cette exposition ne sont pas valides.' });
       return;
