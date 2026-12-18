@@ -158,7 +158,9 @@ module.exports = async function handler(req, res) {
       const buffer = await fs.readFile(portfolioFile.filepath);
       totalBytes += buffer.length;
       if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
-        return send(res, 413, { error: 'La taille totale des fichiers dépasse 4 Mo.' });
+        const tooLarge = new Error('La taille totale des fichiers dépasse 4 Mo.');
+        tooLarge.httpCode = 413;
+        throw tooLarge;
       }
       const pdf = validateCandidatePdfBuffer(buffer);
       const pathname = buildPortfolioPathname(candidatureId);
