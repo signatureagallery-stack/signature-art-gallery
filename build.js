@@ -344,7 +344,7 @@ function expoPage(expo, lang) {
 
   ${viewer}
 
-  <a href="${candidatureHref}" style="display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase; background:var(--signature); color:#fff; padding:16px 32px;">${t.candidater}</a>
+  <a href="${candidatureHref}" style="display:inline-block; margin-top:28px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase; background:var(--signature); color:#fff; padding:16px 32px;">${t.candidater}</a>
 </section>
 
 <div style="padding:0 6vw 60px; font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6;"><a href="https://www.instagram.com/signature.artgallery?igsh=YXd2YW15b2YwanY1" target="_blank" style="border-bottom:1px solid rgba(11,11,12,0.3);">${t.instagram}</a></div>
