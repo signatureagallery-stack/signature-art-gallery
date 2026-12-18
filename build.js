@@ -608,8 +608,8 @@ function generatePublicExhibitionData(exhibitions) {
   const today = part('year') + '-' + part('month') + '-' + part('day');
   const eligible = exhibitions.filter(exh =>
     exh.status === 'en_ligne' &&
-    /^\d{4}-\\d{2}-\\d{2}$/.test(exh.date_start || '') &&
-    /^\d{4}-\\d{2}-\\d{2}$/.test(exh.date_end || '') &&
+    /^\d{4}-\d{2}-\d{2}$/.test(exh.date_start || '') &&
+    /^\d{4}-\d{2}-\d{2}$/.test(exh.date_end || '') &&
     today >= exh.date_start && today <= exh.date_end
   );
   const allowedSlugs = new Set(eligible.map(exh => exh.slug));
