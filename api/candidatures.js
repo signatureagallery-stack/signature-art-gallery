@@ -236,10 +236,17 @@ module.exports = async function handler(req, res) {
     }
     const status = error && (error.httpCode === 413 || error.code === 1009 || error.code === 'LIMIT_FILE_SIZE' || error.code === 'LIMIT_TOTAL_FILE_SIZE') ? 413 : 400;
     console.error('[candidatures] Soumission refusée :', status);
+    const rawMessage = error && typeof error.message === 'string' ? error.message : '';
+    const safeMessage = rawMessage &&
+      rawMessage.length <= 180 &&
+      !/[\\r\\n]/.test(rawMessage) &&
+      !/(sql|postgres|neon|blob|sharp|constraint|relation|column|token|secret|stack| at )/i.test(rawMessage)
+      ? rawMessage
+      : 'Impossible de traiter la candidature. Veuillez vérifier vos fichiers et réessayer.';
     return send(res, status, {
       error: status === 413
         ? 'Fichiers trop volumineux. Limite totale : 4 Mo.'
-        : (error && error.message ? error.message : 'Impossible de traiter la candidature.'),
+        : safeMessage,
     });
   } finally {
     const allFiles = Object.values(parsedFiles).flatMap((v) => Array.isArray(v) ? v : [v]);
