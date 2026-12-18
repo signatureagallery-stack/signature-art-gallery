@@ -305,7 +305,7 @@ function expoPage(expo, lang) {
     intro2: "Bu format, İstanbul dışında veya yurt dışında ikamet eden sanatçıların, eserlerinin bir fotoğrafı üzerinden profesyonel bir sergiye katılmasına imkân tanırken; nakliye, sigorta ve taşıma sırasında hasar riskiyle ilgili maliyetleri de azaltır.",
     no_expo: "Şu anda aktif bir sergi bulunmuyor. Yakında.",
     pricing_label: "Katılım Ücretleri",
-    p1: "1-3 eser", p1price: "2.000 TL", p2: "4-6 eser", p2price: "3.800 TL",
+    p1: "1-3 eser", p1price: "2.500 TL", p2: "4-6 eser", p2price: "4.800 TL",
     candidater: "Başvur →", instagram: "Instagram ↗", retour: "← Geri",
   } : {
     label: "Exposition virtuelle", title: expo.title || "Exposition virtuelle",
