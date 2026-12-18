@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demande concernant une œuvre — Signature Art Gallery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--ink:#0b0b0c;--paper:#fff;--signature:#e2087a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f6f3;color:var(--ink);font-family:Inter,sans-serif;padding:36px 6vw 80px}
+main{max-width:900px;margin:0 auto}
+.back{display:inline-block;color:inherit;text-decoration:none;font:11px 'IBM Plex Mono',monospace;opacity:.6;margin-bottom:34px}
+h1{font:500 36px Fraunces,serif;margin-bottom:8px}
+.intro{font-size:14px;line-height:1.7;opacity:.65;margin-bottom:28px}
+.artwork{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:20px;border:1px solid #ddd;background:#fff;margin-bottom:28px}
+.artwork img{width:100%;max-height:220px;object-fit:contain;background:#f3f3f3}
+.artwork h2{font:italic 24px Fraunces,serif;margin:4px 0}
+.artwork .meta{font-size:13px;line-height:1.8;opacity:.7}
+.artwork .price{font-size:17px;font-weight:500;margin-top:10px}
+form{background:#fff;border:1px solid #ddd;padding:28px}
+form h2{font:500 22px Fraunces,serif;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:17px}
+label{display:block;font:10px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.7px;opacity:.65;margin-bottom:7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;background:#fff;font:14px Inter,sans-serif;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+button{background:var(--signature);color:#fff;border:0;padding:15px 24px;font:11px 'IBM Plex Mono',monospace;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+#status{font-size:13px;margin-top:16px;line-height:1.6}
+.error{color:#b3261e}.success{color:#16743a}
+.honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){body{padding:24px 18px 60px}h1{font-size:29px}.artwork{grid-template-columns:1fr}.artwork img{max-height:250px}.grid{grid-template-columns:1fr}form{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" id="back-link" href="/expositions.html">← Retour à la galerie</a>
+<h1 id="page-title">Votre demande</h1>
+<p class="intro" id="page-intro">Votre demande sera transmise directement à Signature Art Gallery. Notre équipe reviendra vers vous.</p>
+<section class="artwork" id="artwork-card" style="display:none;">
+<img id="art-image" src="" alt="">
+<div>
+<div class="meta" id="art-artist"></div>
+<h2 id="art-title"></h2>
+<div class="meta" id="art-dimensions"></div>
+<div class="meta" id="art-technique"></div>
+<div class="price" id="art-price"></div>
+</div>
+</section>
+<form id="sales-form" style="display:none;">
+<h2 id="form-heading">Vos coordonnées</h2>
+<div class="field"><label for="customer-name" id="label-name">Nom complet *</label><input id="customer-name" name="customer_name" required maxlength="160" autocomplete="name"></div>
+<div class="grid">
+<div class="field"><label for="customer-phone" id="label-phone">Téléphone avec indicatif *</label><input id="customer-phone" name="customer_phone" type="tel" required maxlength="40" placeholder="+90 5XX XXX XX XX" autocomplete="tel"></div>
+<div class="field"><label for="customer-email" id="label-email">E-mail (facultatif)</label><input id="customer-email" name="customer_email" type="email" maxlength="254" autocomplete="email"></div>
+</div>
+<div id="delivery-fields" style="display:none;">
+<h2 id="delivery-heading">Informations de livraison</h2>
+<div class="grid">
+<div class="field"><label for="country" id="label-country">Pays *</label><input id="country" name="country" maxlength="100" autocomplete="country-name"></div>
+<div class="field"><label for="city" id="label-city">Ville *</label><input id="city" name="city" maxlength="100" autocomplete="address-level2"></div>
+</div>
+<div class="field"><label for="delivery-address" id="label-address">Adresse de livraison *</label><textarea id="delivery-address" name="delivery_address" maxlength="500" autocomplete="street-address"></textarea></div>
+</div>
+<div id="offer-fields" style="display:none;">
+<h2 id="offer-heading">Votre proposition</h2>
+<div class="grid">
+<div class="field"><label for="proposed-price" id="label-proposed-price">Montant proposé *</label><input id="proposed-price" name="proposed_price" type="number" min="0.01" step="0.01"></div>
+<div class="field"><label for="proposed-currency" id="label-currency">Devise *</label><select id="proposed-currency" name="proposed_currency"><option value="TRY">TRY — Livre turque</option><option value="EUR">EUR — Euro</option><option value="USD">USD — Dollar</option></select></div>
+</div>
+</div>
+<div class="field"><label for="customer-message" id="label-message">Message complémentaire (facultatif)</label><textarea id="customer-message" name="customer_message" maxlength="2000"></textarea></div>
+<div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button type="submit" id="submit-button">Envoyer ma demande</button>
+<div id="status" role="status" aria-live="polite"></div>
+</form>
+</main>
+<script src="/assets/js/demande.js" defer></script>
+</body>
+</html>
