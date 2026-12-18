@@ -90,8 +90,6 @@
           <dd id="ov-dimensions"></dd>
           <dt id="ov-technique-label" style="display:none;">Technique</dt>
           <dd id="ov-technique" style="display:none;"></dd>
-          <dt id="ov-price-label" style="display:none;">Prix</dt>
-          <dd id="ov-price" style="display:none;"></dd>
         </dl>
         <div class="desc" id="ov-desc" style="display:none;"></div>
         <div class="location" id="ov-location"></div>
@@ -214,21 +212,12 @@ function cameraDistanceForArtwork(virtualDims, category, isMobile) {
 async function boot() {
   let artworks, placements;
   try {
-    const res = await fetch(`/assets/data/expositions/${encodeURIComponent(exhibitionSlug)}.json`);
-    if (!res.ok) throw new Error("Exposition introuvable ou pas encore publiée.");
+    const res = await fetch(`/api/public-gallery?slug=${encodeURIComponent(exhibitionSlug)}`);
     const data = await res.json();
-    document.getElementById('label-right').textContent = data.title || exhibitionSlug;
-    const items = data.artworks || [];
-    // Reconstruction des deux collections attendues par le moteur (inchangé
-    // en aval) à partir du fichier public unique — aucune autre ligne du
-    // moteur n'est modifiée.
-    artworks = items.map(a => ({
-      id: a.id, title_fr: a.title_fr, artist: a.artist, technique: a.technique,
-      price_info: a.price_info, desc_fr: a.desc_fr, shape: a.shape,
-      width_cm: a.width_cm, height_cm: a.height_cm, diameter_cm: a.diameter_cm,
-      category: a.category, image: a.image,
-    }));
-    placements = items.map(a => ({ artwork_id: a.id, room: a.room, wall: a.wall, position_m: a.position_m }));
+    if (!res.ok) throw new Error(data.error || "Exposition introuvable ou indisponible.");
+    document.getElementById('label-right').textContent = data.exhibition.title || exhibitionSlug;
+    artworks = data.artworks || [];
+    placements = data.placements || [];
   } catch (err) {
     document.getElementById('loading-overlay').style.display = 'none';
     const errEl = document.getElementById('error-overlay');
@@ -478,17 +467,6 @@ function showArtworkOverlay(d) {
   } else {
     techEl.style.display = 'none';
     techLabelEl.style.display = 'none';
-  }
-
-  const priceEl = document.getElementById('ov-price');
-  const priceLabelEl = document.getElementById('ov-price-label');
-  if (a.price_info) {
-    priceEl.textContent = a.price_info;
-    priceEl.style.display = 'block';
-    priceLabelEl.style.display = 'block';
-  } else {
-    priceEl.style.display = 'none';
-    priceLabelEl.style.display = 'none';
   }
 
   const descEl = document.getElementById('ov-desc');
