@@ -51,29 +51,56 @@ ALTER TABLE candidature_blob_retry_queue
   ADD COLUMN IF NOT EXISTS retry_count INTEGER NOT NULL DEFAULT 0,
   ADD COLUMN IF NOT EXISTS last_error TEXT NOT NULL DEFAULT '';
 
--- Normalise les contraintes CHECK de candidature_blob_retry_queue (ajout de 'quarantine')
+-- Met à jour uniquement l'ancienne contrainte CHECK portant sur le statut.
+-- Les autres CHECK (notamment retry_count ou toute contrainte métier) sont conservées.
 DO $$
 DECLARE
   c_name text;
+  c_definition text;
 BEGIN
-  FOR c_name IN
-    SELECT con.conname
+  FOR c_name, c_definition IN
+    SELECT con.conname, pg_get_constraintdef(con.oid)
     FROM pg_constraint con
-    JOIN pg_class rel ON rel.oid = con.conrelid
-    WHERE rel.relname = 'candidature_blob_retry_queue'
+    WHERE con.conrelid = 'candidature_blob_retry_queue'::regclass
       AND con.contype = 'c'
   LOOP
-    EXECUTE format('ALTER TABLE candidature_blob_retry_queue DROP CONSTRAINT IF EXISTS %I', c_name);
+    IF c_definition ~* '\\mstatus\\M'
+       AND c_definition ~* 'pending'
+       AND c_definition ~* 'processing'
+       AND c_definition ~* 'exhausted'
+       AND c_definition !~* 'quarantine' THEN
+      EXECUTE format(
+        'ALTER TABLE candidature_blob_retry_queue DROP CONSTRAINT IF EXISTS %I',
+        c_name
+      );
+    END IF;
   END LOOP;
 END $$;
 
-ALTER TABLE candidature_blob_retry_queue
-  ADD CONSTRAINT chk_blob_retry_queue_status
-  CHECK (status IN ('pending', 'processing', 'quarantine', 'exhausted'));
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conrelid = 'candidature_blob_retry_queue'::regclass
+      AND conname = 'chk_blob_retry_queue_status'
+  ) THEN
+    ALTER TABLE candidature_blob_retry_queue
+      ADD CONSTRAINT chk_blob_retry_queue_status
+      CHECK (status IN ('pending', 'processing', 'quarantine', 'exhausted'));
+  END IF;
 
-ALTER TABLE candidature_blob_retry_queue
-  ADD CONSTRAINT chk_blob_retry_queue_retry_count
-  CHECK (retry_count >= 0);
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conrelid = 'candidature_blob_retry_queue'::regclass
+      AND conname = 'chk_blob_retry_queue_retry_count'
+  ) THEN
+    ALTER TABLE candidature_blob_retry_queue
+      ADD CONSTRAINT chk_blob_retry_queue_retry_count
+      CHECK (retry_count >= 0);
+  END IF;
+END $$;
 
 -- Vérifie / ajoute la contrainte de cohérence compteurs/frais sur candidatures
 DO $$
