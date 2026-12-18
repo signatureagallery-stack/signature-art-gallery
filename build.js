@@ -313,7 +313,7 @@ function expoPage(expo, lang) {
     intro2: "Ce format permet aux artistes résidant hors d'Istanbul ou à l'étranger de participer à une exposition professionnelle à partir d'une photographie de leur œuvre, tout en réduisant les coûts liés au transport, aux assurances et aux risques de détérioration pendant l'expédition.",
     no_expo: "Aucune exposition active pour le moment. À venir.",
     pricing_label: "Tarifs de participation",
-    p1: "1 à 3 œuvres", p1price: "2 000 TL", p2: "4 à 6 œuvres", p2price: "3 800 TL",
+    p1: "1 à 3 œuvres", p1price: "2 500 TL", p2: "4 à 6 œuvres", p2price: "4 800 TL",
     candidater: "Candidater →", instagram: "Instagram ↗", retour: "← Retour",
   };
 
