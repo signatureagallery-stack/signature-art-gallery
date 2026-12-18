@@ -26,9 +26,11 @@ module.exports = async (req, res) => {
       res.status(404).json({ error: 'Les dates de cette exposition ne sont pas valides.' });
       return;
     }
-    const today = new Intl.DateTimeFormat('en-CA', {
+    const dateParts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
-    }).format(new Date());
+    }).formatToParts(new Date());
+    const datePart = type => dateParts.find(part => part.type === type).value;
+    const today = datePart('year') + '-' + datePart('month') + '-' + datePart('day');
     if (today < exhibition.date_start || today > exhibition.date_end) {
       res.status(404).json({ error: 'Cette exposition est visible uniquement pendant ses dates prévues.' });
       return;
