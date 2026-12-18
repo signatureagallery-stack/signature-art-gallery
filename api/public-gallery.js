@@ -61,6 +61,8 @@ module.exports = async (req, res) => {
         category: artwork.category || 'moyen',
         technique: artwork.technique || '',
         year: artwork.year || '',
+        price_info: artwork.price_info || '',
+        status: artwork.status || 'disponible',
         image: artwork.image || ''
       });
     }
