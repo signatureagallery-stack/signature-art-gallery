@@ -586,7 +586,6 @@ function buildPublicArtworkPayload(artwork, placement) {
     title_fr: artwork.title_fr,
     artist: artwork.artist,
     technique: artwork.technique,
-    price_info: artwork.price_info,
     desc_fr: artwork.desc_fr,
     shape: artwork.shape,
     width_cm: artwork.width_cm,
@@ -602,18 +601,33 @@ function buildPublicArtworkPayload(artwork, placement) {
 
 function generatePublicExhibitionData(exhibitions) {
   if (!fs.existsSync(PUBLIC_DATA_DIR)) fs.mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
+  const dateParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const part = type => dateParts.find(item => item.type === type).value;
+  const today = part('year') + '-' + part('month') + '-' + part('day');
+  const eligible = exhibitions.filter(exh =>
+    exh.status === 'en_ligne' &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_start || '') &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_end || '') &&
+    today >= exh.date_start && today <= exh.date_end
+  );
+  const allowedSlugs = new Set(eligible.map(exh => exh.slug));
+  for (const file of fs.readdirSync(PUBLIC_DATA_DIR).filter(name => name.endsWith('.json'))) {
+    if (!allowedSlugs.has(path.basename(file, '.json'))) fs.unlinkSync(path.join(PUBLIC_DATA_DIR, file));
+  }
   const artworks = loadArtworksReadOnly();
   const artworksById = {};
   artworks.forEach(a => { artworksById[a.id] = a; });
 
-  for (const exh of exhibitions) {
+  for (const exh of eligible) {
     const placementData = loadPlacementReadOnly(exh.slug);
     const placements = placementData.placements || [];
 
     // Uniquement les œuvres effectivement placées ; jamais de recalcul,
     // room/wall/position_m repris exactement tels qu'enregistrés.
     const publicArtworks = placements
-      .filter(p => artworksById[p.artwork_id])
+      .filter(p => artworksById[p.artwork_id] && artworksById[p.artwork_id].draft !== true)
       .map(p => buildPublicArtworkPayload(artworksById[p.artwork_id], p));
 
     const payload = {
