@@ -64,7 +64,7 @@ BEGIN
     WHERE con.conrelid = 'candidature_blob_retry_queue'::regclass
       AND con.contype = 'c'
   LOOP
-    IF c_definition ~* '\\mstatus\\M'
+    IF c_definition ~* 'status'
        AND c_definition ~* 'pending'
        AND c_definition ~* 'processing'
        AND c_definition ~* 'exhausted'
