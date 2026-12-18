@@ -1,0 +1,112 @@
+document.addEventListener('DOMContentLoaded', async () => {
+  const tr = document.documentElement.lang === 'tr';
+  const params = new URLSearchParams(location.search);
+  const type = params.get('type');
+  const artworkId = params.get('artwork');
+  const exhibitionSlug = params.get('exhibition');
+  const form = document.getElementById('sales-form');
+  const status = document.getElementById('status');
+  const button = document.getElementById('submit-button');
+  const text = tr ? {
+    order:'Sipariş talebi', offer:'Teklif ver', orderIntro:'Sipariş talebiniz Signature Art Gallery ekibine iletilecektir.', offerIntro:'Teklifiniz doğrudan Signature Art Gallery ekibine iletilecektir.',
+    details:'İletişim bilgileriniz', delivery:'Teslimat bilgileri', proposal:'Fiyat teklifiniz', name:'Ad soyad *', phone:'Ülke koduyla telefon *', email:'E-posta (isteğe bağlı)',
+    country:'Ülke *', city:'Şehir *', address:'Teslimat adresi *', amount:'Teklif tutarı *', currency:'Para birimi *', message:'Ek mesaj (isteğe bağlı)',
+    sendOrder:'Sipariş talebini gönder', sendOffer:'Teklifimi gönder', sending:'Gönderiliyor…', success:'Talebiniz Signature Art Gallery’ye iletildi. İlginiz için teşekkür ederiz.',
+    error:'Talebiniz gönderilemedi. Lütfen tekrar deneyin.', unavailable:'Bu eser artık talep edilemiyor.', invalid:'Talep bağlantısı geçersiz.',
+    price:'Fiyat / ticari bilgi', back:'← Galeriye dön', technique:'Teknik', dimensions:'Ölçüler'
+  } : {
+    order:'Demande de commande', offer:'Faire une offre', orderIntro:'Votre demande de commande sera transmise à Signature Art Gallery.', offerIntro:'Votre proposition sera transmise directement à Signature Art Gallery.',
+    details:'Vos coordonnées', delivery:'Informations de livraison', proposal:'Votre proposition', name:'Nom complet *', phone:'Téléphone avec indicatif *', email:'E-mail (facultatif)',
+    country:'Pays *', city:'Ville *', address:'Adresse de livraison *', amount:'Montant proposé *', currency:'Devise *', message:'Message complémentaire (facultatif)',
+    sendOrder:'Envoyer ma demande', sendOffer:'Envoyer mon offre', sending:'Envoi en cours…', success:'Votre demande a bien été transmise à Signature Art Gallery. Merci pour votre intérêt.',
+    error:'Votre demande n’a pas pu être envoyée. Veuillez réessayer.', unavailable:'Cette œuvre ne peut plus faire l’objet d’une demande.', invalid:'Le lien de demande est invalide.',
+    price:'Prix / information commerciale', back:'← Retour à la galerie', technique:'Technique', dimensions:'Dimensions'
+  };
+  if (!['commande','offre'].includes(type) || !artworkId || !exhibitionSlug) {
+    document.getElementById('page-title').textContent = text.invalid;
+    document.getElementById('page-intro').textContent = '';
+    return;
+  }
+  document.getElementById('page-title').textContent = type === 'commande' ? text.order : text.offer;
+  document.getElementById('page-intro').textContent = type === 'commande' ? text.orderIntro : text.offerIntro;
+  document.getElementById('back-link').textContent = text.back;
+  document.getElementById('back-link').href = '/galerie-virtuelle.html?slug=' + encodeURIComponent(exhibitionSlug);
+  document.getElementById('form-heading').textContent = text.details;
+  document.getElementById('delivery-heading').textContent = text.delivery;
+  document.getElementById('offer-heading').textContent = text.proposal;
+  document.getElementById('label-name').textContent = text.name;
+  document.getElementById('label-phone').textContent = text.phone;
+  document.getElementById('label-email').textContent = text.email;
+  document.getElementById('label-country').textContent = text.country;
+  document.getElementById('label-city').textContent = text.city;
+  document.getElementById('label-address').textContent = text.address;
+  document.getElementById('label-proposed-price').textContent = text.amount;
+  document.getElementById('label-currency').textContent = text.currency;
+  document.getElementById('label-message').textContent = text.message;
+  document.getElementById('submit-button').textContent = type === 'commande' ? text.sendOrder : text.sendOffer;
+  document.getElementById('delivery-fields').style.display = type === 'commande' ? 'block' : 'none';
+  document.getElementById('offer-fields').style.display = type === 'offre' ? 'block' : 'none';
+  ['country','city','delivery-address'].forEach(id => document.getElementById(id).required = type === 'commande');
+  document.getElementById('proposed-price').required = type === 'offre';
+  document.getElementById('proposed-currency').required = type === 'offre';
+
+  try {
+    const response = await fetch('/api/public-gallery?slug=' + encodeURIComponent(exhibitionSlug));
+    const data = await response.json();
+    if (!response.ok) throw new Error(text.unavailable);
+    const artwork = (data.artworks || []).find(item => item.id === artworkId && item.status === 'disponible');
+    if (!artwork) throw new Error(text.unavailable);
+    document.getElementById('art-image').src = artwork.image ? '/assets/images/artworks/' + encodeURIComponent(artwork.image) : '';
+    document.getElementById('art-image').alt = artwork.title_fr || '';
+    document.getElementById('art-artist').textContent = artwork.artist || '';
+    document.getElementById('art-title').textContent = artwork.title_fr || '';
+    const dims = artwork.shape === 'ronde' ? '⌀ ' + artwork.diameter_cm + ' cm' : artwork.width_cm + ' × ' + artwork.height_cm + ' cm';
+    document.getElementById('art-dimensions').textContent = text.dimensions + ' : ' + dims;
+    document.getElementById('art-technique').textContent = artwork.technique ? text.technique + ' : ' + artwork.technique : '';
+    document.getElementById('art-price').textContent = text.price + ' : ' + (artwork.price_info || (tr ? 'Talep üzerine' : 'Sur demande'));
+    document.getElementById('artwork-card').style.display = 'grid';
+    form.style.display = 'block';
+  } catch (error) {
+    document.getElementById('page-title').textContent = text.unavailable;
+    document.getElementById('page-intro').textContent = error.message || text.unavailable;
+    return;
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    button.disabled = true;
+    button.textContent = text.sending;
+    status.className = '';
+    status.textContent = text.sending;
+    const payload = {
+      type, artwork_id: artworkId, exhibition_slug: exhibitionSlug,
+      customer_name: document.getElementById('customer-name').value.trim(),
+      customer_phone: document.getElementById('customer-phone').value.trim(),
+      customer_email: document.getElementById('customer-email').value.trim(),
+      country: document.getElementById('country').value.trim(),
+      city: document.getElementById('city').value.trim(),
+      delivery_address: document.getElementById('delivery-address').value.trim(),
+      proposed_price: document.getElementById('proposed-price').value,
+      proposed_currency: document.getElementById('proposed-currency').value,
+      customer_message: document.getElementById('customer-message').value.trim(),
+      website: document.getElementById('website').value
+    };
+    try {
+      const response = await fetch('/api/sales-requests', {
+        method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || text.error);
+      status.className = 'success';
+      status.textContent = text.success;
+      form.querySelectorAll('input,textarea,select,button').forEach(el => el.disabled = true);
+    } catch (error) {
+      status.className = 'error';
+      status.textContent = error.message || text.error;
+      button.disabled = false;
+      button.textContent = type === 'commande' ? text.sendOrder : text.sendOffer;
+    }
+  });
+});
