@@ -586,6 +586,8 @@ function buildPublicArtworkPayload(artwork, placement) {
     title_fr: artwork.title_fr,
     artist: artwork.artist,
     technique: artwork.technique,
+    price_info: artwork.price_info || '',
+    status: artwork.status || 'disponible',
     desc_fr: artwork.desc_fr,
     shape: artwork.shape,
     width_cm: artwork.width_cm,
