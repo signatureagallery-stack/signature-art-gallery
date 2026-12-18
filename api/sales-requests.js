@@ -51,7 +51,7 @@ async function getPublishedArtwork(artworkId, slug) {
   if (!exhibition || exhibition.slug !== slug || exhibition.status !== 'en_ligne' || !validDateRange(exhibition)) {
     throw new Error('Cette exposition n’est plus disponible.');
   }
-  if (!artwork || artwork.id !== artworkId || artwork.draft === true || artwork.status !== 'disponible') {
+  if (!artwork || artwork.id !== artworkId || artwork.draft === true || (artwork.status && artwork.status !== 'disponible')) {
     throw new Error('Cette œuvre n’est pas disponible à la demande.');
   }
   const placements = placementData && Array.isArray(placementData.placements) ? placementData.placements : [];
@@ -134,10 +134,30 @@ module.exports = async (req, res) => {
           : 'Votre offre a bien été transmise à Signature Art Gallery.'
       });
     } catch (error) {
-      const message = error && error.message && error.message.length < 180
-        ? error.message
-        : 'Impossible d’enregistrer votre demande. Veuillez réessayer.';
-      return send(res, 400, { error: message });
+      const knownMessages = [
+        'Requête trop volumineuse.',
+        'Format de requête invalide.',
+        'Un champ dépasse la longueur autorisée.',
+        'Cette exposition n’est plus disponible.',
+        'Cette œuvre n’est pas disponible à la demande.',
+        'Cette œuvre ne fait pas partie de cette exposition.'
+      ];
+      const rawMessage = error && typeof error.message === 'string' ? error.message : '';
+      const isKnownValidation = knownMessages.includes(rawMessage);
+      const validationMessages = [
+        'Demande invalide.',
+        'Type de demande invalide.',
+        'Référence de l’œuvre invalide.',
+        'Votre nom et votre numéro de téléphone sont obligatoires.',
+        'Numéro de téléphone invalide. Indiquez l’indicatif du pays, par exemple +90.',
+        'Adresse e-mail invalide.',
+        'Pour une commande, indiquez le pays, la ville et l’adresse de livraison.',
+        'Indiquez un montant valide et une devise.'
+      ];
+      const isValidation = isKnownValidation || validationMessages.includes(rawMessage);
+      return send(res, isValidation ? 400 : 500, {
+        error: isValidation ? rawMessage : 'Impossible d’enregistrer votre demande. Veuillez réessayer.'
+      });
     }
   }
 
