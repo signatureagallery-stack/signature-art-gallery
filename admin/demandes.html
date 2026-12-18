@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demandes clients — Signature Art Gallery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--ink:#0b0b0c;--paper:#fff;--signature:#e2087a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:Inter,sans-serif;padding:38px 5vw 90px}
+#login-view{max-width:360px;margin:80px auto}#login-view h1{text-align:center;font:500 30px Fraunces,serif;margin-bottom:20px}
+#login-view label{display:block;font:11px 'IBM Plex Mono',monospace;margin:12px 0 6px}
+#login-view input{width:100%;padding:12px;border:1px solid #ccc}
+button{border:0;background:var(--signature);color:#fff;padding:11px 16px;font:11px 'IBM Plex Mono',monospace;text-transform:uppercase;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+#app-view{display:none;max-width:1100px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:26px}
+h1{font:500 32px Fraunces,serif}.subtitle{font:10px 'IBM Plex Mono',monospace;opacity:.5;margin-top:6px}
+.back{display:inline-block;margin-bottom:22px;color:inherit;text-decoration:none;font:11px 'IBM Plex Mono',monospace;opacity:.6}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0}
+select{padding:10px;border:1px solid #ccc;background:#fff;font:13px Inter,sans-serif}
+#feedback{font-size:12px;opacity:.65}
+.request{border:1px solid #ddd;padding:20px;margin-bottom:14px;display:grid;grid-template-columns:1fr auto;gap:18px}
+.request h2{font:italic 21px Fraunces,serif;margin:5px 0}
+.meta{font-size:13px;line-height:1.7;color:#555}
+.kind{font:10px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.7px;color:var(--signature)}
+.customer{font-weight:500;color:#111;margin-top:12px}
+.details{font-size:13px;line-height:1.7;margin-top:8px;white-space:pre-wrap}
+.actions{display:flex;flex-direction:column;gap:9px;min-width:175px}
+.actions select{width:100%}
+.phone{color:inherit}
+.empty{padding:30px;border:1px dashed #ccc;font-size:13px;opacity:.6}
+.error{color:#b3261e;font-size:13px;margin:12px 0}
+@media(max-width:700px){body{padding:24px 16px}.request{grid-template-columns:1fr}.actions{min-width:0;flex-direction:row;flex-wrap:wrap}.actions select{flex:1}}
+</style>
+</head>
+<body>
+<div id="login-view">
+<h1>Back-office</h1>
+<label for="password-input">Mot de passe</label><input type="password" id="password-input" autofocus>
+<button id="login-btn" style="width:100%;margin-top:14px">Se connecter</button><div id="login-error" class="error"></div>
+</div>
+<div id="app-view">
+<a class="back" href="/admin/">← Retour au back-office</a>
+<div class="top"><div><h1>Demandes clients</h1><div class="subtitle">Commandes et offres reçues depuis la galerie virtuelle</div></div><button id="reload-btn">Actualiser</button></div>
+<div class="toolbar"><select id="filter"><option value="">Toutes les demandes</option><option value="nouvelle">Nouvelles</option><option value="en_cours">En cours</option><option value="acceptee">Acceptées</option><option value="refusee">Refusées</option><option value="terminee">Terminées</option></select><span id="count" class="subtitle"></span></div>
+<div id="error" class="error"></div><div id="requests"><div class="empty">Chargement des demandes…</div></div>
+</div>
+<script>
+const statuses=[['nouvelle','Nouvelle'],['en_cours','En cours'],['acceptee','Acceptée'],['refusee','Refusée'],['terminee','Terminée']];
+let requests=[];
+function escapeHtml(value){return String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showApp(){document.getElementById('login-view').style.display='none';document.getElementById('app-view').style.display='block';loadRequests();}
+async function checkSession(){try{const r=await fetch('/api/products');if(r.ok)showApp();}catch(_){}}
+document.getElementById('login-btn').addEventListener('click',async()=>{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('password-input').value})});if(r.ok)showApp();else document.getElementById('login-error').textContent='Mot de passe incorrect.';});
+document.getElementById('password-input').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('login-btn').click();});
+document.getElementById('reload-btn').addEventListener('click',loadRequests);
+document.getElementById('filter').addEventListener('change',render);
+function formatDate(value){try{return new Date(value).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'});}catch(_){return '';}}
+async function loadRequests(){const target=document.getElementById('requests');const error=document.getElementById('error');error.textContent='';target.innerHTML='<div class="empty">Chargement…</div>';try{const r=await fetch('/api/sales-requests');const data=await r.json();if(!r.ok)throw new Error(data.error||'Erreur de chargement');requests=data.requests||[];render();}catch(e){error.textContent=e.message;target.innerHTML='';}}
+function render(){const filter=document.getElementById('filter').value;const list=requests.filter(r=>!filter||r.status===filter);document.getElementById('count').textContent=list.length+' demande(s)';const target=document.getElementById('requests');if(!list.length){target.innerHTML='<div class="empty">Aucune demande pour ce filtre.</div>';return;}target.innerHTML=list.map(r=>{const kind=r.request_type==='commande'?'Commande':'Offre';const amount=r.request_type==='offre'?(Number(r.proposed_price).toLocaleString('fr-FR')+' '+r.proposed_currency):'Demande de commande';const delivery=r.request_type==='commande'?'<div class="details"><strong>Livraison :</strong> '+escapeHtml([r.delivery_address,r.city,r.country].filter(Boolean).join(', '))+'</div>':'';const offer=r.request_type==='offre'?'<div class="details"><strong>Offre du client :</strong> '+escapeHtml(amount)+'</div>':'';const message=r.customer_message?'<div class="details"><strong>Message :</strong> '+escapeHtml(r.customer_message)+'</div>':'';const options=statuses.map(s=>'<option value="'+s[0]+'" '+(r.status===s[0]?'selected':'')+'>'+s[1]+'</option>').join('');return '<article class="request"><div><div class="kind">'+kind+' · '+escapeHtml(formatDate(r.created_at))+'</div><h2>'+escapeHtml(r.artwork_title||'Œuvre')+'</h2><div class="meta">'+escapeHtml(r.artist_name)+' · Prix affiché : '+escapeHtml(r.artwork_price_info||'Sur demande')+'</div><div class="customer">'+escapeHtml(r.customer_name)+'</div><div class="meta"><a class="phone" href="tel:'+escapeHtml(r.customer_phone)+'">'+escapeHtml(r.customer_phone)+'</a>'+(r.customer_email?' · '+escapeHtml(r.customer_email):'')+'</div>'+offer+delivery+message+'</div><div class="actions"><select aria-label="Statut" data-status-id="'+escapeHtml(r.id)+'">'+options+'</select><button type="button" data-save-id="'+escapeHtml(r.id)+'">Enregistrer le statut</button></div></article>';}).join('');target.querySelectorAll('[data-save-id]').forEach(btn=>btn.addEventListener('click',()=>updateStatus(btn.dataset.saveId)));}
+async function updateStatus(id){const select=document.querySelector('[data-status-id="'+CSS.escape(id)+'"]');if(!select)return;const button=document.querySelector('[data-save-id="'+CSS.escape(id)+'"]');button.disabled=true;try{const r=await fetch('/api/sales-requests',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,status:select.value})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Mise à jour impossible');const item=requests.find(x=>x.id===id);if(item)item.status=select.value;render();}catch(e){document.getElementById('error').textContent=e.message;button.disabled=false;}}
+checkSession();
+</script>
+</body>
+</html>
