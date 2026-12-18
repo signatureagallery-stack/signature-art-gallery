@@ -67,6 +67,7 @@ module.exports = async function handler(req, res) {
 
   let candidatureId = '';
   const uploadedPathnames = [];
+  let parsedFiles = {};
 
   try {
     const contentLength = Number(req.headers['content-length'] || 0);
@@ -77,6 +78,7 @@ module.exports = async function handler(req, res) {
     const parsed = await parseMultipart(req);
     const fields = parsed[0] || {};
     const files = parsed[1] || {};
+    parsedFiles = files;
 
     const lang = field(fields, 'lang') === 'tr' ? 'tr' : 'fr';
     const fullName = safeText(field(fields, 'full_name'), 200);
@@ -131,7 +133,7 @@ module.exports = async function handler(req, res) {
       const buffer = await fs.readFile(file.filepath);
       totalBytes += buffer.length;
       if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) {
-        return send(res, 413, { error: 'La taille totale des fichiers dépasse 4 Mo.' });
+        const tooLarge = new Error('La taille totale des fichiers dépasse 4 Mo.'); tooLarge.httpCode = 413; throw tooLarge;
       }
       const processed = await processAndEncodeArtworkImage(buffer);
       const pathname = buildArtworkImagePathname(candidatureId, normalizedArtworks[i].id, processed.ext);
@@ -232,13 +234,16 @@ module.exports = async function handler(req, res) {
         console.error('[candidatures] Échec du nettoyage des fichiers temporaires.');
       }
     }
-    const status = error && (error.httpCode === 413 || error.code === 1009) ? 413 : 400;
+    const status = error && (error.httpCode === 413 || error.code === 1009 || error.code === 'LIMIT_FILE_SIZE' || error.code === 'LIMIT_TOTAL_FILE_SIZE') ? 413 : 400;
     console.error('[candidatures] Soumission refusée :', status);
     return send(res, status, {
       error: status === 413
         ? 'Fichiers trop volumineux. Limite totale : 4 Mo.'
         : (error && error.message ? error.message : 'Impossible de traiter la candidature.'),
     });
+  } finally {
+    const allFiles = Object.values(parsedFiles).flatMap((v) => Array.isArray(v) ? v : [v]);
+    await Promise.all(allFiles.filter((f) => f && f.filepath).map((f) => fs.unlink(f.filepath).catch(() => {})));
   }
 };
 
