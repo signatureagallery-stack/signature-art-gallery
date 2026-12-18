@@ -32,7 +32,7 @@ function clean(value, max) {
 }
 
 function validDateRange(exhibition) {
-  const pattern = /^\\d{4}-\\d{2}-\\d{2}$/;
+  const pattern = /^\d{4}-\d{2}-\d{2}$/;
   if (!pattern.test(exhibition.date_start || '') || !pattern.test(exhibition.date_end || '')) return false;
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -87,8 +87,8 @@ module.exports = async (req, res) => {
       const customerMessage = clean(body.customer_message, 2000);
 
       if (!customerName || !customerPhone) return send(res, 400, { error: 'Votre nom et votre numéro de téléphone sont obligatoires.' });
-      if (!/^\\+?[0-9\\s().-]{7,25}$/.test(customerPhone)) return send(res, 400, { error: 'Numéro de téléphone invalide. Indiquez l’indicatif du pays, par exemple +90.' });
-      if (customerEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerEmail)) {
+      if (!/^\+?[0-9\s().-]{7,25}$/.test(customerPhone)) return send(res, 400, { error: 'Numéro de téléphone invalide. Indiquez l’indicatif du pays, par exemple +90.' });
+      if (customerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
         return send(res, 400, { error: 'Adresse e-mail invalide.' });
       }
       if (type === 'commande' && (!country || !city || !deliveryAddress)) {
