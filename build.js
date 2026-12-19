@@ -425,35 +425,52 @@ function exhibitionIndexPage(exhibitions, lang) {
     archived: isTR ? 'Geçmiş' : 'Passée',
     ongoing: isTR ? 'Devam Ediyor' : 'En cours',
     no_exhibitions: isTR ? 'Şu anda sergi bulunmuyor.' : 'Aucune exposition pour le moment.',
-    visit: isTR ? 'Sergiyi Ziyaret Et' : "Visiter l'exposition",
+    details: isTR ? 'Sergi detayları' : "Détails de l’exposition",
+    visit: isTR ? '3D Galeri' : 'Galerie 3D',
+    expired: isTR
+      ? 'Bu serginin tarihi sona erdi. Lütfen sergi detaylarını inceleyin veya şu anda yayında olan başka bir sergiyi ziyaret edin.'
+      : 'La date de cette exposition a expiré. Merci de consulter les détails de cette exposition ou de découvrir une autre exposition actuellement publique.',
+    upcoming: isTR
+      ? 'Bu exposition henüz başlamadı. Lütfen başlangıç tarihini kontrol edin.'
+      : "Cette exposition n'a pas encore commencé. Merci de consulter ses détails et sa date d'ouverture.",
   };
 
-  // Seules les expositions en ligne apparaissent dans les listes publiques.
-const activePublicExhibitions = exhibitions.filter(e => e.status === 'en_ligne');
-
-  const statusLabel = (status) => {
-    if (status === 'archivee') return t.archived;
-    return t.ongoing;
-  };
+  // Les brouillons restent privés ; les expositions publiées et archivées
+  // restent consultables, même après leur date de fin.
+  const activePublicExhibitions = exhibitions.filter(e => ['en_ligne', 'archivee'].includes(e.status));
+  const dateParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const part = type => dateParts.find(item => item.type === type).value;
+  const today = part('year') + '-' + part('month') + '-' + part('day');
 
   const cards = activePublicExhibitions.map(exh => {
     const title = isTR ? (exh.title_tr || exh.title) : exh.title;
     const dates = `${exh.date_start} — ${exh.date_end}`;
-    const href = birbirden.hasArtists(ROOT, exh.slug) ? `expositions/${exh.slug}/` : `expositions/${exh.slug}.html`;    const cover = exh.coverThumb || '';
-    // Bouton "Visiter l'exposition" (viewer 3D) — uniquement si un
-    // placement exploitable existe pour cette exposition.
-    const galleryBtn = hasExploitablePlacement(exh.slug)
-      ? `\n    <a href="${depth}galerie-virtuelle.html?slug=${exh.slug}" style="display:inline-block; margin-top:12px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#e2087a; border:1px solid #e2087a; padding:7px 14px;">${t.visit}</a>`
-      : '';
+    const isPhysical = birbirden.hasArtists(ROOT, exh.slug);
+    const href = isPhysical ? `expositions/${exh.slug}/` : `expositions/${exh.slug}.html`;
+    const cover = exh.coverThumb || '';
+    const validDates = /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_start || '') &&
+      /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_end || '');
+    const isCurrent = exh.status === 'en_ligne' && validDates &&
+      today >= exh.date_start && today <= exh.date_end;
+    const isExpired = exh.status === 'archivee' || (validDates && today > exh.date_end);
+    const detailsBtn = `<a href="${depth}${href}" style="display:inline-block; margin:12px 8px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#0b0b0c; border:1px solid rgba(11,11,12,.45); padding:7px 14px;">${t.details}</a>`;
+    // Les expositions physiques, notamment BİRBİRDEN, ne proposent jamais la 3D.
+    const galleryBtn = isPhysical ? '' : isCurrent
+      ? `<a href="${depth}galerie-virtuelle.html?slug=${encodeURIComponent(exh.slug)}" style="display:inline-block; margin:12px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#e2087a; border:1px solid #e2087a; padding:7px 14px;">${t.visit}</a>`
+      : `<button type="button" onclick="alert('${(isExpired ? t.expired : t.upcoming).replace(/'/g, "\\'")}')" style="display:inline-block; margin:12px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#888; background:transparent; border:1px solid #aaa; padding:7px 14px; cursor:pointer;">${t.visit}</button>`;
+    const statusLabel = isExpired ? t.archived : t.ongoing;
     return `  <div class="exhibition-card">
     <a href="${href}">
       <div class="exhibition-card__image"${cover ? ` style="background-image:url('${depth}${cover}')"` : ''}></div>
       <div class="exhibition-card__body">
-        <span class="exhibition-card__status exhibition-card__status--${exh.status}">${statusLabel(exh.status)}</span>
+        <span class="exhibition-card__status exhibition-card__status--${isExpired ? 'archivee' : exh.status}">${statusLabel}</span>
         <div class="exhibition-card__title">${title}</div>
         <div class="exhibition-card__dates">${dates}</div>
       </div>
-    </a>${galleryBtn}
+    </a>
+    <div style="padding:0 16px 16px;">${detailsBtn}${galleryBtn}</div>
   </div>`;
   }).join('\n');
 
@@ -697,7 +714,7 @@ async function main() {
   fs.writeFileSync(path.join(ROOT, 'tr', 'expositions.html'), exhibitionIndexPage(exhibitions, 'tr'), 'utf-8');
 
   console.log('→ Génération des pages exposition (FR)...');
-  const publicExhibitions = exhibitions.filter(e => e.status === 'en_ligne' && !birbirden.hasArtists(ROOT, e.slug));
+  const publicExhibitions = exhibitions.filter(e => ['en_ligne', 'archivee'].includes(e.status) && !birbirden.hasArtists(ROOT, e.slug));
 
 if (!fs.existsSync(path.join(ROOT, 'expositions'))) {
   fs.mkdirSync(path.join(ROOT, 'expositions'));
