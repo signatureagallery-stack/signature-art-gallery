@@ -510,8 +510,9 @@ function showArtworkOverlay(d) {
 
   const techEl = document.getElementById('ov-technique');
   const techLabelEl = document.getElementById('ov-technique-label');
-  if (a.technique) {
-    techEl.textContent = a.technique;
+  const technique = pageLang === 'tr' ? (a.technique_tr || a.technique || '') : (a.technique || '');
+  if (technique) {
+    techEl.textContent = technique;
     techEl.style.display = 'block';
     techLabelEl.style.display = 'block';
   } else {
