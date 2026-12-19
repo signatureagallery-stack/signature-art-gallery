@@ -45,10 +45,11 @@ function parsePriceInfo(value) {
   }
   const amount = Number(raw);
   if (!Number.isFinite(amount) || amount <= 0) return null;
-  const currencyMatch = source.match(/\b(USD|EUR|TRY|TL)\b|\$/i);
-  const currency = currencyMatch
+  const currencyMatch = source.match(/\b(USD|EUR|TRY|TL)\b|(\$)/i);
+  const currencyCode = currencyMatch ? (currencyMatch[1] || currencyMatch[2]) : '';
     ? (currencyMatch[1] === '$' ? 'USD' : (currencyMatch[1].toUpperCase() === 'TL' ? 'TRY' : currencyMatch[1].toUpperCase()))
     : 'TRY';
+  const currency = currencyCode ? (currencyCode === '$' ? 'USD' : (currencyCode.toUpperCase() === 'TL' ? 'TRY' : currencyCode.toUpperCase())) : 'TRY';
   return { amount, currency };
 }
 
