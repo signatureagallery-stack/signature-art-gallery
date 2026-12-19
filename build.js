@@ -431,7 +431,7 @@ function exhibitionIndexPage(exhibitions, lang) {
       ? 'Bu serginin tarihi sona erdi. Lütfen sergi detaylarını inceleyin veya şu anda yayında olan başka bir sergiyi ziyaret edin.'
       : 'La date de cette exposition a expiré. Merci de consulter les détails de cette exposition ou de découvrir une autre exposition actuellement publique.',
     upcoming: isTR
-      ? 'Bu exposition henüz başlamadı. Lütfen başlangıç tarihini kontrol edin.'
+      ? 'Bu sergi henüz başlamadı. Lütfen başlangıç tarihini kontrol edin.'
       : "Cette exposition n'a pas encore commencé. Merci de consulter ses détails et sa date d'ouverture.",
   };
 
@@ -448,14 +448,14 @@ function exhibitionIndexPage(exhibitions, lang) {
     const title = isTR ? (exh.title_tr || exh.title) : exh.title;
     const dates = `${exh.date_start} — ${exh.date_end}`;
     const isPhysical = birbirden.hasArtists(ROOT, exh.slug);
-    const href = isPhysical ? `expositions/${exh.slug}/` : `expositions/${exh.slug}.html`;
+    const href = depth + (isPhysical ? `expositions/${exh.slug}/` : `expositions/${exh.slug}.html`);
     const cover = exh.coverThumb || '';
     const validDates = /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_start || '') &&
       /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_end || '');
     const isCurrent = exh.status === 'en_ligne' && validDates &&
       today >= exh.date_start && today <= exh.date_end;
     const isExpired = exh.status === 'archivee' || (validDates && today > exh.date_end);
-    const detailsBtn = `<a href="${depth}${href}" style="display:inline-block; margin:12px 8px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#0b0b0c; border:1px solid rgba(11,11,12,.45); padding:7px 14px;">${t.details}</a>`;
+    const detailsBtn = `<a href="${href}" style="display:inline-block; margin:12px 8px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#0b0b0c; border:1px solid rgba(11,11,12,.45); padding:7px 14px;">${t.details}</a>`;
     // Les expositions physiques, notamment BİRBİRDEN, ne proposent jamais la 3D.
     const galleryBtn = isPhysical ? '' : isCurrent
       ? `<a href="${depth}galerie-virtuelle.html?slug=${encodeURIComponent(exh.slug)}" style="display:inline-block; margin:12px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#e2087a; border:1px solid #e2087a; padding:7px 14px;">${t.visit}</a>`
