@@ -1,10 +1,10 @@
 // api/public-gallery.js — Données publiques en lecture seule d'une exposition publiée et dans ses dates.
 const { githubGetFile } = require('./_github');
-const handleSalesRequests = require('./_sales-requests');
 
 module.exports = async (req, res) => {
   // Les demandes de commande/offre partagent cette route pour respecter la limite Hobby de Vercel.
   if (req.method !== 'GET' || (req.query && req.query.action === 'sales')) {
+    const handleSalesRequests = require('./_sales-requests');
     return handleSalesRequests(req, res);
   }
 
