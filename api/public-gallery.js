@@ -37,8 +37,12 @@ module.exports = async (req, res) => {
     }).formatToParts(new Date());
     const datePart = type => dateParts.find(part => part.type === type).value;
     const today = datePart('year') + '-' + datePart('month') + '-' + datePart('day');
-    if (today < exhibition.date_start || today > exhibition.date_end) {
-      res.status(404).json({ error: 'Cette exposition est visible uniquement pendant ses dates prévues.' });
+    if (today < exhibition.date_start) {
+      res.status(404).json({ error: "Cette exposition n'a pas encore commencé. Merci de consulter ses détails et sa date d'ouverture." });
+      return;
+    }
+    if (today > exhibition.date_end) {
+      res.status(404).json({ error: "La date de cette exposition a expiré. Merci de consulter les détails de cette exposition ou de découvrir une autre exposition actuellement publique." });
       return;
     }
 
