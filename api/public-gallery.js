@@ -70,6 +70,7 @@ module.exports = async (req, res) => {
         orientation: artwork.orientation || '',
         category: artwork.category || 'moyen',
         technique: artwork.technique || '',
+        technique_tr: artwork.technique_tr || '',
         year: artwork.year || '',
         price_info: artwork.price_info || '',
         status: artwork.status || 'disponible',
