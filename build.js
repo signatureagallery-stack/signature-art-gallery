@@ -458,7 +458,7 @@ function exhibitionIndexPage(exhibitions, lang) {
     const detailsBtn = `<a href="${href}" style="display:inline-block; margin:12px 8px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#0b0b0c; border:1px solid rgba(11,11,12,.45); padding:7px 14px;">${t.details}</a>`;
     // Les expositions physiques, notamment BİRBİRDEN, ne proposent jamais la 3D.
     const galleryBtn = isPhysical ? '' : isCurrent
-      ? `<a href="${depth}galerie-virtuelle.html?slug=${encodeURIComponent(exh.slug)}" style="display:inline-block; margin:12px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#e2087a; border:1px solid #e2087a; padding:7px 14px;">${t.visit}</a>`
+      ? `<a href="${depth}galerie-virtuelle.html?slug=${encodeURIComponent(exh.slug)}&lang=${isTR ? 'tr' : 'fr'}" style="display:inline-block; margin:12px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#e2087a; border:1px solid #e2087a; padding:7px 14px;">${t.visit}</a>`
       : `<button type="button" onclick="alert('${(isExpired ? t.expired : t.upcoming).replace(/'/g, "\\'")}')" style="display:inline-block; margin:12px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#888; background:transparent; border:1px solid #aaa; padding:7px 14px; cursor:pointer;">${t.visit}</button>`;
     const statusLabel = isExpired ? t.archived : t.ongoing;
     return `  <div class="exhibition-card">
