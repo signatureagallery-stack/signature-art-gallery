@@ -447,7 +447,7 @@ function exhibitionIndexPage(exhibitions, lang) {
   const cards = activePublicExhibitions.map(exh => {
     const title = isTR ? (exh.title_tr || exh.title) : exh.title;
     const dates = `${exh.date_start} — ${exh.date_end}`;
-    const isPhysical = birbirden.hasArtists(ROOT, exh.slug);
+    const isPhysical = exh.type === 'physique' || birbirden.hasArtists(ROOT, exh.slug);
     const href = depth + (isPhysical ? `expositions/${exh.slug}/` : `expositions/${exh.slug}.html`);
     const cover = exh.coverThumb || '';
     const validDates = /^\d{4}-\d{2}-\d{2}$/.test(exh.date_start || '') &&
@@ -714,7 +714,7 @@ async function main() {
   fs.writeFileSync(path.join(ROOT, 'tr', 'expositions.html'), exhibitionIndexPage(exhibitions, 'tr'), 'utf-8');
 
   console.log('→ Génération des pages exposition (FR)...');
-  const publicExhibitions = exhibitions.filter(e => ['en_ligne', 'archivee'].includes(e.status) && !birbirden.hasArtists(ROOT, e.slug));
+  const publicExhibitions = exhibitions.filter(e => ['en_ligne', 'archivee'].includes(e.status) && e.type !== 'physique' && !birbirden.hasArtists(ROOT, e.slug));
 
 if (!fs.existsSync(path.join(ROOT, 'expositions'))) {
   fs.mkdirSync(path.join(ROOT, 'expositions'));
