@@ -450,8 +450,8 @@ function exhibitionIndexPage(exhibitions, lang) {
     const isPhysical = birbirden.hasArtists(ROOT, exh.slug);
     const href = depth + (isPhysical ? `expositions/${exh.slug}/` : `expositions/${exh.slug}.html`);
     const cover = exh.coverThumb || '';
-    const validDates = /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_start || '') &&
-      /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_end || '');
+    const validDates = /^\d{4}-\d{2}-\d{2}$/.test(exh.date_start || '') &&
+      /^\d{4}-\d{2}-\d{2}$/.test(exh.date_end || '');
     const isCurrent = exh.status === 'en_ligne' && validDates &&
       today >= exh.date_start && today <= exh.date_end;
     const isExpired = exh.status === 'archivee' || (validDates && today > exh.date_end);
