@@ -62,7 +62,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('art-title').textContent = tr ? (artwork.title_tr || artwork.title_fr || '') : (artwork.title_fr || '');
     const dims = artwork.shape === 'ronde' ? '⌀ ' + artwork.diameter_cm + ' cm' : artwork.width_cm + ' × ' + artwork.height_cm + ' cm';
     document.getElementById('art-dimensions').textContent = text.dimensions + ' : ' + dims;
-    document.getElementById('art-technique').textContent = artwork.technique ? text.technique + ' : ' + artwork.technique : '';
+    const artworkTechnique = tr ? (artwork.technique_tr || artwork.technique || '') : (artwork.technique || '');
+    document.getElementById('art-technique').textContent = artworkTechnique ? text.technique + ' : ' + artworkTechnique : '';
     const artworkPrice = String(artwork.price_info || '').trim();
     const displayedPrice = artworkPrice
       ? (/^[\d\s.,]+$/.test(artworkPrice) ? artworkPrice + ' TL' : artworkPrice)
