@@ -64,6 +64,7 @@ async function handler(req, res) {
     const dateStartRaw = getField(fields, 'date_start');
     const dateEndRaw = getField(fields, 'date_end');
     const statusRaw = getField(fields, 'status');
+    const typeRaw = getField(fields, 'type');
     const artistsRaw = getField(fields, 'artists');
     const curatorialFrRaw = getField(fields, 'curatorial_text_fr');
     const curatorialTrRaw = getField(fields, 'curatorial_text_tr');
@@ -85,6 +86,14 @@ async function handler(req, res) {
       : (existing.date_end || '');
 
     let nextStatus = ALLOWED_STATUSES.includes(existing.status) ? existing.status : 'brouillon';
+    let nextType = ['physique', 'virtuelle'].includes(existing.type) ? existing.type : 'virtuelle';
+    if (typeRaw !== undefined && typeRaw.trim() !== '') {
+      if (!['physique', 'virtuelle'].includes(typeRaw.trim())) {
+        res.status(400).json({ error: 'Type d’exposition invalide.' });
+        return;
+      }
+      nextType = typeRaw.trim();
+    }
     if (statusRaw !== undefined && statusRaw.trim() !== '') {
       const trimmedStatus = statusRaw.trim();
       if (!ALLOWED_STATUSES.includes(trimmedStatus)) {
@@ -159,6 +168,7 @@ async function handler(req, res) {
     const updatedExhibition = {
       ...existing,
       slug: canonicalSlug,
+      type: nextType,
       status: nextStatus,
       title: nextTitle,
       title_tr: nextTitleTr,
