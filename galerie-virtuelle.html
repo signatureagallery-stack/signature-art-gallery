@@ -87,16 +87,16 @@
   <div class="sheet">
     <div class="sheet-inner">
       <div class="info">
-        <div class="eyebrow">Œuvre</div>
+        <div class="eyebrow" id="ov-eyebrow">Œuvre</div>
         <h2 id="ov-title"></h2>
         <div class="artist" id="ov-artist"></div>
         <dl>
-          <dt>Dimensions</dt>
+          <dt id="ov-dimensions-label">Dimensions</dt>
           <dd id="ov-dimensions"></dd>
           <dt id="ov-technique-label" style="display:none;">Technique</dt>
           <dd id="ov-technique" style="display:none;"></dd>
         </dl>
-        <div class="price-label">Prix / information commerciale</div>
+        <div class="price-label" id="ov-price-label">Prix / information commerciale</div>
         <div class="price" id="ov-price"></div>
         <div class="actions" id="ov-actions" style="display:none;">
           <a class="primary" id="ov-order" href="#">Commander</a>
@@ -149,11 +149,35 @@ import * as THREE from "three";
 const params = new URLSearchParams(window.location.search);
 const exhibitionSlug = params.get('slug') || 'retour-a-la-couleur';
 const pageLang = params.get('lang') === 'tr' ? 'tr' : 'fr';
+document.documentElement.lang = pageLang;
+const ficheLabels = pageLang === 'tr'
+  ? {
+      artwork: 'Eser', dimensions: 'Boyutlar', technique: 'Teknik',
+      price: 'Fiyat / ticari bilgi', priceOnRequest: 'Talep üzerine',
+      room: { room1: 'Salon 1', room2: 'Salon 2' },
+      wall: { south: 'Güney', west: 'Batı', east: 'Doğu', north: 'Kuzey' }
+    }
+  : {
+      artwork: 'Œuvre', dimensions: 'Dimensions', technique: 'Technique',
+      price: 'Prix / information commerciale', priceOnRequest: 'Prix sur demande',
+      room: { room1: 'Salle 1', room2: 'Salle 2' },
+      wall: { south: 'Sud', west: 'Ouest', east: 'Est', north: 'Nord' }
+    };
 const actionLabels = pageLang === 'tr'
   ? { order: 'Sipariş ver', offer: 'Teklif ver' }
   : { order: 'Commander', offer: 'Faire une offre' };
 document.getElementById('ov-order').textContent = actionLabels.order;
 document.getElementById('ov-offer').textContent = actionLabels.offer;
+document.getElementById('ov-eyebrow').textContent = ficheLabels.artwork;
+document.getElementById('ov-dimensions-label').textContent = ficheLabels.dimensions;
+document.getElementById('ov-technique-label').textContent = ficheLabels.technique;
+document.getElementById('ov-price-label').textContent = ficheLabels.price;
+
+function formatArtworkPrice(value) {
+  const price = String(value || '').trim();
+  if (!price) return ficheLabels.priceOnRequest;
+  return /^[\\d\\s.,]+$/.test(price) ? price + ' TL' : price;
+}
 document.getElementById('label-right').textContent = exhibitionSlug;
 
 const ROOM_ORDER = ['room1', 'room2'];
@@ -459,25 +483,24 @@ function initScene(grouped) {
   });
 }
 
-// Fiche œuvre — overlay plein écran (remplace alert()). Utilise
-// exclusivement les champs réels du back-office : artist, title_fr,
-// width_cm, height_cm, diameter_cm, technique, desc_fr, image.
-const ROOM_LABEL_FR = { room1: 'Salle 1', room2: 'Salle 2' };
-const WALL_LABEL_FR = { south: 'Sud', west: 'Ouest', east: 'Est', north: 'Nord' };
-
+// Fiche œuvre — les textes suivent la langue de la galerie, les données
+// de l'artiste restent celles enregistrées dans le back-office.
 function showArtworkOverlay(d) {
   const a = d.artwork;
-  document.getElementById('ov-title').textContent = a.title_fr || '';
+  const title = pageLang === 'tr' ? (a.title_tr || a.title_fr || '') : (a.title_fr || '');
+  const description = pageLang === 'tr' ? (a.desc_tr || a.desc_fr || '') : (a.desc_fr || '');
+  document.getElementById('ov-title').textContent = title;
   document.getElementById('ov-artist').textContent = a.artist || '';
 
   const dims = a.shape === 'ronde'
     ? `⌀ ${a.diameter_cm} cm`
     : `${a.width_cm} × ${a.height_cm} cm`;
   document.getElementById('ov-dimensions').textContent = dims;
-  document.getElementById('ov-price').textContent = a.price_info || 'Prix sur demande';
+  document.getElementById('ov-price').textContent = formatArtworkPrice(a.price_info);
   const actionsEl = document.getElementById('ov-actions');
   if (a.status === 'disponible') {
-    const base = '/demande.html?artwork=' + encodeURIComponent(a.id) + '&exhibition=' + encodeURIComponent(exhibitionSlug);
+    const requestPage = pageLang === 'tr' ? '/tr/demande.html' : '/demande.html';
+    const base = requestPage + '?artwork=' + encodeURIComponent(a.id) + '&exhibition=' + encodeURIComponent(exhibitionSlug);
     document.getElementById('ov-order').href = base + '&type=commande';
     document.getElementById('ov-offer').href = base + '&type=offre';
     actionsEl.style.display = 'flex';
@@ -497,15 +520,17 @@ function showArtworkOverlay(d) {
   }
 
   const descEl = document.getElementById('ov-desc');
-  if (a.desc_fr) { descEl.textContent = a.desc_fr; descEl.style.display = 'block'; }
+  if (description) { descEl.textContent = description; descEl.style.display = 'block'; }
   else { descEl.style.display = 'none'; }
 
+  const room = ficheLabels.room[d.room] || d.room;
+  const wall = ficheLabels.wall[d.wall] || d.wall;
   document.getElementById('ov-location').textContent =
-    `${ROOM_LABEL_FR[d.room] || d.room} — mur ${WALL_LABEL_FR[d.wall] || d.wall}`;
+    pageLang === 'tr' ? `${room} — ${wall} duvarı` : `${room} — mur ${wall}`;
 
   const imgEl = document.getElementById('ov-image');
   imgEl.src = a.image ? `/assets/images/artworks/${a.image}` : '';
-  imgEl.alt = a.title_fr || '';
+  imgEl.alt = title;
 
   document.getElementById('artwork-overlay').style.display = 'block';
 }
