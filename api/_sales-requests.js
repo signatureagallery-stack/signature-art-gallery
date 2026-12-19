@@ -31,6 +31,27 @@ function clean(value, max) {
   return result;
 }
 
+function parsePriceInfo(value) {
+  const source = String(value || '').trim();
+  const match = source.match(/[0-9][0-9.,\\s]*/);
+  if (!match) return null;
+  let raw = match[0].replace(/\\s/g, '');
+  if (raw.includes('.') && raw.includes(',')) {
+    raw = raw.lastIndexOf(',') > raw.lastIndexOf('.') ? raw.replace(/\\./g, '').replace(',', '.') : raw.replace(/,/g, '');
+  } else if (/[.,]\\d{3}$/.test(raw)) {
+    raw = raw.replace(/[.,]/g, '');
+  } else {
+    raw = raw.replace(',', '.');
+  }
+  const amount = Number(raw);
+  if (!Number.isFinite(amount) || amount <= 0) return null;
+  const currencyMatch = source.match(/\\b(USD|EUR|TRY|TL)\\b/i);
+  const currency = currencyMatch
+    ? (currencyMatch[1].toUpperCase() === 'TL' ? 'TRY' : currencyMatch[1].toUpperCase())
+    : 'TRY';
+  return { amount, currency };
+}
+
 function validDateRange(exhibition) {
   const pattern = /^\d{4}-\d{2}-\d{2}$/;
   if (!pattern.test(exhibition.date_start || '') || !pattern.test(exhibition.date_end || '')) return false;
@@ -95,18 +116,18 @@ module.exports = async function handleSalesRequests(req, res) {
         return send(res, 400, { error: 'Pour une commande, indiquez le pays, la ville et l’adresse de livraison.' });
       }
 
+      const artwork = await getPublishedArtwork(artworkId, slug);
       let proposedPrice = null;
       let proposedCurrency = '';
       if (type === 'offre') {
-        const rawPrice = String(body.proposed_price == null ? '' : body.proposed_price).trim().replace(',', '.');
-        proposedPrice = Number(rawPrice);
-        proposedCurrency = clean(body.proposed_currency, 3);
-        if (!Number.isFinite(proposedPrice) || proposedPrice <= 0 || !['TRY', 'USD', 'EUR'].includes(proposedCurrency)) {
-          return send(res, 400, { error: 'Indiquez un montant valide et une devise.' });
+        const discountPercent = Number(body.discount_percent);
+        const basePrice = parsePriceInfo(artwork.price_info);
+        if (![10, 20, 30].includes(discountPercent) || !basePrice) {
+          return send(res, 400, { error: 'Palier de réduction ou prix de l’œuvre invalide.' });
         }
+        proposedPrice = Math.round(basePrice.amount * (1 - discountPercent / 100) * 100) / 100;
+        proposedCurrency = basePrice.currency;
       }
-
-      const artwork = await getPublishedArtwork(artworkId, slug);
       const id = randomUUID();
       await queryDb(
         `INSERT INTO sales_requests (
@@ -152,7 +173,7 @@ module.exports = async function handleSalesRequests(req, res) {
         'Numéro de téléphone invalide. Indiquez l’indicatif du pays, par exemple +90.',
         'Adresse e-mail invalide.',
         'Pour une commande, indiquez le pays, la ville et l’adresse de livraison.',
-        'Indiquez un montant valide et une devise.'
+        'Palier de réduction ou prix de l’œuvre invalide.'
       ];
       const isValidation = isKnownValidation || validationMessages.includes(rawMessage);
       return send(res, isValidation ? 400 : 500, {
