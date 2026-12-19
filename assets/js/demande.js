@@ -10,14 +10,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   const text = tr ? {
     order:'Sipariş talebi', offer:'Teklif ver', orderIntro:'Sipariş talebiniz Signature Art Gallery ekibine iletilecektir.', offerIntro:'Teklifiniz doğrudan Signature Art Gallery ekibine iletilecektir.',
     details:'İletişim bilgileriniz', delivery:'Teslimat bilgileri', proposal:'Fiyat teklifiniz', name:'Ad soyad *', phone:'Ülke koduyla telefon *', email:'E-posta (isteğe bağlı)',
-    country:'Ülke *', city:'Şehir *', address:'Teslimat adresi *', amount:'Teklif tutarı *', currency:'Para birimi *', message:'Ek mesaj (isteğe bağlı)',
+    country:'Ülke *', city:'Şehir *', address:'Teslimat adresi *', amount:'Teklif tutarı', currency:'Para birimi', discount:'İndirim oranı *', message:'Ek mesaj (isteğe bağlı)',
     sendOrder:'Sipariş talebini gönder', sendOffer:'Teklifimi gönder', sending:'Gönderiliyor…', success:'Talebiniz Signature Art Gallery’ye iletildi. İlginiz için teşekkür ederiz.',
     error:'Talebiniz gönderilemedi. Lütfen tekrar deneyin.', unavailable:'Bu eser artık talep edilemiyor.', invalid:'Talep bağlantısı geçersiz.',
     price:'Fiyat / ticari bilgi', back:'← Galeriye dön', technique:'Teknik', dimensions:'Ölçüler'
   } : {
     order:'Demande de commande', offer:'Faire une offre', orderIntro:'Votre demande de commande sera transmise à Signature Art Gallery.', offerIntro:'Votre proposition sera transmise directement à Signature Art Gallery.',
     details:'Vos coordonnées', delivery:'Informations de livraison', proposal:'Votre proposition', name:'Nom complet *', phone:'Téléphone avec indicatif *', email:'E-mail (facultatif)',
-    country:'Pays *', city:'Ville *', address:'Adresse de livraison *', amount:'Montant proposé *', currency:'Devise *', message:'Message complémentaire (facultatif)',
+    country:'Pays *', city:'Ville *', address:'Adresse de livraison *', amount:'Montant proposé', currency:'Devise', discount:'Palier de réduction *', message:'Message complémentaire (facultatif)',
     sendOrder:'Envoyer ma demande', sendOffer:'Envoyer mon offre', sending:'Envoi en cours…', success:'Votre demande a bien été transmise à Signature Art Gallery. Merci pour votre intérêt.',
     error:'Votre demande n’a pas pu être envoyée. Veuillez réessayer.', unavailable:'Cette œuvre ne peut plus faire l’objet d’une demande.', invalid:'Le lien de demande est invalide.',
     price:'Prix / information commerciale', back:'← Retour à la galerie', technique:'Technique', dimensions:'Dimensions'
@@ -42,13 +42,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('label-address').textContent = text.address;
   document.getElementById('label-proposed-price').textContent = text.amount;
   document.getElementById('label-currency').textContent = text.currency;
+  document.getElementById('label-discount').textContent = text.discount;
   document.getElementById('label-message').textContent = text.message;
   document.getElementById('submit-button').textContent = type === 'commande' ? text.sendOrder : text.sendOffer;
   document.getElementById('delivery-fields').style.display = type === 'commande' ? 'block' : 'none';
   document.getElementById('offer-fields').style.display = type === 'offre' ? 'block' : 'none';
   ['country','city','delivery-address'].forEach(id => document.getElementById(id).required = type === 'commande');
-  document.getElementById('proposed-price').required = type === 'offre';
-  document.getElementById('proposed-currency').required = type === 'offre';
+  document.getElementById('discount-tier').required = type === 'offre';
+  document.getElementById('proposed-price').readOnly = true;
+  document.getElementById('proposed-currency').disabled = true;
 
   try {
     const response = await fetch('/api/public-gallery?slug=' + encodeURIComponent(exhibitionSlug));
@@ -65,6 +67,44 @@ document.addEventListener('DOMContentLoaded', async () => {
     const artworkTechnique = tr ? (artwork.technique_tr || artwork.technique || '') : (artwork.technique || '');
     document.getElementById('art-technique').textContent = artworkTechnique ? text.technique + ' : ' + artworkTechnique : '';
     const artworkPrice = String(artwork.price_info || '').trim();
+    const priceCurrencyMatch = artworkPrice.match(/\\b(USD|EUR|TRY|TL)\\b/i);
+    const priceCurrency = priceCurrencyMatch ? (priceCurrencyMatch[1].toUpperCase() === 'TL' ? 'TRY' : priceCurrencyMatch[1].toUpperCase()) : 'TRY';
+    const currencySelect = document.getElementById('proposed-currency');
+    currencySelect.innerHTML = '';
+    const currencyOption = document.createElement('option');
+    currencyOption.value = priceCurrency;
+    currencyOption.textContent = priceCurrency === 'TRY' ? 'TRY — Türk lirası' : priceCurrency;
+    currencySelect.append(currencyOption);
+    function parseArtworkPrice(value) {
+      let raw = (String(value || '').match(/[0-9][0-9.,\\s]*/)?.[0] || '').replace(/\\s/g, '');
+      if (!raw) return null;
+      if (raw.includes('.') && raw.includes(',')) {
+        raw = raw.lastIndexOf(',') > raw.lastIndexOf('.') ? raw.replace(/\\./g, '').replace(',', '.') : raw.replace(/,/g, '');
+      } else if (/[.,]\\d{3}$/.test(raw)) {
+        raw = raw.replace(/[.,]/g, '');
+      } else {
+        raw = raw.replace(',', '.');
+      }
+      const amount = Number(raw);
+      return Number.isFinite(amount) && amount > 0 ? amount : null;
+    }
+    const basePrice = parseArtworkPrice(artworkPrice);
+    const discountSelect = document.getElementById('discount-tier');
+    const proposedInput = document.getElementById('proposed-price');
+    function updateOfferAmount() {
+      const rate = Number(discountSelect.value);
+      proposedInput.value = basePrice && [10, 20, 30].includes(rate)
+        ? (basePrice * (1 - rate / 100)).toLocaleString(tr ? 'tr-TR' : 'fr-FR', { maximumFractionDigits: 2 })
+        : '';
+    }
+    discountSelect.addEventListener('change', updateOfferAmount);
+    updateOfferAmount();
+    if (!basePrice && type === 'offre') {
+      discountSelect.disabled = true;
+      document.getElementById('page-intro').textContent = tr
+        ? 'Bu eser için çevrimiçi teklif verilemiyor. Lütfen Signature Art Gallery ile iletişime geçin.'
+        : 'Une offre en ligne n’est pas disponible pour cette œuvre. Veuillez contacter Signature Art Gallery.';
+    }
     const displayedPrice = artworkPrice
       ? (/^[\d\s.,]+$/.test(artworkPrice) ? artworkPrice + ' TL' : artworkPrice)
       : (tr ? 'Talep üzerine' : 'Sur demande');
@@ -131,8 +171,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       country: document.getElementById('country').value.trim(),
       city: document.getElementById('city').value.trim(),
       delivery_address: document.getElementById('delivery-address').value.trim(),
-      proposed_price: document.getElementById('proposed-price').value,
-      proposed_currency: document.getElementById('proposed-currency').value,
+      discount_percent: document.getElementById('discount-tier').value,
       customer_message: document.getElementById('customer-message').value.trim(),
       website: document.getElementById('website').value
     };
