@@ -40,6 +40,7 @@ async function handler(req, res) {
     const dateStart = get('date_start');
     const dateEnd = get('date_end');
     const status = ['brouillon', 'en_ligne', 'archivee'].includes(get('status')) ? get('status') : 'brouillon';
+    const type = ['physique', 'virtuelle'].includes(get('type')) ? get('type') : 'virtuelle';
     const curatorialFr = get('curatorial_text_fr');
     const curatorialTr = get('curatorial_text_tr');
 
@@ -90,6 +91,7 @@ async function handler(req, res) {
     // (Module A), sans champ audio. Aucun champ "artworks"/"rooms" à ce stade.
     const exhibitionData = {
       slug,
+      type,
       status,
       title,
       title_tr: titleTr,
