@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('art-technique').textContent = artwork.technique ? text.technique + ' : ' + artwork.technique : '';
     const artworkPrice = String(artwork.price_info || '').trim();
     const displayedPrice = artworkPrice
-      ? (/^[\\d\\s.,]+$/.test(artworkPrice) ? artworkPrice + ' TL' : artworkPrice)
+      ? (/^[\d\s.,]+$/.test(artworkPrice) ? artworkPrice + ' TL' : artworkPrice)
       : (tr ? 'Talep üzerine' : 'Sur demande');
     document.getElementById('art-price').textContent = text.price + ' : ' + displayedPrice;
     document.getElementById('artwork-card').style.display = 'grid';
