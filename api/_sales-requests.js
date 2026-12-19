@@ -47,7 +47,10 @@ function parsePriceInfo(value) {
   if (!Number.isFinite(amount) || amount <= 0) return null;
   const currencyMatch = source.match(/\b(USD|EUR|TRY|TL)\b|(\$)/i);
   const rawCurrency = currencyMatch ? (currencyMatch[1] || currencyMatch[2]) : 'TRY';
-  const currency = rawCurrency === '
+  const currency = rawCurrency === '$'
+    ? 'USD'
+    : (rawCurrency.toUpperCase() === 'TL' ? 'TRY' : rawCurrency.toUpperCase());
+  return { amount, currency };
 }
 
 function validDateRange(exhibition) {
