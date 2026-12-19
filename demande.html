@@ -65,9 +65,8 @@ button:disabled{opacity:.5;cursor:wait}
 </div>
 <div id="offer-fields" style="display:none;">
 <h2 id="offer-heading">Votre proposition</h2>
-<div class="grid">
-<div class="field"><label for="proposed-price" id="label-proposed-price">Montant proposé *</label><input id="proposed-price" name="proposed_price" type="number" min="0.01" step="0.01"></div>
-<div class="field"><label for="proposed-currency" id="label-currency">Devise *</label><select id="proposed-currency" name="proposed_currency"><option value="TRY">TRY — Livre turque</option><option value="EUR">EUR — Euro</option><option value="USD">USD — Dollar</option></select></div>
+<div class="field"><label for="discount-tier" id="label-discount">Palier de réduction *</label><select id="discount-tier" name="discount_percent"><option value="10">10 % de réduction</option><option value="20">20 % de réduction</option><option value="30">30 % de réduction</option></select></div>
+<div class="grid"><div class="field"><label for="proposed-price" id="label-proposed-price">Montant proposé</label><input id="proposed-price" name="proposed_price" type="text" readonly></div><div class="field"><label for="proposed-currency" id="label-currency">Devise</label><select id="proposed-currency" name="proposed_currency" disabled><option value="TRY">TRY — Livre turque</option></select></div></div>
 </div>
 </div>
 <div class="field"><label for="customer-message" id="label-message">Message complémentaire (facultatif)</label><textarea id="customer-message" name="customer_message" maxlength="2000"></textarea></div>
