@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
 
   try {
     const exhibition = await githubGetFile('content/exhibitions/' + slug + '/exhibition.json');
-    if (!exhibition || exhibition.slug !== slug || exhibition.status !== 'en_ligne') {
+    if (!exhibition || exhibition.slug !== slug || exhibition.status !== 'en_ligne' || exhibition.type === 'physique') {
       res.status(404).json({ error: 'Cette exposition n’est pas disponible.' });
       return;
     }
