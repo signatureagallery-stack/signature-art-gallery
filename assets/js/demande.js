@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('page-title').textContent = type === 'commande' ? text.order : text.offer;
   document.getElementById('page-intro').textContent = type === 'commande' ? text.orderIntro : text.offerIntro;
   document.getElementById('back-link').textContent = text.back;
-  document.getElementById('back-link').href = '/galerie-virtuelle.html?slug=' + encodeURIComponent(exhibitionSlug);
+  document.getElementById('back-link').href = '/galerie-virtuelle.html?slug=' + encodeURIComponent(exhibitionSlug) + '&lang=' + (tr ? 'tr' : 'fr');
   document.getElementById('form-heading').textContent = text.details;
   document.getElementById('delivery-heading').textContent = text.delivery;
   document.getElementById('offer-heading').textContent = text.proposal;
@@ -59,11 +59,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('art-image').src = artwork.image ? '/assets/images/artworks/' + encodeURIComponent(artwork.image) : '';
     document.getElementById('art-image').alt = artwork.title_fr || '';
     document.getElementById('art-artist').textContent = artwork.artist || '';
-    document.getElementById('art-title').textContent = artwork.title_fr || '';
+    document.getElementById('art-title').textContent = tr ? (artwork.title_tr || artwork.title_fr || '') : (artwork.title_fr || '');
     const dims = artwork.shape === 'ronde' ? '⌀ ' + artwork.diameter_cm + ' cm' : artwork.width_cm + ' × ' + artwork.height_cm + ' cm';
     document.getElementById('art-dimensions').textContent = text.dimensions + ' : ' + dims;
     document.getElementById('art-technique').textContent = artwork.technique ? text.technique + ' : ' + artwork.technique : '';
-    document.getElementById('art-price').textContent = text.price + ' : ' + (artwork.price_info || (tr ? 'Talep üzerine' : 'Sur demande'));
+    const artworkPrice = String(artwork.price_info || '').trim();
+    const displayedPrice = artworkPrice
+      ? (/^[\\d\\s.,]+$/.test(artworkPrice) ? artworkPrice + ' TL' : artworkPrice)
+      : (tr ? 'Talep üzerine' : 'Sur demande');
+    document.getElementById('art-price').textContent = text.price + ' : ' + displayedPrice;
     document.getElementById('artwork-card').style.display = 'grid';
     form.style.display = 'block';
   } catch (error) {
