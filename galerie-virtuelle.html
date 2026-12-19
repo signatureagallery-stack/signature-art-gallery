@@ -176,7 +176,7 @@ document.getElementById('ov-price-label').textContent = ficheLabels.price;
 function formatArtworkPrice(value) {
   const price = String(value || '').trim();
   if (!price) return ficheLabels.priceOnRequest;
-  return /^[\\d\\s.,]+$/.test(price) ? price + ' TL' : price;
+  return /^[\d\s.,]+$/.test(price) ? price + ' TL' : price;
 }
 document.getElementById('label-right').textContent = exhibitionSlug;
 
