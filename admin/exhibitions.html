@@ -135,6 +135,14 @@
       </div>
 
       <div class="field">
+        <label>Type d’exposition</label>
+        <select name="type" id="edit-type">
+          <option value="virtuelle">Virtuelle — avec galerie 3D</option>
+          <option value="physique">Physique — sans galerie 3D</option>
+        </select>
+      </div>
+
+      <div class="field">
         <label>Statut</label>
         <select name="status" id="edit-status">
           <option value="brouillon">Brouillon</option>
@@ -179,6 +187,14 @@
       <div class="grid-2">
         <div class="field"><label>Date de début *</label><input type="date" name="date_start" required></div>
         <div class="field"><label>Date de fin *</label><input type="date" name="date_end" required></div>
+      </div>
+
+      <div class="field">
+        <label>Type d’exposition</label>
+        <select name="type">
+          <option value="virtuelle">Virtuelle — avec galerie 3D</option>
+          <option value="physique">Physique — sans galerie 3D</option>
+        </select>
       </div>
 
       <div class="field">
@@ -395,6 +411,7 @@
     document.getElementById('edit-date-start').value = ex.date_start || '';
     document.getElementById('edit-date-end').value = ex.date_end || '';
     document.getElementById('edit-status').value = ['brouillon', 'en_ligne', 'archivee'].includes(ex.status) ? ex.status : 'brouillon';
+    document.getElementById('edit-type').value = ['physique', 'virtuelle'].includes(ex.type) ? ex.type : 'virtuelle';
     document.getElementById('edit-curatorial-fr').value = ex.curatorial_text_fr || '';
     document.getElementById('edit-curatorial-tr').value = ex.curatorial_text_tr || '';
 
@@ -435,6 +452,7 @@
     fd.append('date_start', ex.date_start || '');
     fd.append('date_end', ex.date_end || '');
     fd.append('status', targetStatus);
+    fd.append('type', ex.type || 'virtuelle');
     fd.append('curatorial_text_fr', ex.curatorial_text_fr || '');
     fd.append('curatorial_text_tr', ex.curatorial_text_tr || '');
 
