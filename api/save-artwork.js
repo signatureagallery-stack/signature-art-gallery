@@ -57,6 +57,7 @@ async function handler(req, res) {
     const widthCm = get('width_cm');
     const diameterCm = get('diameter_cm');
     const technique = get('technique');
+    const techniqueTr = get('technique_tr');
     const year = get('year');
     const priceInfo = get('price_info');
     const status = ALLOWED_STATUSES.includes(get('status')) ? get('status') : 'disponible';
@@ -139,6 +140,7 @@ async function handler(req, res) {
       orientation,
       category,
       technique,
+      technique_tr: techniqueTr,
       year,
       price_info: priceInfo,
       status,
