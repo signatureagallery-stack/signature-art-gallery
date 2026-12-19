@@ -72,6 +72,45 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  function showSuccessModal() {
+    const overlay = document.createElement('div');
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'sales-success-title');
+    Object.assign(overlay.style, {
+      position:'fixed', inset:'0', zIndex:'9999', display:'flex',
+      alignItems:'center', justifyContent:'center', padding:'22px',
+      background:'rgba(11,11,12,.72)', backdropFilter:'blur(4px)'
+    });
+    const panel = document.createElement('div');
+    Object.assign(panel.style, {
+      width:'100%', maxWidth:'480px', padding:'38px 30px',
+      background:'#fff', textAlign:'center', boxShadow:'0 20px 70px rgba(0,0,0,.25)'
+    });
+    const mark = document.createElement('div');
+    mark.textContent = '✓';
+    Object.assign(mark.style, {fontSize:'34px', color:'#e2087a', marginBottom:'14px'});
+    const title = document.createElement('h2');
+    title.id = 'sales-success-title';
+    title.textContent = tr ? 'Talebiniz iletildi' : 'Demande transmise';
+    Object.assign(title.style, {font:'500 27px Georgia,serif', marginBottom:'14px'});
+    const message = document.createElement('p');
+    message.textContent = tr
+      ? 'Talebiniz Signature Art Gallery’ye iletildi. Ekibimiz, detayları teyit etmek için sizinle iletişime geçecektir.'
+      : 'Votre demande a été transmise. Signature Art Gallery vous contactera pour confirmer les modalités.';
+    Object.assign(message.style, {font:'14px/1.7 Arial,sans-serif', color:'#555', marginBottom:'26px'});
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = tr ? 'Kapat' : 'Fermer';
+    Object.assign(close.style, {background:'#e2087a', color:'#fff', border:'0', padding:'13px 28px', cursor:'pointer', font:'11px Arial,sans-serif', letterSpacing:'1px', textTransform:'uppercase'});
+    close.addEventListener('click', () => overlay.remove());
+    overlay.addEventListener('click', event => { if (event.target === overlay) overlay.remove(); });
+    panel.append(mark,title,message,close);
+    overlay.append(panel);
+    document.body.append(overlay);
+    close.focus();
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -99,9 +138,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || text.error);
-      status.className = 'success';
-      status.textContent = text.success;
+      status.textContent = '';
       form.querySelectorAll('input,textarea,select,button').forEach(el => el.disabled = true);
+      showSuccessModal();
     } catch (error) {
       status.className = 'error';
       status.textContent = error.message || text.error;
