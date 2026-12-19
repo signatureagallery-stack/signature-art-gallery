@@ -148,6 +148,12 @@ import * as THREE from "three";
 
 const params = new URLSearchParams(window.location.search);
 const exhibitionSlug = params.get('slug') || 'retour-a-la-couleur';
+const pageLang = params.get('lang') === 'tr' ? 'tr' : 'fr';
+const actionLabels = pageLang === 'tr'
+  ? { order: 'Sipariş ver', offer: 'Teklif ver' }
+  : { order: 'Commander', offer: 'Faire une offre' };
+document.getElementById('ov-order').textContent = actionLabels.order;
+document.getElementById('ov-offer').textContent = actionLabels.offer;
 document.getElementById('label-right').textContent = exhibitionSlug;
 
 const ROOM_ORDER = ['room1', 'room2'];
