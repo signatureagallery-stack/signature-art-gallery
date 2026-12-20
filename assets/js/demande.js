@@ -67,9 +67,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const artworkTechnique = tr ? (artwork.technique_tr || artwork.technique || '') : (artwork.technique || '');
     document.getElementById('art-technique').textContent = artworkTechnique ? text.technique + ' : ' + artworkTechnique : '';
     const artworkPrice = String(artwork.price_info || '').trim();
-    const priceCurrencyMatch = artworkPrice.match(/\b(USD|EUR|TRY|TL)\b|(\$)/i);
-    const priceCurrencyCode = priceCurrencyMatch ? (priceCurrencyMatch[1] || priceCurrencyMatch[2]) : '';
-    const priceCurrency = priceCurrencyCode ? (priceCurrencyCode === '$' ? 'USD' : (priceCurrencyCode.toUpperCase() === 'TL' ? 'TRY' : priceCurrencyCode.toUpperCase())) : 'TRY';
+    const priceCurrencyMatch = artworkPrice.match(/\b(USD|EUR|TRY|TL)\b/i);
+    const priceCurrency = priceCurrencyMatch ? (priceCurrencyMatch[1].toUpperCase() === 'TL' ? 'TRY' : priceCurrencyMatch[1].toUpperCase()) : 'TRY';
     const currencySelect = document.getElementById('proposed-currency');
     currencySelect.innerHTML = '';
     const currencyOption = document.createElement('option');
