@@ -292,30 +292,59 @@ function loadExpo() {
   return JSON.parse(fs.readFileSync(EXPO_FILE, 'utf-8'));
 }
 
-function expoPage(expo, lang) {
+function expoPage(expo, lang, exhibitions) {
   const isTR = lang === 'tr';
   const depth = isTR ? '../' : '';
   const backHref = 'index.html';
   const langSwitchHref = isTR ? '../expo.html' : 'tr/expo.html';
   const candidatureHref = isTR ? 'candidature.html' : 'candidature.html';
+  const dateParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const datePart = type => dateParts.find(part => part.type === type).value;
+  const today = datePart('year') + '-' + datePart('month') + '-' + datePart('day');
+  const activeVirtualExhibitions = (exhibitions || []).filter(exh =>
+    exh.type === 'virtuelle' && exh.status === 'en_ligne' &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_start || '') &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_end || '') &&
+    today >= exh.date_start && today <= exh.date_end &&
+    hasExploitablePlacement(exh.slug)
+  );
 
   const t = isTR ? {
     label: "Dijital Sergi", title: expo.title || "Dijital Sergi",
     intro: "Signature Art Gallery'nin dijital sergileri, sanatçıların ve eserlerinin uluslararası bir kitle nezdinde görünürlüğünü artırmayı amaçlamaktadır.",
     intro2: "Bu format, İstanbul dışında veya yurt dışında ikamet eden sanatçıların, eserlerinin bir fotoğrafı üzerinden profesyonel bir sergiye katılmasına imkân tanırken; nakliye, sigorta ve taşıma sırasında hasar riskiyle ilgili maliyetleri de azaltır.",
     no_expo: "Şu anda aktif bir sergi bulunmuyor. Yakında.",
+    visit: "3D Galeriyi ziyaret et",
     candidater: "Başvur →", instagram: "Instagram ↗", retour: "← Geri",
   } : {
     label: "Exposition virtuelle", title: expo.title || "Exposition virtuelle",
     intro: "Les expositions virtuelles de Signature Art Gallery ont pour objectif d'accroître la visibilité des artistes et de leurs œuvres auprès d'un public international.",
     intro2: "Ce format permet aux artistes résidant hors d'Istanbul ou à l'étranger de participer à une exposition professionnelle à partir d'une photographie de leur œuvre, tout en réduisant les coûts liés au transport, aux assurances et aux risques de détérioration pendant l'expédition.",
     no_expo: "Aucune exposition active pour le moment. À venir.",
+    visit: "Visiter la galerie 3D",
     candidater: "Candidater →", instagram: "Instagram ↗", retour: "← Retour",
   };
 
-  const viewer = expo.artsteps_url
-    ? `<div style="aspect-ratio:16/9; max-width:1000px; border:1px solid rgba(11,11,12,0.15);"><iframe src="${expo.artsteps_url}" width="100%" height="100%" frameborder="0" allowfullscreen loading="lazy"></iframe></div>`
-    : `<div style="aspect-ratio:16/9; max-width:1000px; border:1px dashed rgba(11,11,12,0.3); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:13px; opacity:0.5; text-align:center; padding:20px;">${t.no_expo}</div>`;
+  const virtualExhibitionsBlock = activeVirtualExhibitions.map(exh => {
+    const title = isTR ? (exh.title_tr || exh.title) : exh.title;
+    const cover = exh.coverFull || exh.cover_image || '';
+    const href = `${depth}galerie-virtuelle.html?slug=${encodeURIComponent(exh.slug)}&lang=${isTR ? 'tr' : 'fr'}`;
+    return `<article style="display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); gap:28px; align-items:center; max-width:1000px; border:1px solid rgba(11,11,12,0.15); padding:20px; margin-bottom:20px;">
+      ${cover ? `<img src="${depth}${cover}" alt="${title}" style="display:block; width:100%; aspect-ratio:16/10; object-fit:cover;">` : '<div style="aspect-ratio:16/10; background:#eee;"></div>'}
+      <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; opacity:.6; margin-bottom:12px;">${exh.date_start} — ${exh.date_end}</div>
+        <h2 style="font-size:clamp(22px,3vw,34px); font-weight:400; margin:0 0 20px;">${title}</h2>
+        <a href="${href}" style="display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; background:var(--signature); color:#fff; padding:15px 22px;">${t.visit}</a>
+      </div>
+    </article>`;
+  }).join('');
+
+  const viewer = activeVirtualExhibitions.length
+    ? `<div style="max-width:1000px;">${virtualExhibitionsBlock}</div>`
+    : expo.artsteps_url
+      ? `<div style="aspect-ratio:16/9; max-width:1000px; border:1px solid rgba(11,11,12,0.15);"><iframe src="${expo.artsteps_url}" width="100%" height="100%" frameborder="0" allowfullscreen loading="lazy"></iframe></div>`
+      : `<div style="aspect-ratio:16/9; max-width:1000px; border:1px dashed rgba(11,11,12,0.3); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:13px; opacity:0.5; text-align:center; padding:20px;">${t.no_expo}</div>`;
 
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -437,7 +466,7 @@ function exhibitionIndexPage(exhibitions, lang) {
 
   // Les brouillons restent privés ; les expositions publiées et archivées
   // restent consultables, même après leur date de fin.
-  const activePublicExhibitions = exhibitions.filter(e => ['en_ligne', 'archivee'].includes(e.status));
+  const activePublicExhibitions = exhibitions.filter(e => ['en_ligne', 'archivee'].includes(e.status) && e.type !== 'virtuelle');
   const dateParts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
   }).formatToParts(new Date());
@@ -695,17 +724,17 @@ async function main() {
   injectMarquee(path.join(ROOT, 'index.html'), marqueeBlock(products, 'fr'));
   injectMarquee(path.join(ROOT, 'tr', 'index.html'), marqueeBlock(products, 'tr'));
 
-  console.log('→ Génération de la page Exposition virtuelle (FR/TR)...');
-  const expo = loadExpo();
-  fs.writeFileSync(path.join(ROOT, 'expo.html'), expoPage(expo, 'fr'), 'utf-8');
-  fs.writeFileSync(path.join(ROOT, 'tr', 'expo.html'), expoPage(expo, 'tr'), 'utf-8');
-
   console.log('→ Chargement des expositions...');
   const exhibitions = loadExhibitions();
   console.log(`  ${exhibitions.length} exposition(s) trouvée(s)`);
 
   console.log('→ Optimisation des images des expositions...');
   await optimizeExhibitionImages(exhibitions);
+
+  console.log('→ Génération de la page Exposition virtuelle (FR/TR)...');
+  const expo = loadExpo();
+  fs.writeFileSync(path.join(ROOT, 'expo.html'), expoPage(expo, 'fr', exhibitions), 'utf-8');
+  fs.writeFileSync(path.join(ROOT, 'tr', 'expo.html'), expoPage(expo, 'tr', exhibitions), 'utf-8');
 
   console.log('→ Génération expositions.html (FR)...');
   fs.writeFileSync(path.join(ROOT, 'expositions.html'), exhibitionIndexPage(exhibitions, 'fr'), 'utf-8');
