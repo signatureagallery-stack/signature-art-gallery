@@ -305,8 +305,8 @@ function expoPage(expo, lang, exhibitions) {
   const today = datePart('year') + '-' + datePart('month') + '-' + datePart('day');
   const activeVirtualExhibitions = (exhibitions || []).filter(exh =>
     exh.type === 'virtuelle' && exh.status === 'en_ligne' &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_start || '') &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(exh.date_end || '') &&
+    /^\d{4}-\d{2}-\d{2}$/.test(exh.date_start || '') &&
+    /^\d{4}-\d{2}-\d{2}$/.test(exh.date_end || '') &&
     today >= exh.date_start && today <= exh.date_end &&
     hasExploitablePlacement(exh.slug)
   );
