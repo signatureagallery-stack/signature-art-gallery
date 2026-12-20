@@ -413,10 +413,11 @@ function initScene(grouped) {
   scene.add(corridor);
   buildGalleryRoom(corridorEndZ, 'south', grouped.room2);
 
-  // Vue initiale depuis la première salle, orientée vers le passage et la seconde salle.
+  // Vue initiale depuis le fond de la première salle, orientée vers le mur sud.
+  // Le cadrage montre le mur frontal ainsi que les murs gauche et droit.
   // La visite des œuvres commence uniquement lorsque l'utilisateur choisit Suivant ou Play.
-  camera.position.set(0, 3.6, 6.5);
-  camera.lookAt(0, 1.65, 18.2);
+  camera.position.set(0, 3.2, 13.5);
+  camera.lookAt(0, 1.7, 0);
   document.getElementById('label-left').textContent = ficheLabels.overview;
 
   const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
