@@ -281,14 +281,14 @@ function initScene(grouped) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x141210);
-  const camera = new THREE.PerspectiveCamera(isMobile ? 44 : 55, width / height, 0.1, 200);
+  const camera = new THREE.PerspectiveCamera(isMobile ? 100 : 65, width / height, 0.1, 200);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(width, height);
   mount.appendChild(renderer.domElement);
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.4));
-  scene.add(new THREE.HemisphereLight(0xf3ead9, 0x2a2a2a, 0.35));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a2a, 0.35));
 
   const textureLoader = new THREE.TextureLoader();
   const raycastTargets = [];
@@ -301,7 +301,7 @@ function initScene(grouped) {
   const invisibleMat = new THREE.MeshBasicMaterial({ visible: false });
 
   function mountSpot(x, z, wallX, wallZ) {
-    const spot = new THREE.SpotLight(0xfff2cf, 3.2, 6, Math.PI / 7, 0.6, 1.4);
+    const spot = new THREE.SpotLight(0xffffff, 3.2, 6, Math.PI / 7, 0.6, 1.4);
     spot.position.set(x, ROOM_H - 0.3, z);
     spot.target.position.set(wallX, ART_CENTER_Y, wallZ);
     scene.add(spot, spot.target);
@@ -416,7 +416,7 @@ function initScene(grouped) {
   // Vue initiale depuis le fond de la première salle, orientée vers le mur sud.
   // Le cadrage montre le mur frontal ainsi que les murs gauche et droit.
   // La visite des œuvres commence uniquement lorsque l'utilisateur choisit Suivant ou Play.
-  camera.position.set(0, 3.2, 13.5);
+  camera.position.set(0, 3.2, 10.5);
   camera.lookAt(0, 1.7, 0);
   document.getElementById('label-left').textContent = ficheLabels.overview;
 
