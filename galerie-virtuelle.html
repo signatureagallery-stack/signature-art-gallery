@@ -47,6 +47,7 @@
   #artwork-overlay .info .eyebrow { font-family: monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.5; margin-bottom: 14px; }
   #artwork-overlay .info h2 { font-size: 28px; font-weight: 500; font-style: italic; margin-bottom: 6px; line-height: 1.2; }
   #artwork-overlay .info .artist { font-size: 15px; opacity: 0.8; margin-bottom: 28px; }
+  #artwork-overlay .info .sold-label { display: inline-block; margin: -14px 0 22px; padding: 7px 11px; border: 1px solid #b3261e; color: #ff7777; font-family: monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
   #artwork-overlay .info dl { margin-bottom: 22px; }
   #artwork-overlay .info dt { font-family: monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.45; margin-top: 14px; }
   #artwork-overlay .info dd { font-size: 14px; margin-top: 4px; line-height: 1.6; opacity: 0.9; }
@@ -90,6 +91,7 @@
         <div class="eyebrow" id="ov-eyebrow">Œuvre</div>
         <h2 id="ov-title"></h2>
         <div class="artist" id="ov-artist"></div>
+        <div class="sold-label" id="ov-sold" style="display:none;"></div>
         <dl>
           <dt id="ov-dimensions-label">Dimensions</dt>
           <dd id="ov-dimensions"></dd>
@@ -152,13 +154,13 @@ const pageLang = params.get('lang') === 'tr' ? 'tr' : 'fr';
 document.documentElement.lang = pageLang;
 const ficheLabels = pageLang === 'tr'
   ? {
-      artwork: 'Eser', dimensions: 'Boyutlar', technique: 'Teknik',
+      artwork: 'Eser', dimensions: 'Boyutlar', technique: 'Teknik', sold: 'SATILDI',
       price: 'Fiyat / ticari bilgi', priceOnRequest: 'Talep üzerine',
       room: { room1: 'Salon 1', room2: 'Salon 2' },
       wall: { south: 'Güney', west: 'Batı', east: 'Doğu', north: 'Kuzey' }
     }
   : {
-      artwork: 'Œuvre', dimensions: 'Dimensions', technique: 'Technique',
+      artwork: 'Œuvre', dimensions: 'Dimensions', technique: 'Technique', sold: 'VENDU',
       price: 'Prix / information commerciale', priceOnRequest: 'Prix sur demande',
       room: { room1: 'Salle 1', room2: 'Salle 2' },
       wall: { south: 'Sud', west: 'Ouest', east: 'Est', north: 'Nord' }
@@ -491,6 +493,13 @@ function showArtworkOverlay(d) {
   const description = pageLang === 'tr' ? (a.desc_tr || a.desc_fr || '') : (a.desc_fr || '');
   document.getElementById('ov-title').textContent = title;
   document.getElementById('ov-artist').textContent = a.artist || '';
+  const soldEl = document.getElementById('ov-sold');
+  if (a.status === 'vendu') {
+    soldEl.textContent = ficheLabels.sold;
+    soldEl.style.display = 'inline-block';
+  } else {
+    soldEl.style.display = 'none';
+  }
 
   const dims = a.shape === 'ronde'
     ? `⌀ ${a.diameter_cm} cm`
