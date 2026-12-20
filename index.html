@@ -132,9 +132,9 @@
   </div>
 </dialog>
 <style>
-.sg-shop-popup{width:min(560px,calc(100vw - 32px));max-width:none;border:1px solid rgba(11,11,12,.14);padding:34px;background:#f6f3ee;color:#0b0b0c;box-shadow:0 22px 70px rgba(0,0,0,.24);font-family:'Inter',sans-serif}
+.sg-shop-popup{width:min(560px,calc(100vw - 32px));max-width:none;position:fixed;inset:0;margin:auto;border:1px solid rgba(11,11,12,.14);padding:34px;background:#fff;color:#0b0b0c;box-shadow:0 22px 70px rgba(0,0,0,.24);font-family:'Inter',sans-serif}
 .sg-shop-popup::backdrop{background:rgba(11,11,12,.48);backdrop-filter:blur(2px)}
-.sg-shop-popup-close{position:absolute;top:12px;right:16px;border:0;background:none;color:#0b0b0c;font-size:28px;line-height:1;cursor:pointer}
+.sg-shop-popup-close{position:absolute;top:12px;right:16px;border:0;background:#0b0b0c;color:#fff;font-size:24px;line-height:1;cursor:pointer;width:34px;height:34px}
 .sg-shop-popup-kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--signature);margin-bottom:13px}
 .sg-shop-popup h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 26px 24px 0}
 .sg-shop-popup-product{display:flex;align-items:center;gap:22px;border-top:1px solid rgba(11,11,12,.14);border-bottom:1px solid rgba(11,11,12,.14);padding:18px 0}
@@ -147,7 +147,7 @@
 .sg-shop-popup-actions{display:flex;gap:12px;margin-top:22px}
 .sg-shop-popup-actions a,.sg-shop-popup-actions button{flex:1;text-align:center;padding:13px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.8px;text-transform:uppercase;border:1px solid var(--signature);cursor:pointer}
 .sg-shop-popup-actions a{background:var(--signature);color:#fff}
-.sg-shop-popup-actions button{background:transparent;color:var(--ink)}
+.sg-shop-popup-actions button{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
 @media(max-width:480px){.sg-shop-popup{padding:28px 20px}.sg-shop-popup-product{gap:14px}.sg-shop-popup-product img{width:104px;height:116px;flex-basis:104px}.sg-shop-popup-details{font-size:11px}.sg-shop-popup-actions{flex-direction:column}}
 </style>
 <script>
@@ -158,8 +158,9 @@
   popup.querySelector('.sg-shop-popup-close').addEventListener('click',close);
   popup.querySelector('.sg-shop-popup-dismiss').addEventListener('click',close);
   popup.addEventListener('click',event=>{if(event.target===popup)close();});
-  window.addEventListener('DOMContentLoaded',()=>{if(!popup.open)popup.showModal();});
-  if(document.readyState!=='loading'&&!popup.open)popup.showModal();
+  const showPopup=()=>window.setTimeout(()=>{if(!popup.open)popup.showModal();},6000);
+  if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',showPopup,{once:true});
+  else showPopup();
 })();
 </script>
 </body>
