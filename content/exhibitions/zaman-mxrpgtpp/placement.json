@@ -10,8 +10,8 @@
     {
       "artwork_id": "art-mspmj5p4-9mfg",
       "room": "room1",
-      "wall": "south",
-      "position_m": 2.81
+      "wall": "north",
+      "position_m": 2.23
     },
     {
       "artwork_id": "art-mspmi0c1-4vfp",
@@ -22,8 +22,8 @@
     {
       "artwork_id": "art-mspmgxh3-mg69",
       "room": "room1",
-      "wall": "south",
-      "position_m": 5.11
+      "wall": "north",
+      "position_m": 7.88
     }
   ]
 }
