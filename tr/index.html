@@ -14,12 +14,16 @@
   <button class="nav-burger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
-    <div class="nav-links"><a href="about.html">Hakkımızda</a><a href="boutique.html">Mağaza</a><a href="#fairs">Fuarlar</a><a href="expositions.html">Sergiler</a><a href="#expo">Dijital Sergi</a><a href="https://www.instagram.com/signature.artgallery?igsh=YXd2YW15b2YwanY1" target="_blank" style="text-decoration:underline;">Instagram</a><a href="#contact">İletişim</a><a href="../index.html" style="opacity:0.8;">FR</a></div>
+    <div class="nav-links"><a href="about.html">Hakkımızda</a><a href="boutique.html">Mağaza</a><div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">Sergiler</button><div class="nav-dropdown-menu"><a href="expositions.html">Sergiler</a><a href="#fairs">Fuarlar</a></div></div><a href="#expo">Dijital Sergi</a><a href="perspektifler.html">PERSPEKTİFLER</a><a href="https://www.instagram.com/signature.artgallery?igsh=YXd2YW15b2YwanY1" target="_blank" style="text-decoration:underline;">Instagram</a><a href="#contact">İletişim</a><a href="../index.html" style="opacity:0.8;">FR</a></div>
 </nav>
 
 <section class="hero">
   <div class="hero-eyebrow">İstanbul</div>
   <h1 class="hero-title">Sanat <em>yolculukta.</em></h1>
+  <div style="margin-top:24px; max-width:680px;">
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:clamp(10px,1.1vw,12px); letter-spacing:1.5px; text-transform:uppercase; color:var(--signature); margin-bottom:10px;">Keşfet. Kürate et. Sergile. Bağ kur.</div>
+    <p style="font-family:'Inter',sans-serif; font-size:clamp(13px,1.25vw,16px); line-height:1.6; font-weight:300; opacity:0.72;">Yetenekleri keşfeden, küratöryel deneyimler oluşturan ve eserleri fiziksel ve dijital alanlarda yeni kitlelerle buluşturan çağdaş bir galeri.</p>
+  </div>
   <div class="hero-meta"><span>2022'den beri</span><span>@signature.artgallery</span></div>
 </section>
 
@@ -35,18 +39,13 @@
 </section>
 
 <section class="section" id="fairs">
-  <span class="stand-code" style="font-family:'Fraunces',serif; font-style:italic; font-size:22px; color:var(--paper); border-top:none; padding-top:0;">Yaklaşan Fuarlar</span>
-  <div class="fairs">
-    <a class="fair-row" href="fair-artnouva.html" style="cursor:pointer;"><span class="fair-name">Artnouva Ankara</span><span class="fair-stand">22–25 Ekim 2026</span></a>
-    <a class="fair-row" href="fair-dubai.html" style="cursor:pointer;"><span class="fair-name">Dubai Art Fair</span><span class="fair-stand">19–22 Kasım 2026</span></a>
-    <a class="fair-row" href="fair-iaaf-istanbul.html" style="cursor:pointer;"><span class="fair-name">IAAF İstanbul</span><span class="fair-stand">2–6 Aralık 2026</span></a>
-  </div>
-
   <span class="stand-code" style="font-family:'Fraunces',serif; font-style:italic; font-size:22px; color:var(--paper); border-top:none; padding-top:0; margin-top:70px;">Geçmiş Fuarlar</span>
   <div class="fairs">
+    <a class="fair-row" href="fair-iaaf-istanbul.html" style="cursor:pointer;"><span class="fair-name">IAAF İstanbul</span><span class="fair-stand">2–6 Aralık 2026</span></a>
+    <a class="fair-row" href="fair-dubai.html" style="cursor:pointer;"><span class="fair-name">Dubai Art Fair</span><span class="fair-stand">19–22 Kasım 2026</span></a>
     <a class="fair-row" href="fair-bodrum.html" style="cursor:pointer;"><span class="fair-name">Bodrum Art Fair</span><span class="fair-stand">Temmuz 2026</span></a>
-    <div class="fair-row"><span class="fair-name">IAAF İzmir</span><span class="fair-stand">Mayıs 2026</span></div>
     <div class="fair-row"><span class="fair-name">Antalya Sanat Fuarı</span><span class="fair-stand">Haziran 2026</span></div>
+    <div class="fair-row"><span class="fair-name">IAAF İzmir</span><span class="fair-stand">Mayıs 2026</span></div>
   </div>
 </section>
 
@@ -112,5 +111,57 @@
 </footer>
 
 <script src="../assets/js/nav.js" defer></script>
+
+<dialog class="sg-shop-popup" aria-labelledby="sg-shop-popup-title">
+  <button class="sg-shop-popup-close" type="button" aria-label="Kapat">×</button>
+  <div class="sg-shop-popup-kicker">Signature Art Gallery</div>
+  <h2 id="sg-shop-popup-title">Butikteki yenilikleri keşfedin</h2>
+  <div class="sg-shop-popup-product">
+    <img src="../assets/images/boutique/231.jpg" alt="231 — Uğur Akın">
+    <div class="sg-shop-popup-details">
+      <div class="sg-shop-popup-artist">Uğur Akın</div>
+      <div class="sg-shop-popup-work">231</div>
+      <div><span>Boyut</span> 60 × 60 cm</div>
+      <div><span>Teknik</span> Tuval üzerine yağlı boya</div>
+      <div class="sg-shop-popup-price">25.000 TL</div>
+    </div>
+  </div>
+  <div class="sg-shop-popup-actions">
+    <a href="boutique.html">Butiğe git</a>
+    <button type="button" class="sg-shop-popup-dismiss">Kapat</button>
+  </div>
+</dialog>
+<style>
+.sg-shop-popup{width:min(560px,calc(100vw - 32px));max-width:none;position:fixed;inset:0;margin:auto;border:1px solid rgba(11,11,12,.14);padding:34px;background:#fff;color:#0b0b0c;box-shadow:0 22px 70px rgba(0,0,0,.24);font-family:'Inter',sans-serif}
+.sg-shop-popup::backdrop{background:rgba(11,11,12,.48);backdrop-filter:blur(2px)}
+.sg-shop-popup-close{position:absolute;top:12px;right:16px;border:0;background:#0b0b0c;color:#fff;font-size:24px;line-height:1;cursor:pointer;width:34px;height:34px}
+.sg-shop-popup-kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--signature);margin-bottom:13px}
+.sg-shop-popup h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 26px 24px 0}
+.sg-shop-popup-product{display:flex;align-items:center;gap:22px;border-top:1px solid rgba(11,11,12,.14);border-bottom:1px solid rgba(11,11,12,.14);padding:18px 0}
+.sg-shop-popup-product img{width:124px;height:132px;object-fit:contain;flex:0 0 124px;background:#fff}
+.sg-shop-popup-details{font-size:12px;line-height:1.8}
+.sg-shop-popup-artist{font-family:'Fraunces',serif;font-size:20px}
+.sg-shop-popup-work{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;margin-bottom:8px;color:var(--signature)}
+.sg-shop-popup-details span{opacity:.55;margin-right:5px}
+.sg-shop-popup-price{font-family:'Fraunces',serif;font-size:21px;margin-top:8px}
+.sg-shop-popup-actions{display:flex;gap:12px;margin-top:22px}
+.sg-shop-popup-actions a,.sg-shop-popup-actions button{flex:1;text-align:center;padding:13px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.8px;text-transform:uppercase;border:1px solid var(--signature);cursor:pointer}
+.sg-shop-popup-actions a{background:var(--signature);color:#fff}
+.sg-shop-popup-actions button{background:#0b0b0c;color:#fff;border-color:#0b0b0c}
+@media(max-width:480px){.sg-shop-popup{padding:28px 20px}.sg-shop-popup-product{gap:14px}.sg-shop-popup-product img{width:104px;height:116px;flex-basis:104px}.sg-shop-popup-details{font-size:11px}.sg-shop-popup-actions{flex-direction:column}}
+</style>
+<script>
+(function(){
+  const popup=document.querySelector('.sg-shop-popup');
+  if(!popup)return;
+  const close=()=>popup.close();
+  popup.querySelector('.sg-shop-popup-close').addEventListener('click',close);
+  popup.querySelector('.sg-shop-popup-dismiss').addEventListener('click',close);
+  popup.addEventListener('click',event=>{if(event.target===popup)close();});
+  const showPopup=()=>window.setTimeout(()=>{if(!popup.open)popup.showModal();},6000);
+  if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',showPopup,{once:true});
+  else showPopup();
+})();
+</script>
 </body>
 </html>
