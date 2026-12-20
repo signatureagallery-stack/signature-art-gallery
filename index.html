@@ -111,5 +111,56 @@
 </footer>
 
 <script src="assets/js/nav.js" defer></script>
+
+<dialog class="sg-shop-popup" aria-labelledby="sg-shop-popup-title">
+  <button class="sg-shop-popup-close" type="button" aria-label="Fermer">×</button>
+  <div class="sg-shop-popup-kicker">Signature Art Gallery</div>
+  <h2 id="sg-shop-popup-title">Découvrez les nouveautés de la boutique</h2>
+  <div class="sg-shop-popup-product">
+    <img src="assets/images/boutique/231.jpg" alt="231 — Uğur Akın">
+    <div class="sg-shop-popup-details">
+      <div class="sg-shop-popup-artist">Uğur Akın</div>
+      <div class="sg-shop-popup-work">231</div>
+      <div><span>Dimensions</span> 60 × 60 cm</div>
+      <div><span>Technique</span> Huile sur toile</div>
+      <div class="sg-shop-popup-price">25.000 TL</div>
+    </div>
+  </div>
+  <div class="sg-shop-popup-actions">
+    <a href="boutique.html">Aller à la boutique</a>
+    <button type="button" class="sg-shop-popup-dismiss">Fermer</button>
+  </div>
+</dialog>
+<style>
+.sg-shop-popup{width:min(560px,calc(100vw - 32px));max-width:none;border:1px solid rgba(11,11,12,.14);padding:34px;background:#f6f3ee;color:#0b0b0c;box-shadow:0 22px 70px rgba(0,0,0,.24);font-family:'Inter',sans-serif}
+.sg-shop-popup::backdrop{background:rgba(11,11,12,.48);backdrop-filter:blur(2px)}
+.sg-shop-popup-close{position:absolute;top:12px;right:16px;border:0;background:none;color:#0b0b0c;font-size:28px;line-height:1;cursor:pointer}
+.sg-shop-popup-kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--signature);margin-bottom:13px}
+.sg-shop-popup h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0 26px 24px 0}
+.sg-shop-popup-product{display:flex;align-items:center;gap:22px;border-top:1px solid rgba(11,11,12,.14);border-bottom:1px solid rgba(11,11,12,.14);padding:18px 0}
+.sg-shop-popup-product img{width:124px;height:132px;object-fit:contain;flex:0 0 124px;background:#fff}
+.sg-shop-popup-details{font-size:12px;line-height:1.8}
+.sg-shop-popup-artist{font-family:'Fraunces',serif;font-size:20px}
+.sg-shop-popup-work{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;margin-bottom:8px;color:var(--signature)}
+.sg-shop-popup-details span{opacity:.55;margin-right:5px}
+.sg-shop-popup-price{font-family:'Fraunces',serif;font-size:21px;margin-top:8px}
+.sg-shop-popup-actions{display:flex;gap:12px;margin-top:22px}
+.sg-shop-popup-actions a,.sg-shop-popup-actions button{flex:1;text-align:center;padding:13px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.8px;text-transform:uppercase;border:1px solid var(--signature);cursor:pointer}
+.sg-shop-popup-actions a{background:var(--signature);color:#fff}
+.sg-shop-popup-actions button{background:transparent;color:var(--ink)}
+@media(max-width:480px){.sg-shop-popup{padding:28px 20px}.sg-shop-popup-product{gap:14px}.sg-shop-popup-product img{width:104px;height:116px;flex-basis:104px}.sg-shop-popup-details{font-size:11px}.sg-shop-popup-actions{flex-direction:column}}
+</style>
+<script>
+(function(){
+  const popup=document.querySelector('.sg-shop-popup');
+  if(!popup)return;
+  const close=()=>popup.close();
+  popup.querySelector('.sg-shop-popup-close').addEventListener('click',close);
+  popup.querySelector('.sg-shop-popup-dismiss').addEventListener('click',close);
+  popup.addEventListener('click',event=>{if(event.target===popup)close();});
+  window.addEventListener('DOMContentLoaded',()=>{if(!popup.open)popup.showModal();});
+  if(document.readyState!=='loading'&&!popup.open)popup.showModal();
+})();
+</script>
 </body>
 </html>
