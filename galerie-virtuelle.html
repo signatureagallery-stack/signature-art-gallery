@@ -154,13 +154,13 @@ const pageLang = params.get('lang') === 'tr' ? 'tr' : 'fr';
 document.documentElement.lang = pageLang;
 const ficheLabels = pageLang === 'tr'
   ? {
-      artwork: 'Eser', dimensions: 'Boyutlar', technique: 'Teknik', sold: 'SATILDI',
+      artwork: 'Eser', dimensions: 'Boyutlar', technique: 'Teknik', sold: 'SATILDI', overview: 'Genel galeri görünümü',
       price: 'Fiyat / ticari bilgi', priceOnRequest: 'Talep üzerine',
       room: { room1: 'Salon 1', room2: 'Salon 2' },
       wall: { south: 'Güney', west: 'Batı', east: 'Doğu', north: 'Kuzey' }
     }
   : {
-      artwork: 'Œuvre', dimensions: 'Dimensions', technique: 'Technique', sold: 'VENDU',
+      artwork: 'Œuvre', dimensions: 'Dimensions', technique: 'Technique', sold: 'VENDU', overview: 'Vue d’ensemble de la galerie',
       price: 'Prix / information commerciale', priceOnRequest: 'Prix sur demande',
       room: { room1: 'Salle 1', room2: 'Salle 2' },
       wall: { south: 'Sud', west: 'Ouest', east: 'Est', north: 'Nord' }
@@ -413,6 +413,12 @@ function initScene(grouped) {
   scene.add(corridor);
   buildGalleryRoom(corridorEndZ, 'south', grouped.room2);
 
+  // Vue initiale depuis la première salle, orientée vers le passage et la seconde salle.
+  // La visite des œuvres commence uniquement lorsque l'utilisateur choisit Suivant ou Play.
+  camera.position.set(0, 3.6, 6.5);
+  camera.lookAt(0, 1.65, 18.2);
+  document.getElementById('label-left').textContent = ficheLabels.overview;
+
   const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
   renderer.domElement.addEventListener('pointerdown', (e) => {
     const rect = renderer.domElement.getBoundingClientRect();
@@ -430,12 +436,13 @@ function initScene(grouped) {
   const TRANSITION_DURATION = 3200, OBSERVE_PAUSE = 2600, AUTO_ADVANCE_INTERVAL = TRANSITION_DURATION + OBSERVE_PAUSE;
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const transition = { active: false, startTime: 0, fromPos: new THREE.Vector3(), toPos: new THREE.Vector3(), fromQuat: new THREE.Quaternion(), toQuat: new THREE.Quaternion() };
-  let stepIndex = 0, playing = false;
+  let stepIndex = 0, playing = false, overviewActive = true;
 
   function quaternionFor(pos, look) { const m = new THREE.Matrix4(); m.lookAt(pos, look, camera.up); return new THREE.Quaternion().setFromRotationMatrix(m); }
 
   function goToStep(index, instant) {
     if (allSteps.length === 0) return;
+    overviewActive = false;
     stepIndex = Math.max(0, Math.min(allSteps.length - 1, index));
     const step = allSteps[stepIndex];
     const toQuat = quaternionFor(step.camPos, step.lookAt);
@@ -446,13 +453,36 @@ function initScene(grouped) {
       transition.startTime = performance.now(); transition.active = true;
     }
     document.getElementById('label-left').textContent = `Œuvre ${stepIndex + 1} / ${allSteps.length} — ${step.artworkId}`;
+    updateNavButtons();
   }
-  if (allSteps.length > 0) goToStep(0, true);
 
-  ['btn-prev', 'btn-play', 'btn-next', 'btn-exit'].forEach(id => document.getElementById(id).disabled = false);
-  document.getElementById('btn-prev').onclick = () => goToStep(stepIndex - 1, false);
-  document.getElementById('btn-next').onclick = () => goToStep(stepIndex + 1, false);
-  document.getElementById('btn-play').onclick = () => { playing = !playing; updatePlayBtn(); };
+  function updateNavButtons() {
+    document.getElementById('btn-prev').disabled = allSteps.length === 0 || overviewActive || stepIndex === 0;
+    document.getElementById('btn-next').disabled = allSteps.length === 0;
+    document.getElementById('btn-play').disabled = allSteps.length === 0;
+  }
+  document.getElementById('btn-exit').disabled = false;
+  updateNavButtons();
+  document.getElementById('btn-prev').onclick = () => {
+    if (overviewActive || allSteps.length === 0) return;
+    goToStep(stepIndex - 1, false);
+  };
+  document.getElementById('btn-next').onclick = () => {
+    if (allSteps.length === 0) return;
+    goToStep(overviewActive ? 0 : stepIndex + 1, false);
+  };
+  document.getElementById('btn-play').onclick = () => {
+    if (allSteps.length === 0) return;
+    if (overviewActive) {
+      goToStep(0, false);
+      playing = true;
+      lastAdvance = performance.now();
+    } else {
+      playing = !playing;
+      lastAdvance = performance.now();
+    }
+    updatePlayBtn();
+  };
   document.getElementById('btn-exit').onclick = () => {
     playing = false; updatePlayBtn();
     if (confirm('Quitter la visite et revenir à la liste des expositions ?')) {
