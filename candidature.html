@@ -38,6 +38,20 @@
   <p class="privacy-note">En envoyant ce formulaire, vous confirmez que les informations et fichiers transmis vous appartiennent ou que vous êtes autorisé(e) à les transmettre.</p>
 </form>
 </section>
+
+<dialog id="success-dialog" class="success-dialog" aria-labelledby="success-dialog-title">
+  <div class="success-dialog-content">
+    <span class="success-dialog-mark" aria-hidden="true">✓</span>
+    <h2 id="success-dialog-title">Votre candidature a bien été reçue !</h2>
+    <p id="success-dialog-message">Votre candidature a bien été reçue par Signature Art Gallery. Si vous n’avez pas encore effectué le paiement des frais de participation, veuillez contacter votre curateur afin de finaliser votre dossier.</p>
+    <div class="success-reference-box">
+      <small>Numéro de dossier à conserver pour le suivi</small>
+      <strong id="success-dialog-reference"></strong>
+      <span id="success-dialog-fee"></span>
+    </div>
+    <button type="button" id="success-dialog-close" class="success-dialog-close">Fermer</button>
+  </div>
+</dialog>
 <template id="artwork-template">
   <fieldset class="artwork-card">
     <legend class="artwork-legend">Œuvre <span class="artwork-number"></span></legend>
