@@ -48,3 +48,17 @@ form{max-width:680px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 [hidden]{display:none!important}
 @media(max-width:600px){.grid-2{grid-template-columns:1fr;gap:0}}
+
+
+/* Confirmation de candidature : fenêtre modale bilingue */
+.success-dialog{width:min(560px,calc(100% - 32px));max-width:none;margin:auto;padding:0;border:1px solid rgba(11,11,12,.14);background:#fff;color:var(--paper);box-shadow:0 24px 80px rgba(0,0,0,.22)}
+.success-dialog::backdrop{background:rgba(8,8,10,.68);backdrop-filter:blur(3px)}
+.success-dialog-content{padding:clamp(26px,5vw,42px);text-align:center}
+.success-dialog-mark{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 18px;border-radius:50%;background:#effaf3;color:#17633b;font-size:22px}
+.success-dialog h2{margin:0 0 14px;font-family:'Fraunces',serif;font-size:clamp(25px,4vw,34px);font-weight:500}
+.success-dialog p{font-size:14px;line-height:1.75;opacity:.78}
+.success-reference-box{display:flex;flex-direction:column;gap:9px;margin:24px 0;padding:18px 14px;background:#f7f5f6;border-left:3px solid var(--signature);text-align:left}
+.success-reference-box small{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.5px;text-transform:uppercase;opacity:.65}
+.success-reference-box strong{overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;line-height:1.6}
+.success-reference-box span{font-size:12px;opacity:.7}
+.success-dialog-close{width:100%;padding:15px;border:0;background:var(--signature);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
