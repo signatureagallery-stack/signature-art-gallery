@@ -82,9 +82,13 @@ async function handleAdminCandidatures(req, res) {
         if (!row.artwork_id) continue;
         let image_preview = '';
         if (row.image_blob_pathname) {
-          const original = await privateBlobToBuffer(row.image_blob_pathname, id);
-          const thumb = await sharp(original).rotate().resize({width:360,height:360,fit:'inside',withoutEnlargement:true}).jpeg({quality:68}).toBuffer();
-          image_preview = 'data:image/jpeg;base64,' + thumb.toString('base64');
+          try {
+            const original = await privateBlobToBuffer(row.image_blob_pathname, id);
+            const thumb = await sharp(original).rotate().resize({width:360,height:360,fit:'inside',withoutEnlargement:true}).jpeg({quality:68}).toBuffer();
+            image_preview = 'data:image/jpeg;base64,' + thumb.toString('base64');
+          } catch (previewError) {
+            image_preview = '';
+          }
         }
         candidate.artworks.push({
           id:row.artwork_id,position:row.position,title:row.title,title_tr:row.title_tr,desc_fr:row.desc_fr,desc_tr:row.desc_tr,
