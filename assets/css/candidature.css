@@ -40,3 +40,11 @@ form{max-width:680px}
 .form-status.sending{border-left:3px solid var(--signature);background:#fff4fa}
 .privacy-note{margin-top:14px}
 @media(max-width:600px){.back{padding:22px 6vw}.hero{padding-top:12px}.section{padding-bottom:60px}.artwork-card{padding:22px 14px 8px}.remove-artwork{right:12px}}
+
+/* Champs de dimensions identiques à la fiche œuvre du back-office */
+.shape-options{display:flex;gap:22px;align-items:center;margin:8px 0 18px}
+.shape-options label{display:flex;gap:7px;align-items:center;font-family:'Inter',sans-serif;font-size:13px;text-transform:none;opacity:1}
+.shape-options input{width:auto}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+[hidden]{display:none!important}
+@media(max-width:600px){.grid-2{grid-template-columns:1fr;gap:0}}
