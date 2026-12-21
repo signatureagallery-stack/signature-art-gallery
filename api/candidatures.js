@@ -109,14 +109,28 @@ module.exports = async function handler(req, res) {
     const normalizedArtworks = artworks.map((item, index) => {
       if (!item || typeof item !== 'object') throw new Error('Données d’œuvre invalides.');
       const title = safeText(item.title, 200);
-      const dimensions = safeText(item.dimensions, 120);
+      const titleTr = safeText(item.title_tr, 200);
+      const descFr = safeText(item.desc_fr, MAX_TEXT_LENGTH);
+      const descTr = safeText(item.desc_tr, MAX_TEXT_LENGTH);
+      const shape = item.shape === 'ronde' ? 'ronde' : 'rectangulaire';
+      const heightCm = shape === 'rectangulaire' ? Number(item.height_cm) : null;
+      const widthCm = shape === 'rectangulaire' ? Number(item.width_cm) : null;
+      const diameterCm = shape === 'ronde' ? Number(item.diameter_cm) : null;
       const technique = safeText(item.technique, 200);
+      const techniqueTr = safeText(item.technique_tr, 200);
       const year = safeText(item.year, 20);
       const price = safeText(item.price, 100);
-      if (!title || !dimensions || !technique || !year || !price) {
-        throw new Error('Tous les champs de chaque œuvre sont obligatoires.');
+      if (!title || !price ||
+          (shape === 'ronde' && (!Number.isFinite(diameterCm) || diameterCm <= 0)) ||
+          (shape === 'rectangulaire' && (!Number.isFinite(heightCm) || heightCm <= 0 || !Number.isFinite(widthCm) || widthCm <= 0))) {
+        throw new Error('Chaque œuvre doit avoir un titre, un prix et des dimensions valides.');
       }
-      return { id: crypto.randomUUID(), position: index + 1, title, dimensions, technique, year, price };
+      const dimensions = shape === 'ronde' ? 'Ø ' + diameterCm + ' cm' : heightCm + ' × ' + widthCm + ' cm';
+      return {
+        id: crypto.randomUUID(), position: index + 1, title, titleTr: titleTr || title,
+        descFr, descTr, shape, heightCm, widthCm, diameterCm,
+        technique, techniqueTr, year, price, dimensions
+      };
     });
 
     const feeTl = computeServerFeeTl(normalizedArtworks.length);
@@ -208,12 +222,16 @@ module.exports = async function handler(req, res) {
         await client.query(
           `INSERT INTO candidature_artworks (
             id, candidature_id, position, title, dimensions, technique, year, price,
-            image_blob_pathname, image_mime_type, image_size_bytes, created_at, updated_at
-          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, NOW(), NOW())`,
+            image_blob_pathname, image_mime_type, image_size_bytes,
+            title_tr, desc_fr, desc_tr, shape, height_cm, width_cm, diameter_cm, technique_tr,
+            created_at, updated_at
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, NOW(), NOW())`,
           [
             artwork.id, candidatureId, artwork.position, artwork.title,
             artwork.dimensions, artwork.technique, artwork.year, artwork.price,
             upload.pathname, upload.contentType, upload.sizeBytes,
+            artwork.titleTr, artwork.descFr, artwork.descTr, artwork.shape,
+            artwork.heightCm, artwork.widthCm, artwork.diameterCm, artwork.techniqueTr,
           ]
         );
       }
