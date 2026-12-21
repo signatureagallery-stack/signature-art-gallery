@@ -44,6 +44,28 @@ document.addEventListener('DOMContentLoaded', () => {
     return Array.from(list.querySelectorAll('.artwork-card'));
   }
 
+  function field(card, name) {
+    return card.querySelector('[data-field="' + name + '"]');
+  }
+
+  function updateShape(card) {
+    const shape = card.querySelector('[data-field="shape"]:checked')?.value || 'rectangulaire';
+    const rect = card.querySelector('.shape-rect');
+    const round = card.querySelector('.shape-round');
+    const height = field(card, 'height_cm');
+    const width = field(card, 'width_cm');
+    const diameter = field(card, 'diameter_cm');
+    const isRound = shape === 'ronde';
+    rect.hidden = isRound;
+    round.hidden = !isRound;
+    height.required = !isRound;
+    width.required = !isRound;
+    diameter.required = isRound;
+    height.disabled = isRound;
+    width.disabled = isRound;
+    diameter.disabled = !isRound;
+  }
+
   function refresh() {
     const cards = artworkCards();
     cards.forEach((card, index) => {
@@ -66,8 +88,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const fragment = template.content.cloneNode(true);
     const card = fragment.querySelector('.artwork-card');
     card.querySelectorAll('[data-field]').forEach(input => {
-      input.dataset.fieldName = input.dataset.field;
-      input.name = 'artwork-field-' + input.dataset.field;
+      const name = input.dataset.field;
+      input.name = 'artwork-' + artworkCards().length + '-' + name;
+      if (name === 'shape') input.name = 'artwork-' + artworkCards().length + '-shape';
+    });
+    card.querySelectorAll('[data-field="shape"]').forEach(radio => {
+      radio.addEventListener('change', () => updateShape(card));
     });
     card.querySelector('.remove-artwork').addEventListener('click', () => {
       if (artworkCards().length <= 1) {
@@ -79,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
       refresh();
     });
     list.appendChild(fragment);
+    updateShape(card);
     refresh();
   }
 
@@ -87,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pdf = document.getElementById('c-pdf').files[0];
     if (pdf) files.push(pdf);
     artworkCards().forEach(card => {
-      const file = card.querySelector('[data-field="image"]').files[0];
+      const file = field(card, 'image').files[0];
       if (file) files.push(file);
     });
     return files;
@@ -117,16 +144,22 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    let total = 0;
     try {
       validateUploads();
       const cards = artworkCards();
       const artworks = cards.map(card => ({
-        title: card.querySelector('[data-field="title"]').value.trim(),
-        dimensions: card.querySelector('[data-field="dimensions"]').value.trim(),
-        technique: card.querySelector('[data-field="technique"]').value.trim(),
-        year: card.querySelector('[data-field="year"]').value.trim(),
-        price: card.querySelector('[data-field="price"]').value.trim()
+        title: field(card, 'title').value.trim(),
+        title_tr: field(card, 'title_tr').value.trim(),
+        desc_fr: field(card, 'desc_fr').value.trim(),
+        desc_tr: field(card, 'desc_tr').value.trim(),
+        shape: card.querySelector('[data-field="shape"]:checked').value,
+        height_cm: field(card, 'height_cm').value,
+        width_cm: field(card, 'width_cm').value,
+        diameter_cm: field(card, 'diameter_cm').value,
+        technique: field(card, 'technique').value.trim(),
+        technique_tr: field(card, 'technique_tr').value.trim(),
+        year: field(card, 'year').value.trim(),
+        price: field(card, 'price').value.trim()
       }));
       const body = new FormData();
       body.append('lang', lang);
@@ -139,9 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
       body.append('manifesto', document.getElementById('c-manifeste').value.trim());
       body.append('artworks', JSON.stringify(artworks));
       body.append('submission_id', crypto.randomUUID());
-      cards.forEach((card, index) => {
-        body.append('artwork_' + index, card.querySelector('[data-field="image"]').files[0]);
-      });
+      cards.forEach((card, index) => body.append('artwork_' + index, field(card, 'image').files[0]));
       const pdf = document.getElementById('c-pdf').files[0];
       if (pdf) body.append('portfolio_pdf', pdf);
 
@@ -159,9 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       let result = {};
       try { result = await response.json(); } catch (_) {}
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || messages.error);
-      }
+      if (!response.ok || !result.success) throw new Error(result.error || messages.error);
 
       form.querySelectorAll('input, textarea, button').forEach(el => { el.disabled = true; });
       status.textContent = messages.success + result.candidatureId + ' · ' + result.feeTl.toLocaleString(isTr ? 'tr-TR' : 'fr-FR') + ' TL';
