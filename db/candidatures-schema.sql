@@ -25,6 +25,11 @@ CREATE TABLE IF NOT EXISTS candidatures (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   submitted_at TIMESTAMPTZ,
+  payment_confirmed_at TIMESTAMPTZ,
+  catalogue_published_at TIMESTAMPTZ,
+  notification_status TEXT NOT NULL DEFAULT 'pending' CHECK (notification_status IN ('pending', 'sent', 'failed', 'not_configured')),
+  notification_error TEXT NOT NULL DEFAULT '',
+  notification_sent_at TIMESTAMPTZ,
   CONSTRAINT chk_candidatures_fee_matches_count CHECK (
     (artworks_count = 0 AND fee_tl = 0)
     OR (artworks_count BETWEEN 1 AND 3 AND fee_tl = 2500)
