@@ -1,6 +1,6 @@
 // api/candidatures.js — Réception publique des candidatures artistes.
 // Vercel Serverless classique, CommonJS. Aucun Next.js.
-const formidable = require('formidable');
+const { formidable } = require('formidable');
 const fs = require('fs/promises');
 const crypto = require('crypto');
 const sharp = require('sharp');
