@@ -1,6 +1,6 @@
 {
   "slug": "zaman-mxrozwky",
-  "status": "en_ligne",
+  "status": "brouillon",
   "title": "zaman",
   "title_tr": "zaman",
   "artists": [
@@ -12,5 +12,6 @@
   "curatorial_text_tr": "z",
   "date_start": "2026-12-17",
   "date_end": "2026-12-18",
-  "cover_image": "zaman-mxrozwky-cover.jpg"
+  "cover_image": "zaman-mxrozwky-cover.jpg",
+  "type": "virtuelle"
 }
