@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Test — Galerie Three.js (données réelles)</title>
+<title>Aperçu back-office — Galerie virtuelle Signature</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #141210; overflow: hidden; font-family: -apple-system, sans-serif; }
@@ -423,7 +423,11 @@ function initScene(grouped) {
   document.getElementById('btn-prev').onclick = () => goToStep(stepIndex - 1, false);
   document.getElementById('btn-next').onclick = () => goToStep(stepIndex + 1, false);
   document.getElementById('btn-play').onclick = () => { playing = !playing; updatePlayBtn(); };
-  document.getElementById('btn-exit').onclick = () => { playing = false; updatePlayBtn(); alert('Sortie de la visite (test).'); };
+  document.getElementById('btn-exit').onclick = () => {
+    playing = false;
+    updatePlayBtn();
+    window.location.href = `/admin/placement.html?slug=${encodeURIComponent(exhibitionSlug)}`;
+  };
   function updatePlayBtn() { document.getElementById('btn-play').textContent = playing ? 'Pause' : 'Play'; }
 
   let lastAdvance = performance.now();

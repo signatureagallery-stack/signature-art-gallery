@@ -1,12 +1,19 @@
+
 {
   "name": "signature-art-gallery",
   "version": "1.0.0",
   "private": true,
+  "description": "Signature Art Gallery - Virtual exhibitions, 3D placement, and artist candidatures",
   "scripts": {
     "build": "node build.js"
   },
   "dependencies": {
-    "sharp": "^0.33.5",
-    "formidable": "^3.5.1"
+    "@neondatabase/serverless": "^1.2.0",
+    "@vercel/blob": "^2.9.0",
+    "formidable": "^3.5.2",
+    "sharp": "^0.33.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }

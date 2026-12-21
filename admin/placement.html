@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Back-office — Placement des œuvres — Signature Art Gallery</title>
+<meta name="sag-preview-build" content="placement-gallery-preview-2026-12-18">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
   :root{--ink:#ffffff; --paper:#0b0b0c; --signature:#e2087a;}
@@ -90,6 +91,8 @@
   <div class="toolbar">
     <select id="exhibition-select"><option>Chargement des expositions…</option></select>
     <button id="save-btn" disabled>Enregistrer le placement</button>
+    <button id="preview-gallery-btn" type="button" disabled style="background:#0b0b0c; border:1px solid #0b0b0c;">Voir la galerie 3D</button>
+    <button id="public-gallery-btn" type="button" disabled style="background:#fff; color:#0b0b0c; border:1px solid #0b0b0c;">Voir la galerie publique</button>
     <span id="save-feedback" style="font-family:'IBM Plex Mono',monospace; font-size:11px;"></span>
   </div>
   <div class="scale-note">Échelle : 1 m ≈ 40 px. Placement libre — aucun nombre maximal d'œuvres par mur.</div>
@@ -124,6 +127,16 @@
   let placements = []; // { artwork_id, room, wall, position_m }
   let currentSlug = null;
 
+  function getRequestedSlugFromUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search || '');
+      const slug = params.get('slug');
+      return slug ? slug.trim() : '';
+    } catch {
+      return '';
+    }
+  }
+
   async function checkSession() {
     const r = await fetch('/api/artworks');
     if (r.status === 200) { showApp(); init(); }
@@ -148,6 +161,14 @@
     await loadExhibitions();
     document.getElementById('exhibition-select').addEventListener('change', onExhibitionChange);
     document.getElementById('save-btn').addEventListener('click', savePlacement);
+    document.getElementById('preview-gallery-btn').addEventListener('click', () => {
+      if (!currentSlug) return;
+      window.open(`/admin/gallery-test.html?slug=${encodeURIComponent(currentSlug)}`, '_blank', 'noopener');
+    });
+    document.getElementById('public-gallery-btn').addEventListener('click', () => {
+      if (!currentSlug) return;
+      window.open(`/galerie-virtuelle.html?slug=${encodeURIComponent(currentSlug)}`, '_blank', 'noopener');
+    });
   }
 
   async function loadArtworks() {
@@ -162,11 +183,19 @@
     const data = await r.json();
     const list = data.exhibitions || [];
     if (list.length === 0) {
-     sel.innerHTML = "<option>Aucune exposition – créez-en une d'abord</option>";
+      sel.innerHTML = "<option>Aucune exposition – créez-en une d'abord</option>";
       return;
     }
     sel.innerHTML = list.map(e => `<option value="${e.slug}">${e.title} (${e.status})</option>`).join('');
+
+    const requestedSlug = getRequestedSlugFromUrl();
+    if (requestedSlug && list.some(e => e.slug === requestedSlug)) {
+      sel.value = requestedSlug;
+    }
+
     document.getElementById('save-btn').disabled = false;
+    document.getElementById('preview-gallery-btn').disabled = false;
+    document.getElementById('public-gallery-btn').disabled = false;
     await onExhibitionChange();
   }
 
@@ -197,8 +226,8 @@
         <div class="lib-item${used ? ' used' : ''}" draggable="true" data-id="${a.id}">
           <img src="/assets/images/artworks/${a.image || ''}" alt="">
           <div class="meta">
-            <div class="t">${a.titre_fr || '(sans titre)'}</div>
-            <div>${a.artiste || ''}</div>
+            <div class="t">${a.title_fr || '(sans titre)'}</div>
+            <div>${a.artist || ''}</div>
             <div class="d">${dim} — ${a.category}</div>
           </div>
         </div>`;
@@ -242,8 +271,6 @@
 
         if (payload.type === 'new') {
           if (placements.some(p => p.artwork_id === payload.artwork_id)) {
-            // Une œuvre de la bibliothèque n'occupe qu'un seul emplacement dans
-            // CETTE exposition à la fois — on la déplace plutôt que la dupliquer.
             const existing = placements.find(p => p.artwork_id === payload.artwork_id);
             existing.room = room; existing.wall = wall; existing.position_m = positionM;
           } else {
@@ -316,7 +343,7 @@
     }
     el.innerHTML = '<ol>' + ordered.map(p => {
       const a = artworkById(p.artwork_id);
-      return `<li>${a ? (a.titre_fr || '(sans titre)') : '(œuvre introuvable)'} — ${ROOM_LABEL[p.room]}, mur ${WALL_LABEL[p.wall]}</li>`;
+      return `<li>${a ? (a.title_fr || '(sans titre)') : '(œuvre introuvable)'} — ${ROOM_LABEL[p.room]}, mur ${WALL_LABEL[p.wall]}</li>`;
     }).join('') + '</ol>';
   }
 
