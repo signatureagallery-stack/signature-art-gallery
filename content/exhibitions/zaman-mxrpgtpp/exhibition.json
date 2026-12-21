@@ -1,8 +1,8 @@
 {
   "slug": "zaman-mxrpgtpp",
   "status": "en_ligne",
-  "title": "zaman",
-  "title_tr": "zaman",
+  "title": "test",
+  "title_tr": "test",
   "artists": [
     "cemil uçkun",
     "raphael gaudin",
@@ -10,8 +10,8 @@
   ],
   "curatorial_text_fr": "zaman",
   "curatorial_text_tr": "zaman",
-  "date_start": "2026-12-17",
-  "date_end": "2026-12-20",
+  "date_start": "2026-12-21",
+  "date_end": "2026-12-22",
   "cover_image": "zaman-mxrpgtpp-cover.jpg",
   "type": "virtuelle"
 }
