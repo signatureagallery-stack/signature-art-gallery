@@ -5,7 +5,7 @@ const fs = require('fs/promises');
 const crypto = require('crypto');
 const sharp = require('sharp');
 const { isValidSession } = require('./_auth');
-const { getPrivateCandidatureBlob } = require('./_blob-candidatures');
+const { getPrivateCandidatureBlob, deletePrivateCandidatureBlobs } = require('./_blob-candidatures');
 const { githubGetFile, githubPutFile } = require('./_github');
 
 const {
@@ -106,6 +106,38 @@ async function handleAdminCandidatures(req, res) {
        WHERE c.status='submitted' GROUP BY c.id ORDER BY c.submitted_at DESC NULLS LAST,c.created_at DESC`
     );
     return send(res,200,{candidatures:result.rows||[]});
+  }
+  if (req.method === 'DELETE') {
+    const body=await requestJson(req), id=String(body.id||'');
+    if (!/^[a-f0-9-]{36}$/i.test(id)) return send(res,400,{error:'Identifiant de candidature invalide.'});
+    const deletion=await runInTransaction(async client=>{
+      const cr=await client.query(
+        `SELECT id,status,payment_confirmed,payment_status,portfolio_blob_pathname
+         FROM candidatures WHERE id=$1 FOR UPDATE`,[id]
+      );
+      const candidate=cr.rows&&cr.rows[0];
+      if(!candidate||candidate.status!=='submitted') {const e=new Error('Candidature introuvable ou non soumise.');e.httpCode=404;throw e;}
+      if(candidate.payment_confirmed||candidate.payment_status==='paye') {const e=new Error('Suppression refusée : le paiement est confirmé.');e.httpCode=409;throw e;}
+      const ar=await client.query(
+        `SELECT image_blob_pathname,catalogue_artwork_id FROM candidature_artworks
+         WHERE candidature_id=$1 FOR UPDATE`,[id]
+      );
+      const artworks=ar.rows||[];
+      if(artworks.some(a=>a.catalogue_artwork_id)) {const e=new Error('Suppression refusée : au moins une œuvre a déjà été transférée.');e.httpCode=409;throw e;}
+      const pathnames=artworks.map(a=>a.image_blob_pathname).filter(Boolean);
+      if(candidate.portfolio_blob_pathname) pathnames.push(candidate.portfolio_blob_pathname);
+      await client.query('DELETE FROM candidatures WHERE id=$1',[id]);
+      return {pathnames};
+    });
+    let storageCleanup='ok';
+    if(deletion.pathnames.length) {
+      try { await deletePrivateCandidatureBlobs(deletion.pathnames,id); }
+      catch(error) {
+        storageCleanup='pending';
+        console.error('[candidatures-admin] Suppression Blob à vérifier :',id);
+      }
+    }
+    return send(res,200,{ok:true,deleted:true,storageCleanup});
   }
   if (req.method === 'PATCH') {
     const body=await requestJson(req), id=String(body.id||'');
