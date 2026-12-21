@@ -59,7 +59,11 @@ async function githubDeleteFile(path, message) {
   const existing = await fetch(url + `?ref=${branch}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
   });
-  if (existing.status !== 200) return; // déjà absent
+  if (existing.status === 404) return; // déjà absent
+  if (!existing.ok) {
+    const err = await existing.text();
+    throw new Error(`GitHub API (${existing.status}) : ${err}`);
+  }
   const data = await existing.json();
 
   const response = await fetch(url, {
