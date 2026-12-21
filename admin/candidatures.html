@@ -81,12 +81,14 @@ async function openDetail(id){
   const transferred=c.artworks.filter(a=>a.transferred).length;
   let buttons='';
   if(c.payment_status!=='paye')buttons+='<button id="confirm-payment">Confirmer le paiement</button>';
+  if(c.payment_status!=='paye'&&!c.payment_confirmed&&transferred===0)buttons+='<button id="delete-candidature" style="background:#8b1e1e">Supprimer la candidature</button>';
   if(c.payment_status==='paye'&&transferred<c.artworks.length)buttons+='<button id="transfer-artworks">Transférer les œuvres ('+(c.artworks.length-transferred)+')</button>';
   $('detail-actions').innerHTML=buttons||'<span class="tag done">Toutes les œuvres ont été transférées</span>';
   $('detail-message').textContent=c.payment_status==='paye'?'Paiement confirmé. Le transfert reste une action manuelle. Les œuvres transférées restent en brouillon et ne sont pas publiées dans la galerie 3D.':'Le paiement est à vérifier. Aucun transfert n’est possible avant sa confirmation.';
   $('detail-artworks').innerHTML=c.artworks.map(a=>'<article class="art">'+(a.image_preview?'<img src="'+a.image_preview+'" alt="">':'')+'<h3>'+esc(a.title)+'</h3><p><strong>Dimensions :</strong> '+esc(a.dimensions)+'</p><p><strong>Technique :</strong> '+esc(a.technique||'—')+'</p><p><strong>Année :</strong> '+esc(a.year||'—')+'</p><p><strong>Prix / information :</strong> '+esc(a.price)+'</p><p><strong>Transfert :</strong> '+(a.transferred?'<span class="tag done">Effectué</span>':'En attente')+'</p>'+(a.desc_fr?'<p>'+esc(a.desc_fr)+'</p>':'')+'</article>').join('');
   $('detail-cv').textContent='CV / parcours : '+(c.cv_narrative||'—');$('detail-manifesto').textContent='Manifeste artistique : '+(c.manifesto||'—');
   if($('confirm-payment'))$('confirm-payment').addEventListener('click',confirmPayment);
+  if($('delete-candidature'))$('delete-candidature').addEventListener('click',deleteCandidature);
   if($('transfer-artworks'))$('transfer-artworks').addEventListener('click',transferArtworks);
  }catch(e){$('detail-message').textContent=e.message;}
 }
@@ -95,6 +97,17 @@ async function confirmPayment(){
  const b=$('confirm-payment');b.disabled=true;
  try{await api('/api/candidatures?action=admin',{method:'PATCH',body:JSON.stringify({id:selectedId})});await loadList();await openDetail(selectedId);}
  catch(e){$('detail-message').textContent=e.message;if(b)b.disabled=false;}
+}
+async function deleteCandidature(){
+ if(!confirm('Supprimer définitivement cette candidature non payée et ses fichiers associés ? Cette action est irréversible.'))return;
+ const b=$('delete-candidature');if(b)b.disabled=true;
+ try{
+  const result=await api('/api/candidatures?action=admin',{method:'DELETE',body:JSON.stringify({id:selectedId})});
+  $('detail').style.display='none';
+  await loadList();
+  if(result.storageCleanup==='pending')$('list-error').textContent='La candidature a été supprimée, mais le nettoyage de ses fichiers privés nécessite une vérification.';
+  else $('list-error').textContent='Candidature supprimée.';
+ }catch(e){$('detail-message').textContent=e.message;if(b)b.disabled=false;}
 }
 async function transferArtworks(){
  if(!confirm('Transférer ces œuvres dans la bibliothèque ? Elles resteront en brouillon et ne seront pas publiées dans la galerie 3D.'))return;
