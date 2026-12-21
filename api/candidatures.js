@@ -59,7 +59,7 @@ async function handleAdminCandidatures(req, res) {
     const id = String((req.query && req.query.id) || '');
     if (id) {
       const result = await queryDb(
-        \`SELECT c.id, c.status, c.lang, c.full_name, c.phone, c.email, c.instagram,
+        `SELECT c.id, c.status, c.lang, c.full_name, c.phone, c.email, c.instagram,
                 c.portfolio_url, c.cv_narrative, c.manifesto, c.artworks_count, c.fee_tl,
                 c.payment_confirmed, c.payment_status, c.submitted_at, c.payment_confirmed_at,
                 a.id AS artwork_id, a.position, a.title, a.title_tr, a.desc_fr, a.desc_tr,
@@ -67,7 +67,7 @@ async function handleAdminCandidatures(req, res) {
                 a.technique, a.technique_tr, a.year, a.price, a.image_blob_pathname,
                 a.catalogue_artwork_id
          FROM candidatures c LEFT JOIN candidature_artworks a ON a.candidature_id = c.id
-         WHERE c.id = $1 ORDER BY a.position ASC\`,
+         WHERE c.id = $1 ORDER BY a.position ASC`,
         [id]
       );
       if (!result.rows || !result.rows.length) return send(res, 404, { error: 'Candidature introuvable.' });
@@ -96,10 +96,10 @@ async function handleAdminCandidatures(req, res) {
       return send(res, 200, {candidature:candidate});
     }
     const result = await queryDb(
-      \`SELECT c.id,c.status,c.lang,c.full_name,c.email,c.phone,c.artworks_count,c.fee_tl,
+      `SELECT c.id,c.status,c.lang,c.full_name,c.email,c.phone,c.artworks_count,c.fee_tl,
               c.payment_confirmed,c.payment_status,c.submitted_at,COUNT(a.catalogue_artwork_id)::integer AS transferred_count
        FROM candidatures c LEFT JOIN candidature_artworks a ON a.candidature_id=c.id
-       WHERE c.status='submitted' GROUP BY c.id ORDER BY c.submitted_at DESC NULLS LAST,c.created_at DESC\`
+       WHERE c.status='submitted' GROUP BY c.id ORDER BY c.submitted_at DESC NULLS LAST,c.created_at DESC`
     );
     return send(res,200,{candidatures:result.rows||[]});
   }
@@ -107,10 +107,10 @@ async function handleAdminCandidatures(req, res) {
     const body=await requestJson(req), id=String(body.id||'');
     if (!/^[a-f0-9-]{36}$/i.test(id)) return send(res,400,{error:'Identifiant de candidature invalide.'});
     const updated=await queryDb(
-      \`UPDATE candidatures SET payment_confirmed=TRUE,payment_status='paye',
+      `UPDATE candidatures SET payment_confirmed=TRUE,payment_status='paye',
        payment_confirmed_at=COALESCE(payment_confirmed_at,NOW()),updated_at=NOW()
        WHERE id=$1 AND status='submitted'
-       RETURNING id,payment_status,payment_confirmed,payment_confirmed_at\`,[id]
+       RETURNING id,payment_status,payment_confirmed,payment_confirmed_at`,[id]
     );
     if (!updated.rows||!updated.rows.length) return send(res,404,{error:'Candidature introuvable ou non soumise.'});
     return send(res,200,{ok:true,payment:updated.rows[0]});
@@ -119,11 +119,11 @@ async function handleAdminCandidatures(req, res) {
     const body=await requestJson(req), id=String(body.id||'');
     if (!/^[a-f0-9-]{36}$/i.test(id)) return send(res,400,{error:'Identifiant de candidature invalide.'});
     const transfer=await runInTransaction(async client=>{
-      const cr=await client.query(\`SELECT id,full_name,payment_confirmed,payment_status,status FROM candidatures WHERE id=$1 FOR UPDATE\`,[id]);
+      const cr=await client.query(`SELECT id,full_name,payment_confirmed,payment_status,status FROM candidatures WHERE id=$1 FOR UPDATE`,[id]);
       const candidate=cr.rows&&cr.rows[0];
       if (!candidate||candidate.status!=='submitted') throw new Error('Candidature introuvable ou non soumise.');
       if (!candidate.payment_confirmed||candidate.payment_status!=='paye') {const e=new Error('Le paiement doit être confirmé avant le transfert.');e.httpCode=409;throw e;}
-      const ar=await client.query(\`SELECT * FROM candidature_artworks WHERE candidature_id=$1 ORDER BY position ASC\`,[id]);
+      const ar=await client.query(`SELECT * FROM candidature_artworks WHERE candidature_id=$1 ORDER BY position ASC`,[id]);
       const artworks=ar.rows||[];
       if (!artworks.length) throw new Error('Aucune œuvre à transférer.');
       let transferred=0,alreadyTransferred=0;
@@ -148,7 +148,7 @@ async function handleAdminCandidatures(req, res) {
           created_at:existing&&existing.created_at?existing.created_at:now,updated_at:now
         };
         await githubPutFile('content/artworks/'+libraryId+'.json',Buffer.from(JSON.stringify(libraryArtwork,null,2)).toString('base64'),'Transfert candidature vers bibliothèque — '+artwork.title);
-        await client.query(\`UPDATE candidature_artworks SET catalogue_artwork_id=$1,updated_at=NOW() WHERE id=$2 AND candidature_id=$3 AND catalogue_artwork_id IS NULL\`,[libraryId,artwork.id,id]);
+        await client.query(`UPDATE candidature_artworks SET catalogue_artwork_id=$1,updated_at=NOW() WHERE id=$2 AND candidature_id=$3 AND catalogue_artwork_id IS NULL`,[libraryId,artwork.id,id]);
         transferred++;
       }
       return {transferred,alreadyTransferred,total:artworks.length};
