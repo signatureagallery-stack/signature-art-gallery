@@ -3,6 +3,11 @@
 const formidable = require('formidable');
 const fs = require('fs/promises');
 const crypto = require('crypto');
+const sharp = require('sharp');
+const { isValidSession } = require('./_auth');
+const { queryDb, runInTransaction } = require('./_db-candidatures');
+const { getPrivateCandidatureBlob } = require('./_blob-candidatures');
+const { githubGetFile, githubPutFile } = require('./_github');
 
 const {
   computeServerFeeTl,
@@ -22,6 +27,138 @@ const {
 const MAX_TOTAL_UPLOAD_BYTES = 4 * 1024 * 1024;
 const MAX_ARTWORKS = 6;
 const MAX_TEXT_LENGTH = 12000;
+
+async function requestJson(req) {
+  if (req.body && typeof req.body === 'object') return req.body;
+  let raw = '';
+  await new Promise((resolve, reject) => {
+    req.on('data', chunk => { raw += chunk; if (raw.length > 32768) reject(new Error('Requête trop volumineuse.')); });
+    req.on('end', resolve);
+    req.on('error', reject);
+  });
+  return raw ? JSON.parse(raw) : {};
+}
+async function privateBlobToBuffer(pathname, candidatureId) {
+  const result = await getPrivateCandidatureBlob(pathname, candidatureId);
+  if (!result || !result.stream) throw new Error('Image privée introuvable.');
+  const chunks = [];
+  for await (const chunk of result.stream) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  return Buffer.concat(chunks);
+}
+function calculateArtworkClassification(shape, height, width, diameter) {
+  if (shape === 'ronde') {
+    const d = Number(diameter) || 0;
+    return { orientation: 'ronde', category: d <= 30 ? 'petit' : d <= 60 ? 'moyen' : 'grand' };
+  }
+  const h = Number(height) || 0, w = Number(width) || 0, max = Math.max(h, w);
+  return { orientation: h > w ? 'verticale' : w > h ? 'horizontale' : 'carree', category: max <= 30 ? 'petit' : max <= 60 ? 'moyen' : 'grand' };
+}
+async function handleAdminCandidatures(req, res) {
+  if (!isValidSession(req)) return send(res, 401, { error: 'Non connecté.' });
+  if (req.method === 'GET') {
+    const id = String((req.query && req.query.id) || '');
+    if (id) {
+      const result = await queryDb(
+        \`SELECT c.id, c.status, c.lang, c.full_name, c.phone, c.email, c.instagram,
+                c.portfolio_url, c.cv_narrative, c.manifesto, c.artworks_count, c.fee_tl,
+                c.payment_confirmed, c.payment_status, c.submitted_at, c.payment_confirmed_at,
+                a.id AS artwork_id, a.position, a.title, a.title_tr, a.desc_fr, a.desc_tr,
+                a.shape, a.height_cm, a.width_cm, a.diameter_cm, a.dimensions,
+                a.technique, a.technique_tr, a.year, a.price, a.image_blob_pathname,
+                a.catalogue_artwork_id
+         FROM candidatures c LEFT JOIN candidature_artworks a ON a.candidature_id = c.id
+         WHERE c.id = $1 ORDER BY a.position ASC\`,
+        [id]
+      );
+      if (!result.rows || !result.rows.length) return send(res, 404, { error: 'Candidature introuvable.' });
+      const first = result.rows[0];
+      const candidate = {
+        id:first.id,status:first.status,lang:first.lang,full_name:first.full_name,phone:first.phone,email:first.email,
+        instagram:first.instagram,portfolio_url:first.portfolio_url,cv_narrative:first.cv_narrative,manifesto:first.manifesto,
+        artworks_count:first.artworks_count,fee_tl:first.fee_tl,payment_confirmed:first.payment_confirmed,
+        payment_status:first.payment_status,submitted_at:first.submitted_at,payment_confirmed_at:first.payment_confirmed_at,artworks:[]
+      };
+      for (const row of result.rows) {
+        if (!row.artwork_id) continue;
+        let image_preview = '';
+        if (row.image_blob_pathname) {
+          const original = await privateBlobToBuffer(row.image_blob_pathname, id);
+          const thumb = await sharp(original).rotate().resize({width:360,height:360,fit:'inside',withoutEnlargement:true}).jpeg({quality:68}).toBuffer();
+          image_preview = 'data:image/jpeg;base64,' + thumb.toString('base64');
+        }
+        candidate.artworks.push({
+          id:row.artwork_id,position:row.position,title:row.title,title_tr:row.title_tr,desc_fr:row.desc_fr,desc_tr:row.desc_tr,
+          shape:row.shape,height_cm:row.height_cm,width_cm:row.width_cm,diameter_cm:row.diameter_cm,dimensions:row.dimensions,
+          technique:row.technique,technique_tr:row.technique_tr,year:row.year,price:row.price,image_preview,
+          transferred:Boolean(row.catalogue_artwork_id)
+        });
+      }
+      return send(res, 200, {candidature:candidate});
+    }
+    const result = await queryDb(
+      \`SELECT c.id,c.status,c.lang,c.full_name,c.email,c.phone,c.artworks_count,c.fee_tl,
+              c.payment_confirmed,c.payment_status,c.submitted_at,COUNT(a.catalogue_artwork_id)::integer AS transferred_count
+       FROM candidatures c LEFT JOIN candidature_artworks a ON a.candidature_id=c.id
+       WHERE c.status='submitted' GROUP BY c.id ORDER BY c.submitted_at DESC NULLS LAST,c.created_at DESC\`
+    );
+    return send(res,200,{candidatures:result.rows||[]});
+  }
+  if (req.method === 'PATCH') {
+    const body=await requestJson(req), id=String(body.id||'');
+    if (!/^[a-f0-9-]{36}$/i.test(id)) return send(res,400,{error:'Identifiant de candidature invalide.'});
+    const updated=await queryDb(
+      \`UPDATE candidatures SET payment_confirmed=TRUE,payment_status='paye',
+       payment_confirmed_at=COALESCE(payment_confirmed_at,NOW()),updated_at=NOW()
+       WHERE id=$1 AND status='submitted'
+       RETURNING id,payment_status,payment_confirmed,payment_confirmed_at\`,[id]
+    );
+    if (!updated.rows||!updated.rows.length) return send(res,404,{error:'Candidature introuvable ou non soumise.'});
+    return send(res,200,{ok:true,payment:updated.rows[0]});
+  }
+  if (req.method === 'POST') {
+    const body=await requestJson(req), id=String(body.id||'');
+    if (!/^[a-f0-9-]{36}$/i.test(id)) return send(res,400,{error:'Identifiant de candidature invalide.'});
+    const transfer=await runInTransaction(async client=>{
+      const cr=await client.query(\`SELECT id,full_name,payment_confirmed,payment_status,status FROM candidatures WHERE id=$1 FOR UPDATE\`,[id]);
+      const candidate=cr.rows&&cr.rows[0];
+      if (!candidate||candidate.status!=='submitted') throw new Error('Candidature introuvable ou non soumise.');
+      if (!candidate.payment_confirmed||candidate.payment_status!=='paye') {const e=new Error('Le paiement doit être confirmé avant le transfert.');e.httpCode=409;throw e;}
+      const ar=await client.query(\`SELECT * FROM candidature_artworks WHERE candidature_id=$1 ORDER BY position ASC\`,[id]);
+      const artworks=ar.rows||[];
+      if (!artworks.length) throw new Error('Aucune œuvre à transférer.');
+      let transferred=0,alreadyTransferred=0;
+      for (const artwork of artworks) {
+        const libraryId='art-'+String(artwork.id).toLowerCase();
+        if (artwork.catalogue_artwork_id) {alreadyTransferred++;continue;}
+        const existing=await githubGetFile('content/artworks/'+libraryId+'.json');
+        if (existing&&existing.source_candidature_artwork_id!==artwork.id) throw new Error('Conflit d’identifiant dans la bibliothèque. Transfert interrompu.');
+        const original=await privateBlobToBuffer(artwork.image_blob_pathname,id);
+        const imageBuffer=await sharp(original).rotate().resize({width:1600,withoutEnlargement:true}).jpeg({quality:85}).toBuffer();
+        const imageName=libraryId+'.jpg';
+        const classification=calculateArtworkClassification(artwork.shape,artwork.height_cm,artwork.width_cm,artwork.diameter_cm);
+        const now=new Date().toISOString();
+        await githubPutFile('assets/images/artworks/'+imageName,imageBuffer.toString('base64'),'Transfert candidature vers bibliothèque — '+artwork.title);
+        const libraryArtwork={
+          id:libraryId,draft:true,artist:candidate.full_name,title_fr:artwork.title||'',title_tr:artwork.title_tr||artwork.title||'',
+          desc_fr:artwork.desc_fr||'',desc_tr:artwork.desc_tr||'',shape:artwork.shape||'rectangulaire',
+          height_cm:artwork.height_cm===null?null:Number(artwork.height_cm),width_cm:artwork.width_cm===null?null:Number(artwork.width_cm),
+          diameter_cm:artwork.diameter_cm===null?null:Number(artwork.diameter_cm),orientation:classification.orientation,category:classification.category,
+          technique:artwork.technique||'',technique_tr:artwork.technique_tr||'',year:artwork.year||'',price_info:artwork.price||'',
+          status:'disponible',image:imageName,source_candidature_id:id,source_candidature_artwork_id:artwork.id,
+          created_at:existing&&existing.created_at?existing.created_at:now,updated_at:now
+        };
+        await githubPutFile('content/artworks/'+libraryId+'.json',Buffer.from(JSON.stringify(libraryArtwork,null,2)).toString('base64'),'Transfert candidature vers bibliothèque — '+artwork.title);
+        await client.query(\`UPDATE candidature_artworks SET catalogue_artwork_id=$1,updated_at=NOW() WHERE id=$2 AND candidature_id=$3 AND catalogue_artwork_id IS NULL\`,[libraryId,artwork.id,id]);
+        transferred++;
+      }
+      return {transferred,alreadyTransferred,total:artworks.length};
+    });
+    return send(res,200,{ok:true,...transfer,published:false});
+  }
+  res.setHeader('Allow','GET, PATCH, POST');
+  return send(res,405,{error:'Méthode non autorisée.'});
+}
+
 
 function send(res, status, payload) {
   res.status(status).json(payload);
@@ -60,6 +197,14 @@ function parseMultipart(req) {
 }
 
 module.exports = async function handler(req, res) {
+  if (req.query && req.query.action === 'admin') {
+    try { return await handleAdminCandidatures(req, res); }
+    catch (error) {
+      const status = error && error.httpCode ? error.httpCode : 500;
+      console.error('[candidatures-admin] Opération échouée :', status);
+      return send(res, status, { error: error && error.httpCode ? error.message : 'Impossible de traiter cette opération.' });
+    }
+  }
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return send(res, 405, { error: 'Méthode non autorisée.' });
