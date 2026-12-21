@@ -1,0 +1,29 @@
+{
+  "exhibition_slug": "zaman-mxrpgtpp",
+  "placements": [
+    {
+      "artwork_id": "art-msyjyrat-4w8v",
+      "room": "room1",
+      "wall": "west",
+      "position_m": 4.58
+    },
+    {
+      "artwork_id": "art-mspmj5p4-9mfg",
+      "room": "room2",
+      "wall": "south",
+      "position_m": 1.48
+    },
+    {
+      "artwork_id": "art-mspmi0c1-4vfp",
+      "room": "room1",
+      "wall": "east",
+      "position_m": 4.23
+    },
+    {
+      "artwork_id": "art-mspmgxh3-mg69",
+      "room": "room1",
+      "wall": "north",
+      "position_m": 7.88
+    }
+  ]
+}

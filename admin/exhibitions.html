@@ -10,7 +10,7 @@
   *{margin:0;padding:0;box-sizing:border-box;}
   body{background:var(--ink); color:var(--paper); font-family:'Inter',sans-serif; font-weight:300; padding:40px 6vw 100px;}
   h1{font-family:'Fraunces',serif; font-weight:500; font-size:32px; margin-bottom:8px;}
-  .subtitle{font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.5; letter-spacing:0.5px; margin-bottom:40px;}
+  .subtitle{font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.5; letter-spacing:0.5px; margin-bottom:32px;}
 
   #login-view{max-width:360px; margin:80px auto;}
   #login-view h1{text-align:center;}
@@ -21,23 +21,55 @@
   }
   .field textarea{resize:vertical;}
   .hint{font-family:'IBM Plex Mono',monospace; font-size:10px; opacity:0.45; margin-top:4px;}
-  button{
-    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase;
-    background:var(--signature); color:#fff; border:none; padding:14px 24px; cursor:pointer;
+  button, .btn-link{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.8px; text-transform:uppercase;
+    background:var(--signature); color:#fff; border:none; padding:11px 18px; cursor:pointer; text-decoration:none; display:inline-block;
   }
   button:disabled{opacity:0.5; cursor:default;}
-  .secondary-btn{background:none; color:var(--paper); border:1px solid var(--paper); font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; padding:8px 16px; cursor:pointer;}
+  .secondary-btn, .btn-secondary{
+    background:none; color:var(--paper); border:1px solid rgba(11,11,12,0.28);
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.8px; text-transform:uppercase;
+    padding:8px 12px; cursor:pointer; text-decoration:none; display:inline-block;
+  }
+  .secondary-btn:hover, .btn-secondary:hover{border-color:var(--paper);}
   .error-msg{color:#b3261e; font-size:13px; margin-top:10px;}
   .success-msg{color:#1a7a3c; font-size:13px; margin-top:10px;}
 
-  #app-view{display:none; max-width:720px; margin:0 auto;}
+  #app-view{display:none; max-width:1060px; margin:0 auto;}
+  .topbar{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:24px;}
+  .filters{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;}
+  .filter-btn.active{background:var(--paper); color:var(--ink); border-color:var(--paper);}
+
+  .ex-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:20px; margin-bottom:36px;}
+  .ex-card{border:1px solid rgba(11,11,12,0.15); background:#fff; display:flex; flex-direction:column; justify-content:space-between;}
+  .ex-cover{width:100%; height:170px; object-fit:cover; background:#f2f2f2; display:block;}
+  .ex-body{padding:16px;}
+  .ex-meta-top{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase;}
+  .badge{padding:3px 8px; border:1px solid rgba(11,11,12,0.25);}
+  .badge.en_ligne{border-color:#1a7a3c; color:#1a7a3c;}
+  .badge.brouillon{border-color:#8a5a00; color:#8a5a00;}
+  .badge.archivee{border-color:rgba(11,11,12,0.4); opacity:0.65;}
+  .ex-title{font-family:'Fraunces',serif; font-size:20px; margin-bottom:6px; line-height:1.25;}
+  .ex-sub{font-size:12px; opacity:0.7; margin-bottom:10px;}
+  .ex-info{font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.65; line-height:1.6;}
+  .ex-actions{padding:12px 16px 16px; border-top:1px solid rgba(11,11,12,0.08); display:flex; flex-wrap:wrap; gap:8px;}
+
   .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
-  .form-box{border:1px solid rgba(11,11,12,0.15); padding:32px;}
-  .form-box h2{font-family:'Fraunces',serif; font-size:22px; margin-bottom:6px;}
-  .form-box .step-tag{font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; opacity:0.5; margin-bottom:24px; display:block;}
+  @media (max-width:720px){ .grid-2{grid-template-columns:1fr;} }
+  .panel-box{border:1px solid rgba(11,11,12,0.15); padding:28px; background:#fff; margin-bottom:28px;}
+  .panel-box h2{font-family:'Fraunces',serif; font-size:22px; margin-bottom:6px;}
+  .step-tag{font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; opacity:0.5; margin-bottom:18px; display:block;}
+  .slug-readout{font-family:'IBM Plex Mono',monospace; font-size:11px; padding:8px 12px; background:#f5f3ee; border:1px solid rgba(11,11,12,0.12); margin-bottom:16px;}
+  .current-cover-preview{max-height:120px; width:auto; border:1px solid rgba(11,11,12,0.15); margin-top:8px; display:block;}
+
+  .detail-box{border:1px solid rgba(11,11,12,0.15); padding:24px; background:#fafafa; margin-bottom:28px;}
+  .detail-box h3{font-family:'Fraunces',serif; font-size:20px; margin-bottom:10px;}
+  .detail-text{font-size:13px; line-height:1.6; white-space:pre-line; margin-top:8px;}
+  .artist-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+  .artist-tag{font-family:'IBM Plex Mono',monospace; font-size:11px; padding:5px 10px; background:#fff; border:1px solid rgba(11,11,12,0.18);}
 
   #logout-link{position:fixed; top:24px; right:6vw; font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6; cursor:pointer;}
-  .back-link{display:inline-block; margin-bottom:24px; font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6;}
+  .back-link{display:inline-block; margin-bottom:20px; font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6;}
 </style>
 </head>
 <body>
@@ -55,11 +87,92 @@
 <div id="app-view">
   <span id="logout-link" onclick="logout()">Se déconnecter</span>
   <a class="back-link" href="/admin/">&larr; Retour au back-office</a>
-  <h1>Expositions</h1>
-  <div class="subtitle">Back-office — Étape 1 : créer une exposition</div>
 
-  <div class="form-box">
-    <span class="step-tag">Étape 1 / — Créer une exposition</span>
+  <div class="topbar">
+    <div>
+      <h1>Expositions</h1>
+      <div class="subtitle">Back-office — Gestion des expositions (liste, filtres, édition, archivage)</div>
+    </div>
+    <div>
+      <button type="button" id="toggle-create-btn">+ Nouvelle exposition</button>
+    </div>
+  </div>
+
+  <div class="filters" role="tablist" aria-label="Filtrer par statut">
+    <button type="button" class="secondary-btn filter-btn active" data-filter="all">Toutes</button>
+    <button type="button" class="secondary-btn filter-btn" data-filter="en_ligne">En ligne</button>
+    <button type="button" class="secondary-btn filter-btn" data-filter="brouillon">Brouillons</button>
+    <button type="button" class="secondary-btn filter-btn" data-filter="archivee">Archivées</button>
+  </div>
+
+  <div id="list-feedback" class="error-msg" style="margin-bottom:16px;"></div>
+  <div id="exhibitions-list" class="ex-grid"></div>
+
+  <!-- Consultation détaillée d'une exposition -->
+  <div id="inspect-panel" class="detail-box" style="display:none;"></div>
+
+  <!-- Formulaire d'édition d'une exposition existante (identifiée par slug) -->
+  <div id="edit-panel" class="panel-box" style="display:none;">
+    <span class="step-tag">Édition — Conservation du slug et des données associées</span>
+    <h2>Modifier l'exposition</h2>
+    <div id="edit-slug-readout" class="slug-readout"></div>
+
+    <form id="edit-form">
+      <input type="hidden" name="slug" id="edit-slug">
+
+      <div class="field"><label>Titre (Français) *</label><input type="text" name="title" id="edit-title" required></div>
+      <div class="field"><label>Titre (Turc)</label><input type="text" name="title_tr" id="edit-title-tr" placeholder="si vide = même que FR"></div>
+
+      <div class="field">
+        <label>Artistes participants</label>
+        <input type="text" name="artists" id="edit-artists" placeholder="ex : Uğur Akın, Serdar Koç, Oktay Örnek">
+        <div class="hint">Séparez les noms par une virgule si plusieurs artistes participent.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><label>Date de début *</label><input type="date" name="date_start" id="edit-date-start" required></div>
+        <div class="field"><label>Date de fin *</label><input type="date" name="date_end" id="edit-date-end" required></div>
+      </div>
+
+      <div class="field">
+        <label>Type d’exposition</label>
+        <select name="type" id="edit-type">
+          <option value="virtuelle">Virtuelle — avec galerie 3D</option>
+          <option value="physique">Physique — sans galerie 3D</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Statut</label>
+        <select name="status" id="edit-status">
+          <option value="brouillon">Brouillon</option>
+          <option value="en_ligne">En ligne</option>
+          <option value="archivee">Archivée</option>
+        </select>
+      </div>
+
+      <div class="field"><label>Texte curatorial (Français)</label><textarea name="curatorial_text_fr" id="edit-curatorial-fr" rows="4"></textarea></div>
+      <div class="field"><label>Texte curatorial (Turc)</label><textarea name="curatorial_text_tr" id="edit-curatorial-tr" rows="4"></textarea></div>
+
+      <div class="field">
+        <label>Remplacer l'image de couverture (facultatif)</label>
+        <input type="file" name="cover_image" id="edit-cover-image" accept="image/*">
+        <div class="hint">Laissez vide pour conserver la couverture actuelle.</div>
+        <img id="edit-current-cover" class="current-cover-preview" alt="">
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="submit" id="save-edit-btn">Enregistrer les modifications</button>
+        <button type="button" class="secondary-btn" id="cancel-edit-btn">Fermer</button>
+      </div>
+      <div id="edit-error" class="error-msg"></div>
+      <div id="edit-success" class="success-msg"></div>
+    </form>
+  </div>
+
+  <!-- Formulaire de création d'une nouvelle exposition -->
+  <div id="create-panel" class="panel-box" style="display:none;">
+    <span class="step-tag">Création — Nouvelle exposition</span>
     <h2>Nouvelle exposition</h2>
     <form id="create-form">
       <div class="field"><label>Titre (Français) *</label><input type="text" name="title" required></div>
@@ -74,6 +187,14 @@
       <div class="grid-2">
         <div class="field"><label>Date de début *</label><input type="date" name="date_start" required></div>
         <div class="field"><label>Date de fin *</label><input type="date" name="date_end" required></div>
+      </div>
+
+      <div class="field">
+        <label>Type d’exposition</label>
+        <select name="type">
+          <option value="virtuelle">Virtuelle — avec galerie 3D</option>
+          <option value="physique">Physique — sans galerie 3D</option>
+        </select>
       </div>
 
       <div class="field">
@@ -94,19 +215,10 @@
         <div class="hint">Optimisée automatiquement au prochain déploiement (WebP + miniature).</div>
       </div>
 
-      <div class="field">
-        <label>Audio de l'exposition (facultatif)</label>
-        <input type="file" id="audio-input" name="audio" accept="audio/*">
-        <div class="hint">Son d'ambiance de la visite. Facultatif — une exposition peut ne pas en avoir.</div>
-        <div id="audio-preview-wrap" style="display:none; margin-top:10px;">
-          <audio id="audio-preview" controls style="width:100%;"></audio>
-          <div style="margin-top:8px;">
-            <button type="button" id="audio-clear-btn" class="secondary-btn">Retirer l'audio</button>
-          </div>
-        </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="submit" id="submit-btn">Créer l'exposition</button>
+        <button type="button" class="secondary-btn" id="cancel-create-btn">Annuler</button>
       </div>
-
-      <button type="submit" id="submit-btn">Créer l'exposition</button>
       <div id="create-error" class="error-msg"></div>
       <div id="create-success" class="success-msg"></div>
     </form>
@@ -114,9 +226,42 @@
 </div>
 
 <script>
+  const STATUS_LABEL = {
+    en_ligne: 'En ligne',
+    brouillon: 'Brouillon',
+    archivee: 'Archivée',
+  };
+
+  let allExhibitions = [];
+  let activeFilter = 'all';
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function coverUrl(ex) {
+    if (!ex || !ex.cover_image) return '';
+    if (String(ex.cover_image).startsWith('/')) return ex.cover_image;
+    return `/assets/images/expositions/${encodeURIComponent(ex.cover_image)}`;
+  }
+
+  function artistsArray(ex) {
+    if (!ex || !ex.artists) return [];
+    if (Array.isArray(ex.artists)) return ex.artists.map(a => typeof a === 'string' ? a : (a.name || a.title || '')).filter(Boolean);
+    if (typeof ex.artists === 'string') return ex.artists.split(',').map(s => s.trim()).filter(Boolean);
+    return [];
+  }
+
   async function checkSession() {
-    const r = await fetch('/api/products'); // vérification de session générique, réutilise l'endpoint existant
-    if (r.status === 200) showApp();
+    const r = await fetch('/api/products');
+    if (r.status === 200) {
+      showApp();
+      await loadExhibitionsList();
+    }
   }
 
   function showApp() {
@@ -135,6 +280,7 @@
     });
     if (r.ok) {
       showApp();
+      await loadExhibitionsList();
     } else {
       errEl.textContent = 'Mot de passe incorrect.';
     }
@@ -144,38 +290,228 @@
     if (e.key === 'Enter') document.getElementById('login-btn').click();
   });
 
-  // Audio de l'exposition (facultatif) — prévisualisation locale avant envoi,
-  // et possibilité de retirer le fichier tant que le formulaire n'est pas
-  // encore soumis. Réutilise le même <input type="file"> présent dans le
-  // FormData ; aucun nouveau mécanisme de stockage.
-  const audioInput = document.getElementById('audio-input');
-  const audioPreviewWrap = document.getElementById('audio-preview-wrap');
-  const audioPreview = document.getElementById('audio-preview');
-  let audioObjectUrl = null;
-
-  audioInput.addEventListener('change', () => {
-    if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
-    const file = audioInput.files[0];
-    if (!file) {
-      audioPreviewWrap.style.display = 'none';
-      return;
-    }
-    audioObjectUrl = URL.createObjectURL(file);
-    audioPreview.src = audioObjectUrl;
-    audioPreviewWrap.style.display = 'block';
-  });
-
-  document.getElementById('audio-clear-btn').addEventListener('click', () => {
-    audioInput.value = '';
-    if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
-    audioPreview.removeAttribute('src');
-    audioPreviewWrap.style.display = 'none';
-  });
-
   function logout() {
     document.cookie = 'sag_session=; Max-Age=0; Path=/;';
     location.reload();
   }
+
+  async function loadExhibitionsList() {
+    const fb = document.getElementById('list-feedback');
+    fb.textContent = '';
+    try {
+      const r = await fetch('/api/exhibitions');
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Impossible de charger les expositions.');
+      allExhibitions = Array.isArray(data.exhibitions) ? data.exhibitions : [];
+      renderExhibitionsList();
+    } catch (err) {
+      fb.textContent = err.message;
+    }
+  }
+
+  function renderExhibitionsList() {
+    const container = document.getElementById('exhibitions-list');
+    const filtered = activeFilter === 'all'
+      ? allExhibitions
+      : allExhibitions.filter(e => (e.status || 'brouillon') === activeFilter);
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<p style="font-size:13px; opacity:0.6;">Aucune exposition dans cette catégorie.</p>';
+      return;
+    }
+
+    container.innerHTML = filtered.map(ex => {
+      const slug = ex.slug || '';
+      const status = ex.status || 'brouillon';
+      const artists = artistsArray(ex);
+      const countLabel = artists.length > 0 ? `${artists.length} artiste(s)` : 'Artistes : non renseigné';
+      const imgSrc = coverUrl(ex);
+      const placementHref = `/admin/placement.html?slug=${encodeURIComponent(slug)}`;
+
+      return `
+        <article class="ex-card" data-slug="${escapeHtml(slug)}">
+          <div>
+            ${imgSrc ? `<img class="ex-cover" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(ex.title || slug)}">` : `<div class="ex-cover"></div>`}
+            <div class="ex-body">
+              <div class="ex-meta-top">
+                <span class="badge ${escapeHtml(status)}">${escapeHtml(STATUS_LABEL[status] || status)}</span>
+                <span style="opacity:0.5;">${escapeHtml(slug)}</span>
+              </div>
+              <div class="ex-title">${escapeHtml(ex.title || '(Sans titre)')}</div>
+              ${ex.title_tr && ex.title_tr !== ex.title ? `<div class="ex-sub">TR : ${escapeHtml(ex.title_tr)}</div>` : ''}
+              <div class="ex-info">
+                <div>Dates : ${escapeHtml(ex.date_start || '—')} &rarr; ${escapeHtml(ex.date_end || '—')}</div>
+                <div>${escapeHtml(countLabel)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="secondary-btn" onclick="inspectExhibition('${escapeHtml(slug)}')">Consulter</button>
+            <button type="button" class="secondary-btn" onclick="openEditExhibition('${escapeHtml(slug)}')">Modifier</button>
+            ${status !== 'archivee'
+              ? `<button type="button" class="secondary-btn" onclick="quickStatusChange('${escapeHtml(slug)}', 'archivee')">Archiver</button>`
+              : `<button type="button" class="secondary-btn" onclick="quickStatusChange('${escapeHtml(slug)}', 'en_ligne')">Remettre en ligne</button>`}
+            <a class="btn-secondary" href="${escapeHtml(placementHref)}">Placement 3D</a>
+            <a class="btn-secondary" href="/expositions.html" target="_blank" rel="noopener">Expositions publiques</a>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderExhibitionsList();
+    });
+  });
+
+  function inspectExhibition(slug) {
+    const ex = allExhibitions.find(item => item.slug === slug);
+    if (!ex) return;
+    const artists = artistsArray(ex);
+    const panel = document.getElementById('inspect-panel');
+    panel.style.display = 'block';
+    panel.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <h3>${escapeHtml(ex.title || slug)}</h3>
+        <button type="button" class="secondary-btn" onclick="document.getElementById('inspect-panel').style.display='none'">Fermer</button>
+      </div>
+      <div class="ex-info" style="margin-bottom:12px;">
+        Slug : ${escapeHtml(ex.slug)} · Statut : ${escapeHtml(STATUS_LABEL[ex.status] || ex.status || 'brouillon')} · Dates : ${escapeHtml(ex.date_start || '—')} &rarr; ${escapeHtml(ex.date_end || '—')}
+      </div>
+      <div>
+        <strong style="font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;">Artistes (${artists.length})</strong>
+        ${artists.length > 0
+          ? `<div class="artist-tags">${artists.map(a => `<span class="artist-tag">${escapeHtml(a)}</span>`).join('')}</div>`
+          : `<div class="detail-text" style="opacity:0.6;">Aucun artiste listé dans cette exposition.</div>`}
+      </div>
+      ${ex.curatorial_text_fr ? `<div style="margin-top:14px;"><strong style="font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;">Texte curatorial (FR)</strong><div class="detail-text">${escapeHtml(ex.curatorial_text_fr)}</div></div>` : ''}
+      ${ex.curatorial_text_tr ? `<div style="margin-top:14px;"><strong style="font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;">Texte curatorial (TR)</strong><div class="detail-text">${escapeHtml(ex.curatorial_text_tr)}</div></div>` : ''}
+    `;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function openEditExhibition(slug) {
+    const ex = allExhibitions.find(item => item.slug === slug);
+    if (!ex) return;
+
+    document.getElementById('create-panel').style.display = 'none';
+    document.getElementById('edit-error').textContent = '';
+    document.getElementById('edit-success').textContent = '';
+    document.getElementById('edit-cover-image').value = '';
+
+    document.getElementById('edit-slug').value = ex.slug;
+    document.getElementById('edit-slug-readout').textContent = `Identifiant slug (conservé) : ${ex.slug}`;
+    document.getElementById('edit-title').value = ex.title || '';
+    document.getElementById('edit-title-tr').value = ex.title_tr || '';
+    document.getElementById('edit-artists').value = artistsArray(ex).join(', ');
+    document.getElementById('edit-date-start').value = ex.date_start || '';
+    document.getElementById('edit-date-end').value = ex.date_end || '';
+    document.getElementById('edit-status').value = ['brouillon', 'en_ligne', 'archivee'].includes(ex.status) ? ex.status : 'brouillon';
+    document.getElementById('edit-type').value = ['physique', 'virtuelle'].includes(ex.type) ? ex.type : 'virtuelle';
+    document.getElementById('edit-curatorial-fr').value = ex.curatorial_text_fr || '';
+    document.getElementById('edit-curatorial-tr').value = ex.curatorial_text_tr || '';
+
+    const coverImg = document.getElementById('edit-current-cover');
+    const src = coverUrl(ex);
+    if (src) {
+      coverImg.src = src;
+      coverImg.style.display = 'block';
+    } else {
+      coverImg.removeAttribute('src');
+      coverImg.style.display = 'none';
+    }
+
+    const panel = document.getElementById('edit-panel');
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  async function quickStatusChange(slug, targetStatus) {
+    const ex = allExhibitions.find(item => item.slug === slug);
+    if (!ex) return;
+
+    const label = ex.title || slug;
+    const msg = targetStatus === 'archivee'
+      ? `Confirmer l'archivage de l'exposition « ${label} » (${slug}) ? Aucune donnée ne sera supprimée.`
+      : `Confirmer la remise en ligne de l'exposition « ${label} » (${slug}) ?`;
+
+    if (!window.confirm(msg)) return;
+
+    const fb = document.getElementById('list-feedback');
+    fb.textContent = '';
+
+    const fd = new FormData();
+    fd.append('slug', ex.slug);
+    fd.append('title', ex.title || '');
+    fd.append('title_tr', ex.title_tr || '');
+    fd.append('artists', artistsArray(ex).join(', '));
+    fd.append('date_start', ex.date_start || '');
+    fd.append('date_end', ex.date_end || '');
+    fd.append('status', targetStatus);
+    fd.append('type', ex.type || 'virtuelle');
+    fd.append('curatorial_text_fr', ex.curatorial_text_fr || '');
+    fd.append('curatorial_text_tr', ex.curatorial_text_tr || '');
+
+    try {
+      const r = await fetch('/api/update-exhibition', { method: 'POST', body: fd });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Échec de mise à jour du statut.');
+      await loadExhibitionsList();
+    } catch (err) {
+      fb.textContent = err.message;
+    }
+  }
+
+  document.getElementById('edit-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('save-edit-btn');
+    const errEl = document.getElementById('edit-error');
+    const okEl = document.getElementById('edit-success');
+    errEl.textContent = '';
+    okEl.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Enregistrement…';
+
+    const fd = new FormData(e.target);
+    const coverInput = document.getElementById('edit-cover-image');
+    if (!coverInput.files || !coverInput.files[0] || coverInput.files[0].size === 0) {
+      fd.delete('cover_image');
+    }
+
+    try {
+      const r = await fetch('/api/update-exhibition', { method: 'POST', body: fd });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Erreur inconnue');
+      okEl.textContent = 'Exposition mise à jour (slug conservé). Le site se met à jour automatiquement.';
+      coverInput.value = '';
+      await loadExhibitionsList();
+    } catch (err) {
+      errEl.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Enregistrer les modifications';
+    }
+  });
+
+  document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+    document.getElementById('edit-panel').style.display = 'none';
+  });
+
+  document.getElementById('toggle-create-btn').addEventListener('click', () => {
+    const createPanel = document.getElementById('create-panel');
+    const willOpen = createPanel.style.display === 'none';
+    document.getElementById('edit-panel').style.display = 'none';
+    createPanel.style.display = willOpen ? 'block' : 'none';
+    if (willOpen) createPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('cancel-create-btn').addEventListener('click', () => {
+    document.getElementById('create-panel').style.display = 'none';
+  });
 
   document.getElementById('create-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -188,12 +524,14 @@
     btn.textContent = 'Création en cours…';
 
     const formData = new FormData(e.target);
+    formData.delete('audio');
     try {
       const r = await fetch('/api/add-exhibition', { method: 'POST', body: formData });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || 'Erreur inconnue');
       okEl.textContent = "Exposition créée ! Le site se met à jour automatiquement (1-2 minutes).";
       e.target.reset();
+      await loadExhibitionsList();
     } catch (err) {
       errEl.textContent = err.message;
     } finally {

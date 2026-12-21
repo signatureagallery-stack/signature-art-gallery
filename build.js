@@ -292,34 +292,59 @@ function loadExpo() {
   return JSON.parse(fs.readFileSync(EXPO_FILE, 'utf-8'));
 }
 
-function expoPage(expo, lang) {
+function expoPage(expo, lang, exhibitions) {
   const isTR = lang === 'tr';
   const depth = isTR ? '../' : '';
   const backHref = 'index.html';
   const langSwitchHref = isTR ? '../expo.html' : 'tr/expo.html';
   const candidatureHref = isTR ? 'candidature.html' : 'candidature.html';
+  const dateParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const datePart = type => dateParts.find(part => part.type === type).value;
+  const today = datePart('year') + '-' + datePart('month') + '-' + datePart('day');
+  const activeVirtualExhibitions = (exhibitions || []).filter(exh =>
+    exh.type === 'virtuelle' && exh.status === 'en_ligne' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(exh.date_start || '') &&
+    /^\d{4}-\d{2}-\d{2}$/.test(exh.date_end || '') &&
+    today >= exh.date_start && today <= exh.date_end &&
+    hasExploitablePlacement(exh.slug)
+  );
 
   const t = isTR ? {
     label: "Dijital Sergi", title: expo.title || "Dijital Sergi",
     intro: "Signature Art Gallery'nin dijital sergileri, sanatçıların ve eserlerinin uluslararası bir kitle nezdinde görünürlüğünü artırmayı amaçlamaktadır.",
     intro2: "Bu format, İstanbul dışında veya yurt dışında ikamet eden sanatçıların, eserlerinin bir fotoğrafı üzerinden profesyonel bir sergiye katılmasına imkân tanırken; nakliye, sigorta ve taşıma sırasında hasar riskiyle ilgili maliyetleri de azaltır.",
     no_expo: "Şu anda aktif bir sergi bulunmuyor. Yakında.",
-    pricing_label: "Katılım Ücretleri",
-    p1: "1-3 eser", p1price: "2.000 TL", p2: "4-6 eser", p2price: "3.800 TL",
+    visit: "3D Galeriyi ziyaret et",
     candidater: "Başvur →", instagram: "Instagram ↗", retour: "← Geri",
   } : {
     label: "Exposition virtuelle", title: expo.title || "Exposition virtuelle",
     intro: "Les expositions virtuelles de Signature Art Gallery ont pour objectif d'accroître la visibilité des artistes et de leurs œuvres auprès d'un public international.",
     intro2: "Ce format permet aux artistes résidant hors d'Istanbul ou à l'étranger de participer à une exposition professionnelle à partir d'une photographie de leur œuvre, tout en réduisant les coûts liés au transport, aux assurances et aux risques de détérioration pendant l'expédition.",
     no_expo: "Aucune exposition active pour le moment. À venir.",
-    pricing_label: "Tarifs de participation",
-    p1: "1 à 3 œuvres", p1price: "2 000 TL", p2: "4 à 6 œuvres", p2price: "3 800 TL",
+    visit: "Visiter la galerie 3D",
     candidater: "Candidater →", instagram: "Instagram ↗", retour: "← Retour",
   };
 
-  const viewer = expo.artsteps_url
-    ? `<div style="aspect-ratio:16/9; max-width:1000px; border:1px solid rgba(11,11,12,0.15);"><iframe src="${expo.artsteps_url}" width="100%" height="100%" frameborder="0" allowfullscreen loading="lazy"></iframe></div>`
-    : `<div style="aspect-ratio:16/9; max-width:1000px; border:1px dashed rgba(11,11,12,0.3); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:13px; opacity:0.5; text-align:center; padding:20px;">${t.no_expo}</div>`;
+  const virtualExhibitionsBlock = activeVirtualExhibitions.map(exh => {
+    const title = isTR ? (exh.title_tr || exh.title) : exh.title;
+    const cover = exh.coverFull || exh.cover_image || '';
+    const href = `${depth}galerie-virtuelle.html?slug=${encodeURIComponent(exh.slug)}&lang=${isTR ? 'tr' : 'fr'}`;
+    return `<article style="display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); gap:28px; align-items:center; max-width:1000px; border:1px solid rgba(11,11,12,0.15); padding:20px; margin-bottom:20px;">
+      ${cover ? `<img src="${depth}${cover}" alt="${title}" style="display:block; width:100%; aspect-ratio:16/10; object-fit:cover;">` : '<div style="aspect-ratio:16/10; background:#eee;"></div>'}
+      <div><div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; opacity:.6; margin-bottom:12px;">${exh.date_start} — ${exh.date_end}</div>
+        <h2 style="font-size:clamp(22px,3vw,34px); font-weight:400; margin:0 0 20px;">${title}</h2>
+        <a href="${href}" style="display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; background:var(--signature); color:#fff; padding:15px 22px;">${t.visit}</a>
+      </div>
+    </article>`;
+  }).join('');
+
+  const viewer = activeVirtualExhibitions.length
+    ? `<div style="max-width:1000px;">${virtualExhibitionsBlock}</div>`
+    : expo.artsteps_url
+      ? `<div style="aspect-ratio:16/9; max-width:1000px; border:1px solid rgba(11,11,12,0.15);"><iframe src="${expo.artsteps_url}" width="100%" height="100%" frameborder="0" allowfullscreen loading="lazy"></iframe></div>`
+      : `<div style="aspect-ratio:16/9; max-width:1000px; border:1px dashed rgba(11,11,12,0.3); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:13px; opacity:0.5; text-align:center; padding:20px;">${t.no_expo}</div>`;
 
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -348,18 +373,7 @@ function expoPage(expo, lang) {
 
   ${viewer}
 
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:500px; margin:48px 0;">
-    <div style="border:1px solid rgba(11,11,12,0.15); padding:20px;">
-      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6; text-transform:uppercase; margin-bottom:8px;">${t.p1}</div>
-      <div style="font-family:'Fraunces',serif; font-size:26px; color:var(--signature);">${t.p1price}</div>
-    </div>
-    <div style="border:1px solid rgba(11,11,12,0.15); padding:20px;">
-      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6; text-transform:uppercase; margin-bottom:8px;">${t.p2}</div>
-      <div style="font-family:'Fraunces',serif; font-size:26px; color:var(--signature);">${t.p2price}</div>
-    </div>
-  </div>
-
-  <a href="${candidatureHref}" style="display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase; background:var(--signature); color:#fff; padding:16px 32px;">${t.candidater}</a>
+  <a href="${candidatureHref}" style="display:inline-block; margin-top:28px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:1px; text-transform:uppercase; background:var(--signature); color:#fff; padding:16px 32px;">${t.candidater}</a>
 </section>
 
 <div style="padding:0 6vw 60px; font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6;"><a href="https://www.instagram.com/signature.artgallery?igsh=YXd2YW15b2YwanY1" target="_blank" style="border-bottom:1px solid rgba(11,11,12,0.3);">${t.instagram}</a></div>
@@ -440,39 +454,56 @@ function exhibitionIndexPage(exhibitions, lang) {
     archived: isTR ? 'Geçmiş' : 'Passée',
     ongoing: isTR ? 'Devam Ediyor' : 'En cours',
     no_exhibitions: isTR ? 'Şu anda sergi bulunmuyor.' : 'Aucune exposition pour le moment.',
-    visit: isTR ? 'Sergiyi Ziyaret Et' : "Visiter l'exposition",
+    details: isTR ? 'Sergi detayları' : "Détails de l’exposition",
+    visit: isTR ? '3D Galeri' : 'Galerie 3D',
+    expired: isTR
+      ? 'Bu serginin tarihi sona erdi. Lütfen sergi detaylarını inceleyin veya şu anda yayında olan başka bir sergiyi ziyaret edin.'
+      : 'La date de cette exposition a expiré. Merci de consulter les détails de cette exposition ou de découvrir une autre exposition actuellement publique.',
+    upcoming: isTR
+      ? 'Bu sergi henüz başlamadı. Lütfen başlangıç tarihini kontrol edin.'
+      : "Cette exposition n'a pas encore commencé. Merci de consulter ses détails et sa date d'ouverture.",
   };
 
-  // Seules les expositions publiées apparaissent sur le site public (jamais les brouillons)
-  const publicExhibitions = exhibitions.filter(e => e.status !== 'brouillon');
+  // Les brouillons restent privés ; les expositions publiées et archivées
+  // restent consultables, même après leur date de fin.
+  const activePublicExhibitions = exhibitions.filter(e => ['en_ligne', 'archivee'].includes(e.status) && e.type !== 'virtuelle');
+  const dateParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const part = type => dateParts.find(item => item.type === type).value;
+  const today = part('year') + '-' + part('month') + '-' + part('day');
 
-  const statusLabel = (status) => {
-    if (status === 'archivee') return t.archived;
-    return t.ongoing;
-  };
-
-  const cards = publicExhibitions.map(exh => {
+  const cards = activePublicExhibitions.map(exh => {
     const title = isTR ? (exh.title_tr || exh.title) : exh.title;
     const dates = `${exh.date_start} — ${exh.date_end}`;
-    const href = birbirden.hasArtists(ROOT, exh.slug) ? `expositions/${exh.slug}/` : `expositions/${exh.slug}.html`;    const cover = exh.coverThumb || '';
-    // Bouton "Visiter l'exposition" (viewer 3D) — uniquement si un
-    // placement exploitable existe pour cette exposition.
-    const galleryBtn = hasExploitablePlacement(exh.slug)
-      ? `\n    <a href="${depth}galerie-virtuelle.html?slug=${exh.slug}" style="display:inline-block; margin-top:12px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#e2087a; border:1px solid #e2087a; padding:7px 14px;">${t.visit}</a>`
-      : '';
+    const isPhysical = exh.type === 'physique' || birbirden.hasArtists(ROOT, exh.slug);
+    const href = depth + (isPhysical ? `expositions/${exh.slug}/` : `expositions/${exh.slug}.html`);
+    const cover = exh.coverThumb || '';
+    const validDates = /^\d{4}-\d{2}-\d{2}$/.test(exh.date_start || '') &&
+      /^\d{4}-\d{2}-\d{2}$/.test(exh.date_end || '');
+    const isCurrent = exh.status === 'en_ligne' && validDates &&
+      today >= exh.date_start && today <= exh.date_end;
+    const isExpired = exh.status === 'archivee' || (validDates && today > exh.date_end);
+    const detailsBtn = `<a href="${href}" style="display:inline-block; margin:12px 8px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#0b0b0c; border:1px solid rgba(11,11,12,.45); padding:7px 14px;">${t.details}</a>`;
+    // Les expositions physiques, notamment BİRBİRDEN, ne proposent jamais la 3D.
+    const galleryBtn = isPhysical ? '' : isCurrent
+      ? `<a href="${depth}galerie-virtuelle.html?slug=${encodeURIComponent(exh.slug)}&lang=${isTR ? 'tr' : 'fr'}" style="display:inline-block; margin:12px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#e2087a; border:1px solid #e2087a; padding:7px 14px;">${t.visit}</a>`
+      : `<button type="button" onclick="alert('${(isExpired ? t.expired : t.upcoming).replace(/'/g, "\\'")}')" style="display:inline-block; margin:12px 0 0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:#888; background:transparent; border:1px solid #aaa; padding:7px 14px; cursor:pointer;">${t.visit}</button>`;
+    const statusLabel = isExpired ? t.archived : t.ongoing;
     return `  <div class="exhibition-card">
     <a href="${href}">
       <div class="exhibition-card__image"${cover ? ` style="background-image:url('${depth}${cover}')"` : ''}></div>
       <div class="exhibition-card__body">
-        <span class="exhibition-card__status exhibition-card__status--${exh.status}">${statusLabel(exh.status)}</span>
+        <span class="exhibition-card__status exhibition-card__status--${isExpired ? 'archivee' : exh.status}">${statusLabel}</span>
         <div class="exhibition-card__title">${title}</div>
         <div class="exhibition-card__dates">${dates}</div>
       </div>
-    </a>${galleryBtn}
+    </a>
+    <div style="padding:0 16px 16px;">${detailsBtn}${galleryBtn}</div>
   </div>`;
   }).join('\n');
 
-  const gridOrEmpty = publicExhibitions.length
+  const gridOrEmpty = activePublicExhibitions.length
     ? `<div class="exhibitions-grid">\n${cards}\n</div>`
     : `<div class="exhibitions-empty">${t.no_exhibitions}</div>`;
 
@@ -601,7 +632,8 @@ function buildPublicArtworkPayload(artwork, placement) {
     title_fr: artwork.title_fr,
     artist: artwork.artist,
     technique: artwork.technique,
-    price_info: artwork.price_info,
+    price_info: artwork.price_info || '',
+    status: artwork.status || 'disponible',
     desc_fr: artwork.desc_fr,
     shape: artwork.shape,
     width_cm: artwork.width_cm,
@@ -617,18 +649,33 @@ function buildPublicArtworkPayload(artwork, placement) {
 
 function generatePublicExhibitionData(exhibitions) {
   if (!fs.existsSync(PUBLIC_DATA_DIR)) fs.mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
+  const dateParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const part = type => dateParts.find(item => item.type === type).value;
+  const today = part('year') + '-' + part('month') + '-' + part('day');
+  const eligible = exhibitions.filter(exh =>
+    exh.status === 'en_ligne' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(exh.date_start || '') &&
+    /^\d{4}-\d{2}-\d{2}$/.test(exh.date_end || '') &&
+    today >= exh.date_start && today <= exh.date_end
+  );
+  const allowedSlugs = new Set(eligible.map(exh => exh.slug));
+  for (const file of fs.readdirSync(PUBLIC_DATA_DIR).filter(name => name.endsWith('.json'))) {
+    if (!allowedSlugs.has(path.basename(file, '.json'))) fs.unlinkSync(path.join(PUBLIC_DATA_DIR, file));
+  }
   const artworks = loadArtworksReadOnly();
   const artworksById = {};
   artworks.forEach(a => { artworksById[a.id] = a; });
 
-  for (const exh of exhibitions) {
+  for (const exh of eligible) {
     const placementData = loadPlacementReadOnly(exh.slug);
     const placements = placementData.placements || [];
 
     // Uniquement les œuvres effectivement placées ; jamais de recalcul,
     // room/wall/position_m repris exactement tels qu'enregistrés.
     const publicArtworks = placements
-      .filter(p => artworksById[p.artwork_id])
+      .filter(p => artworksById[p.artwork_id] && artworksById[p.artwork_id].draft !== true)
       .map(p => buildPublicArtworkPayload(artworksById[p.artwork_id], p));
 
     const payload = {
@@ -677,17 +724,17 @@ async function main() {
   injectMarquee(path.join(ROOT, 'index.html'), marqueeBlock(products, 'fr'));
   injectMarquee(path.join(ROOT, 'tr', 'index.html'), marqueeBlock(products, 'tr'));
 
-  console.log('→ Génération de la page Exposition virtuelle (FR/TR)...');
-  const expo = loadExpo();
-  fs.writeFileSync(path.join(ROOT, 'expo.html'), expoPage(expo, 'fr'), 'utf-8');
-  fs.writeFileSync(path.join(ROOT, 'tr', 'expo.html'), expoPage(expo, 'tr'), 'utf-8');
-
   console.log('→ Chargement des expositions...');
   const exhibitions = loadExhibitions();
   console.log(`  ${exhibitions.length} exposition(s) trouvée(s)`);
 
   console.log('→ Optimisation des images des expositions...');
   await optimizeExhibitionImages(exhibitions);
+
+  console.log('→ Génération de la page Exposition virtuelle (FR/TR)...');
+  const expo = loadExpo();
+  fs.writeFileSync(path.join(ROOT, 'expo.html'), expoPage(expo, 'fr', exhibitions), 'utf-8');
+  fs.writeFileSync(path.join(ROOT, 'tr', 'expo.html'), expoPage(expo, 'tr', exhibitions), 'utf-8');
 
   console.log('→ Génération expositions.html (FR)...');
   fs.writeFileSync(path.join(ROOT, 'expositions.html'), exhibitionIndexPage(exhibitions, 'fr'), 'utf-8');
@@ -696,7 +743,11 @@ async function main() {
   fs.writeFileSync(path.join(ROOT, 'tr', 'expositions.html'), exhibitionIndexPage(exhibitions, 'tr'), 'utf-8');
 
   console.log('→ Génération des pages exposition (FR)...');
-  const publicExhibitions = exhibitions.filter(e => e.status !== 'brouillon' && !birbirden.hasArtists(ROOT, e.slug));  if (!fs.existsSync(path.join(ROOT, 'expositions'))) fs.mkdirSync(path.join(ROOT, 'expositions'));
+  const publicExhibitions = exhibitions.filter(e => ['en_ligne', 'archivee'].includes(e.status) && e.type !== 'physique' && !birbirden.hasArtists(ROOT, e.slug));
+
+if (!fs.existsSync(path.join(ROOT, 'expositions'))) {
+  fs.mkdirSync(path.join(ROOT, 'expositions'));
+}
   for (const exh of publicExhibitions) {
     fs.writeFileSync(path.join(ROOT, 'expositions', `${exh.slug}.html`), exhibitionPage(exh, 'fr'), 'utf-8');
   }

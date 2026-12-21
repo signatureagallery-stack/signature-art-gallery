@@ -1,47 +1,54 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any"><link rel="icon" href="assets/icons/favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <title>Candidature — Exposition virtuelle — Signature Art Gallery</title>
 <link rel="stylesheet" href="assets/css/candidature.css">
 </head>
 <body>
-
 <a class="back" href="expo.html">← Retour à l'exposition</a>
-<a href="tr/candidature.html" style="position:fixed; top:26px; right:6vw; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; opacity:0.6; z-index:10;">TR</a>
-
+<a class="language" href="tr/candidature.html">TR</a>
 <section class="hero">
-  <span class="stand-code">Exposition virtuelle</span>
+  <span class="stand-code">Exposition virtuelle · Signature Art Gallery</span>
   <h1>Candidature</h1>
-  <p class="intro">Remplissez ce formulaire pour candidater. Préparez à l'avance votre photo, votre CV et la photo de votre œuvre — vous devrez les joindre à l'e-mail généré à la fin.</p>
+  <p class="intro">Présentez votre démarche artistique et de 1 à 6 œuvres. Votre dossier sera transmis directement à Signature Art Gallery. Les fichiers sont déposés dans un espace privé.</p>
 </section>
-
 <section class="section">
-  <form id="candidature-form">
-    <div class="field-group"><label>Nom et prénom</label><input type="text" id="c-nom" required></div>
-    <div class="field-group"><label>Numéro de téléphone</label><input type="tel" id="c-tel" required></div>
-    <div class="field-group"><label>Adresse e-mail</label><input type="email" id="c-email" required></div>
-    <div class="field-group"><label>Compte Instagram</label><input type="text" id="c-insta" required></div>
-    <div class="field-group"><label>Portfolio / site web / QR code (lien)</label><input type="text" id="c-portfolio"></div>
-
-    <div class="field-group"><label>CV narratif (parcours artistique)</label><textarea id="c-cv" rows="4" required></textarea></div>
-    <div class="field-group"><label>Manifeste / démarche artistique</label><textarea id="c-manifeste" rows="4" required></textarea></div>
-
-    <div class="section-divider">Œuvre(s) présentée(s)</div>
-    <div class="field-group"><label>Titre de l'œuvre</label><input type="text" id="c-titre" required></div>
-    <div class="field-group"><label>Dimensions</label><input type="text" id="c-dimensions" required></div>
-    <div class="field-group"><label>Technique</label><input type="text" id="c-technique" required></div>
-    <div class="field-group"><label>Année de réalisation</label><input type="text" id="c-annee" required></div>
-    <div class="field-group"><label>Prix de vente</label><input type="text" id="c-prix" required></div>
-
-    <p class="reminder">📎 N'oubliez pas de joindre à l'e-mail : votre photo, la photo HD de l'œuvre (JPG/PNG recadrée), et votre CV/manifeste si sous forme de fichier.</p>
-
-    <button type="submit" class="submit-btn">Envoyer ma candidature →</button>
-  </form>
+  <div class="section-divider">Conditions de participation</div>
+  <div class="fee-panel"><span>Frais de candidature</span><strong id="fee-value">2 500 TL</strong><small id="fee-note">1 à 3 œuvres · 2 500 TL</small></div>
+  <p class="reminder">Les frais sont calculés selon le nombre d’œuvres : 2 500 TL pour 1 à 3 œuvres, 4 800 TL pour 4 à 6 œuvres. Le paiement sera vérifié séparément par Signature Art Gallery après réception du dossier.</p>
+<form id="candidature-form" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="lang" value="fr">
+  <div class="section-divider">Informations de l’artiste</div>
+  <div class="field-group"><label for="c-nom">Nom et prénom *</label><input id="c-nom" name="full_name" required maxlength="200" autocomplete="name"></div>
+  <div class="field-group"><label for="c-tel">Téléphone *</label><input id="c-tel" name="phone" type="tel" required maxlength="80" autocomplete="tel"></div>
+  <div class="field-group"><label for="c-email">Adresse e-mail *</label><input id="c-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+  <div class="field-group"><label for="c-insta">Compte Instagram</label><input id="c-insta" name="instagram" maxlength="200" placeholder="@votrecompte"></div>
+  <div class="field-group"><label for="c-portfolio">Portfolio / site web (lien)</label><input id="c-portfolio" name="portfolio_url" type="url" maxlength="1000" placeholder="https://"></div>
+  <div class="field-group"><label for="c-cv">CV narratif · parcours artistique *</label><textarea id="c-cv" name="cv_narrative" rows="5" required maxlength="12000"></textarea></div>
+  <div class="field-group"><label for="c-manifeste">Manifeste / démarche artistique *</label><textarea id="c-manifeste" name="manifesto" rows="5" required maxlength="12000"></textarea></div>
+  <div class="field-group"><label for="c-pdf">Portfolio PDF (facultatif)</label><input id="c-pdf" name="portfolio_pdf" type="file" accept="application/pdf,.pdf"><small>PDF uniquement · inclus dans la limite totale de 4 Mo.</small></div>
+  <div class="section-divider">Œuvres présentées</div>
+  <p class="help">Ajoutez entre 1 et 6 œuvres. Une image est obligatoire pour chaque œuvre.</p>
+  <div id="artworks-list"></div>
+  <button type="button" class="add-btn" id="add-artwork">+ Ajouter une œuvre</button>
+  <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+  <button type="submit" class="submit-btn" id="submit-btn">Envoyer ma candidature →</button>
+  <p class="privacy-note">En envoyant ce formulaire, vous confirmez que les informations et fichiers transmis vous appartiennent ou que vous êtes autorisé(e) à les transmettre.</p>
+</form>
 </section>
-
+<template id="artwork-template">
+  <fieldset class="artwork-card">
+    <legend class="artwork-legend">Œuvre <span class="artwork-number"></span></legend>
+    <button type="button" class="remove-artwork" aria-label="Supprimer cette œuvre">Supprimer</button>
+    <div class="field-group"><label>Titre de l’œuvre *</label><input data-field="title" required maxlength="200"></div>
+    <div class="field-group"><label>Dimensions *</label><input data-field="dimensions" required maxlength="120" placeholder="H × L × P (cm)"></div>
+    <div class="field-group"><label>Technique *</label><input data-field="technique" required maxlength="200"></div>
+    <div class="field-group"><label>Année de réalisation *</label><input data-field="year" required maxlength="20"></div>
+    <div class="field-group"><label>Prix de vente *</label><input data-field="price" required maxlength="100" placeholder="Montant et devise"></div>
+    <div class="field-group"><label>Image de l’œuvre · JPEG, PNG ou WebP *</label><input data-field="image" type="file" accept="image/jpeg,image/png,image/webp" required><small>Maximum 3,5 Mo par fichier. Limite cumulée de tous les fichiers : 4 Mo.</small></div>
+  </fieldset>
+</template>
 <script src="assets/js/candidature.js" defer></script>
-</body>
-</html>
+</body></html>

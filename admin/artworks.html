@@ -131,7 +131,10 @@
         <div class="live-preview" id="live-preview">Orientation : — · Catégorie : —</div>
 
         <div class="grid-2" style="margin-top:16px;">
-          <div class="field"><label>Technique</label><input type="text" name="technique" id="field-technique"></div>
+          <div class="field"><label>Technique (Français)</label><input type="text" name="technique" id="field-technique"></div>
+          <div class="field"><label>Technique (Turc)</label><input type="text" name="technique_tr" id="field-technique-tr" placeholder="Türkçe teknik adı"></div>
+        </div>
+        <div class="grid-2">
           <div class="field">
             <label>Statut</label>
             <select name="status" id="field-status">
@@ -299,6 +302,7 @@
     document.getElementById('field-width').value = a.width_cm || '';
     document.getElementById('field-diameter').value = a.diameter_cm || '';
     document.getElementById('field-technique').value = a.technique || '';
+    document.getElementById('field-technique-tr').value = a.technique_tr || '';
     document.getElementById('field-status').value = a.status || 'disponible';
     document.getElementById('field-price').value = a.price_info || '';
     if (a.image) {

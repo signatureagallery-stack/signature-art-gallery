@@ -1,8 +1,20 @@
 // api/_github.js — Publie un fichier sur GitHub via l'API Contents (pas d'OAuth, un seul jeton serveur).
+function getGithubBranch() {
+  if (process.env.VERCEL_ENV === 'production') return process.env.GITHUB_BRANCH || 'main';
+  const deployedBranch = process.env.VERCEL_GIT_COMMIT_REF;
+  if (deployedBranch) {
+    if (deployedBranch === 'main') throw new Error('Écriture refusée depuis un déploiement Preview de main.');
+    return deployedBranch;
+  }
+  const configuredBranch = process.env.GITHUB_BRANCH;
+  if (!configuredBranch || configuredBranch === 'main') throw new Error('Branche GitHub non sécurisée ou absente.');
+  return configuredBranch;
+}
+
 async function githubPutFile(path, contentBase64, message) {
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.GITHUB_REPO; // ex: "signatureagallery-stack/signature-art-gallery"
-  const branch = process.env.GITHUB_BRANCH || 'main';
+  const branch = getGithubBranch();
 
   const url = `https://api.github.com/repos/${repo}/contents/${path}`;
 
@@ -41,7 +53,7 @@ async function githubPutFile(path, contentBase64, message) {
 async function githubDeleteFile(path, message) {
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.GITHUB_REPO;
-  const branch = process.env.GITHUB_BRANCH || 'main';
+  const branch = getGithubBranch();
   const url = `https://api.github.com/repos/${repo}/contents/${path}`;
 
   const existing = await fetch(url + `?ref=${branch}`, {
@@ -68,7 +80,7 @@ async function githubDeleteFile(path, message) {
 async function githubListFiles(dirPath) {
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.GITHUB_REPO;
-  const branch = process.env.GITHUB_BRANCH || 'main';
+  const branch = getGithubBranch();
   const url = `https://api.github.com/repos/${repo}/contents/${dirPath}?ref=${branch}`;
 
   const response = await fetch(url, {
@@ -81,7 +93,7 @@ async function githubListFiles(dirPath) {
 async function githubGetFile(path) {
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.GITHUB_REPO;
-  const branch = process.env.GITHUB_BRANCH || 'main';
+  const branch = getGithubBranch();
   const url = `https://api.github.com/repos/${repo}/contents/${path}?ref=${branch}`;
 
   const response = await fetch(url, {
