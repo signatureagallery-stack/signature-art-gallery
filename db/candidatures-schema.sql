@@ -44,6 +44,15 @@ CREATE TABLE IF NOT EXISTS candidature_artworks (
   image_blob_pathname TEXT,
   image_mime_type TEXT,
   image_size_bytes INTEGER CHECK (image_size_bytes IS NULL OR image_size_bytes > 0),
+  title_tr TEXT NOT NULL DEFAULT '',
+  desc_fr TEXT NOT NULL DEFAULT '',
+  desc_tr TEXT NOT NULL DEFAULT '',
+  shape TEXT NOT NULL DEFAULT 'rectangulaire' CHECK (shape IN ('rectangulaire', 'ronde')),
+  height_cm NUMERIC(10,2),
+  width_cm NUMERIC(10,2),
+  diameter_cm NUMERIC(10,2),
+  technique_tr TEXT NOT NULL DEFAULT '',
+  catalogue_artwork_id TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (candidature_id, position)
@@ -70,6 +79,12 @@ CREATE INDEX IF NOT EXISTS idx_candidatures_payment_status
 
 CREATE INDEX IF NOT EXISTS idx_candidature_artworks_candidature
   ON candidature_artworks (candidature_id, position);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_candidature_artworks_catalogue_id
+  ON candidature_artworks (catalogue_artwork_id) WHERE catalogue_artwork_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_candidatures_notification_status
+  ON candidatures (notification_status);
 
 CREATE INDEX IF NOT EXISTS idx_blob_retry_queue_claimable
   ON candidature_blob_retry_queue (status, next_retry_at, locked_until);
