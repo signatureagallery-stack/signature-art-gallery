@@ -32,6 +32,8 @@
     padding:8px 12px; cursor:pointer; text-decoration:none; display:inline-block;
   }
   .secondary-btn:hover, .btn-secondary:hover{border-color:var(--paper);}
+  .danger-btn{background:#fff; color:#b3261e; border:1px solid #b3261e; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.8px; text-transform:uppercase; padding:8px 12px; cursor:pointer; text-decoration:none; display:inline-block;}
+  .danger-btn:hover{background:#b3261e; color:#fff;}
   .error-msg{color:#b3261e; font-size:13px; margin-top:10px;}
   .success-msg{color:#1a7a3c; font-size:13px; margin-top:10px;}
 
@@ -351,6 +353,7 @@
             ${status !== 'archivee'
               ? `<button type="button" class="secondary-btn" onclick="quickStatusChange('${escapeHtml(slug)}', 'archivee')">Archiver</button>`
               : `<button type="button" class="secondary-btn" onclick="quickStatusChange('${escapeHtml(slug)}', 'en_ligne')">Remettre en ligne</button>`}
+            <button type="button" class="danger-btn" onclick="deleteExhibition('${escapeHtml(slug)}')">Supprimer</button>
             <a class="btn-secondary" href="${escapeHtml(placementHref)}">Placement 3D</a>
             <a class="btn-secondary" href="/expositions.html" target="_blank" rel="noopener">Expositions publiques</a>
           </div>
@@ -428,6 +431,48 @@
     const panel = document.getElementById('edit-panel');
     panel.style.display = 'block';
     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  async function deleteExhibition(slug) {
+    const ex = allExhibitions.find(item => item.slug === slug);
+    if (!ex) return;
+
+    const label = ex.title || slug;
+    const typedSlug = window.prompt(
+      `Suppression définitive de « ${label} ».
+
+Cette action supprimera l’exposition, son placement 3D, sa couverture et ses pages publiques générées.
+Les fiches des œuvres du catalogue seront conservées.
+
+Pour confirmer, saisissez exactement le slug :
+${slug}`
+    );
+    if (typedSlug === null) return;
+    if (typedSlug.trim() !== slug) {
+      window.alert('Slug incorrect. Aucune suppression effectuée.');
+      return;
+    }
+
+    const fb = document.getElementById('list-feedback');
+    fb.textContent = '';
+    fb.className = 'error-msg';
+
+    try {
+      const r = await fetch('/api/exhibitions', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug, confirmSlug: typedSlug.trim() })
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Échec de la suppression.');
+      document.getElementById('inspect-panel').style.display = 'none';
+      document.getElementById('edit-panel').style.display = 'none';
+      await loadExhibitionsList();
+      fb.className = 'success-msg';
+      fb.textContent = `Exposition « ${label} » supprimée définitivement. Les œuvres du catalogue ont été conservées.`;
+    } catch (err) {
+      fb.textContent = err.message;
+    }
   }
 
   async function quickStatusChange(slug, targetStatus) {
