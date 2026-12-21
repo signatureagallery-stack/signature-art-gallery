@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font
 <h1>Candidatures artistes</h1><div class="subtitle">Validation du paiement · Transfert manuel vers la bibliothèque</div>
 <div class="toolbar"><h2>Candidatures reçues (<span id="count">…</span>)</h2><button class="secondary" id="refresh-btn">Actualiser</button></div>
 <div id="list-error" class="error"></div>
-<table><thead><tr><th>Artiste</th><th>Reçue le</th><th>Œuvres</th><th>Frais</th><th>Paiement</th><th>Transfert</th><th></th></tr></thead><tbody id="candidatures-list"><tr><td colspan="7">Chargement…</td></tr></tbody></table>
+<table><thead><tr><th>Artiste</th><th>N° de suivi</th><th>Reçue le</th><th>Œuvres</th><th>Frais</th><th>Paiement</th><th>Transfert</th><th></th></tr></thead><tbody id="candidatures-list"><tr><td colspan="8">Chargement…</td></tr></tbody></table>
 <section class="detail" id="detail">
 <h2 id="detail-title">Candidature</h2><div id="detail-meta" class="meta"></div>
 <div class="actions" id="detail-actions"></div><div id="detail-message" class="notice"></div>
@@ -62,10 +62,10 @@ async function loadList(){
  $('list-error').textContent='';$('candidatures-list').innerHTML='<tr><td colspan="7">Chargement…</td></tr>';
  try{
   const data=await api('/api/candidatures?action=admin');candidatureRows=data.candidatures||[];$('count').textContent=candidatureRows.length;
-  if(!candidatureRows.length){$('candidatures-list').innerHTML='<tr><td colspan="7">Aucune candidature reçue.</td></tr>';return;}
+  if(!candidatureRows.length){$('candidatures-list').innerHTML='<tr><td colspan="8">Aucune candidature reçue.</td></tr>';return;}
   $('candidatures-list').innerHTML=candidatureRows.map(c=>{
    const paid=c.payment_status==='paye';const moved=Number(c.transferred_count||0);
-   return '<tr><td><strong>'+esc(c.full_name)+'</strong><br><span style="opacity:.6">'+esc(c.email)+'</span></td><td>'+esc(dateLabel(c.submitted_at))+'</td><td>'+esc(c.artworks_count)+'</td><td>'+esc(c.fee_tl)+' TL</td><td><span class="tag '+(paid?'paid':'pending')+'">'+(paid?'Payé':'À vérifier')+'</span></td><td><span class="tag '+(moved===Number(c.artworks_count)?'done':'')+'">'+moved+' / '+esc(c.artworks_count)+'</span></td><td><button class="secondary" data-open="'+esc(c.id)+'">Consulter</button></td></tr>';
+   return '<tr><td><strong>'+esc(c.full_name)+'</strong><br><span style="opacity:.6">'+esc(c.email)+'</span></td><td><span style="font:10px IBM Plex Mono,monospace;overflow-wrap:anywhere">'+esc(c.id)+'</span></td><td>'+esc(dateLabel(c.submitted_at))+'</td><td>'+esc(c.artworks_count)+'</td><td>'+esc(c.fee_tl)+' TL</td><td><span class="tag '+(paid?'paid':'pending')+'">'+(paid?'Payé':'À vérifier')+'</span></td><td><span class="tag '+(moved===Number(c.artworks_count)?'done':'')+'">'+moved+' / '+esc(c.artworks_count)+'</span></td><td><button class="secondary" data-open="'+esc(c.id)+'">Consulter</button></td></tr>';
   }).join('');
   document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.open)));
  }catch(e){$('list-error').textContent=e.message;$('candidatures-list').innerHTML='';}
@@ -76,7 +76,7 @@ async function openDetail(id){
   const data=await api('/api/candidatures?action=admin&id='+encodeURIComponent(id));const c=data.candidature;
   $('detail-title').textContent=c.full_name+' — '+c.artworks.length+' œuvre(s)';
   $('detail-meta').innerHTML=[
-   ['Email',c.email],['Téléphone',c.phone],['Instagram',c.instagram],['Portfolio',c.portfolio_url],['Frais de participation',c.fee_tl+' TL'],['Paiement',c.payment_status==='paye'?'Confirmé':'À vérifier']
+   ['N° de suivi',c.id],['Email',c.email],['Téléphone',c.phone],['Instagram',c.instagram],['Portfolio',c.portfolio_url],['Frais de participation',c.fee_tl+' TL'],['Paiement',c.payment_status==='paye'?'Confirmé':'À vérifier']
   ].map(x=>'<div><strong>'+esc(x[0])+'</strong>'+esc(x[1]||'—')+'</div>').join('');
   const transferred=c.artworks.filter(a=>a.transferred).length;
   let buttons='';
