@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back-office — Candidatures — Signature Art Gallery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{--ink:#0b0b0c;--pink:#e2087a;--line:rgba(11,11,12,.15)}
+*{box-sizing:border-box}body{margin:0;padding:38px 5vw 90px;background:#fff;color:var(--ink);font-family:Inter,sans-serif;font-weight:300}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:500}h1{text-align:center;font-size:32px;margin:0 0 8px}
+.subtitle{text-align:center;font:11px 'IBM Plex Mono',monospace;opacity:.55;letter-spacing:.5px;margin-bottom:34px}
+#login-view{max-width:360px;margin:80px auto}#app-view{display:none;max-width:1100px;margin:auto}
+.field{margin-bottom:16px}.field label{display:block;font:11px 'IBM Plex Mono',monospace;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+input{width:100%;padding:12px;border:1px solid var(--line);font:14px Inter}
+button{border:0;background:var(--pink);color:#fff;padding:12px 17px;font:11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}.secondary{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.back{display:inline-block;margin-bottom:22px;color:var(--ink);font:11px 'IBM Plex Mono',monospace}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px}.toolbar h2{font-size:23px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font:10px 'IBM Plex Mono',monospace;text-transform:uppercase;opacity:.55;padding:11px 8px;border-bottom:1px solid var(--line)}td{padding:13px 8px;border-bottom:1px solid rgba(11,11,12,.09);vertical-align:middle}
+.tag{display:inline-block;padding:4px 8px;background:#f2f2f2;font:10px 'IBM Plex Mono',monospace}.paid{background:#e6f4ea;color:#1a7a3c}.pending{background:#fff4e0;color:#9a5a00}.done{background:#e8edf8;color:#274b85}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.detail{border:1px solid var(--line);padding:25px;margin-top:28px;display:none}.detail h2{font-size:24px;margin:0 0 16px}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.meta div{font-size:13px;overflow-wrap:anywhere}.meta strong{display:block;font:10px 'IBM Plex Mono',monospace;text-transform:uppercase;opacity:.5;margin-bottom:5px}
+.statement{white-space:pre-wrap;font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+.artworks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px;margin-top:20px}.art{border:1px solid var(--line);padding:12px}.art img{width:100%;height:190px;object-fit:contain;background:#f6f6f6}.art h3{font-size:18px;margin:10px 0 5px}.art p{font-size:12px;line-height:1.5;margin:4px 0}.notice{font-size:12px;line-height:1.6;opacity:.7;margin:14px 0}.error{color:#b3261e;font-size:13px;margin:12px 0}.success{color:#1a7a3c;font-size:13px;margin:12px 0}
+#logout-link{position:fixed;right:5vw;top:20px;cursor:pointer;font:11px 'IBM Plex Mono',monospace;opacity:.55}
+@media(max-width:700px){body{padding:30px 18px 70px}.meta{grid-template-columns:1fr 1fr}.toolbar{align-items:flex-start;gap:12px;flex-direction:column}table{font-size:11px}th,td{padding:9px 5px}.detail{padding:16px}}
+</style>
+</head>
+<body>
+<div id="login-view">
+<h1>Back-office</h1><div class="field"><label>Mot de passe</label><input id="password-input" type="password" autocomplete="current-password"></div>
+<button id="login-btn" style="width:100%">Se connecter</button><div id="login-error" class="error"></div>
+</div>
+<div id="app-view">
+<span id="logout-link" onclick="logout()">Se déconnecter</span>
+<a class="back" href="/admin/">← Retour au back-office</a>
+<h1>Candidatures artistes</h1><div class="subtitle">Validation du paiement · Transfert manuel vers la bibliothèque</div>
+<div class="toolbar"><h2>Candidatures reçues (<span id="count">…</span>)</h2><button class="secondary" id="refresh-btn">Actualiser</button></div>
+<div id="list-error" class="error"></div>
+<table><thead><tr><th>Artiste</th><th>Reçue le</th><th>Œuvres</th><th>Frais</th><th>Paiement</th><th>Transfert</th><th></th></tr></thead><tbody id="candidatures-list"><tr><td colspan="7">Chargement…</td></tr></tbody></table>
+<section class="detail" id="detail">
+<h2 id="detail-title">Candidature</h2><div id="detail-meta" class="meta"></div>
+<div class="actions" id="detail-actions"></div><div id="detail-message" class="notice"></div>
+<div id="detail-artworks" class="artworks"></div>
+<div id="detail-cv" class="statement"></div><div id="detail-manifesto" class="statement"></div>
+</section>
+</div>
+<script>
+let candidatureRows=[];
+let selectedId='';
+const $=id=>document.getElementById(id);
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function dateLabel(value){if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?'—':d.toLocaleString('fr-FR');}
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||'Erreur serveur.');return data;}
+function showApp(){$('login-view').style.display='none';$('app-view').style.display='block';loadList();}
+async function checkSession(){try{await api('/api/candidatures?action=admin');showApp();}catch(e){if(!String(e.message).includes('Non connecté'))$('login-error').textContent=e.message;}}
+$('login-btn').addEventListener('click',async()=>{ $('login-error').textContent='';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password-input').value})});if(!r.ok)throw new Error('Mot de passe incorrect.');showApp();}catch(e){$('login-error').textContent=e.message;}});
+$('password-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('login-btn').click();});
+function logout(){document.cookie='sag_session=; Max-Age=0; Path=/;';location.reload();}
+$('refresh-btn').addEventListener('click',loadList);
+async function loadList(){
+ $('list-error').textContent='';$('candidatures-list').innerHTML='<tr><td colspan="7">Chargement…</td></tr>';
+ try{
+  const data=await api('/api/candidatures?action=admin');candidatureRows=data.candidatures||[];$('count').textContent=candidatureRows.length;
+  if(!candidatureRows.length){$('candidatures-list').innerHTML='<tr><td colspan="7">Aucune candidature reçue.</td></tr>';return;}
+  $('candidatures-list').innerHTML=candidatureRows.map(c=>{
+   const paid=c.payment_status==='paye';const moved=Number(c.transferred_count||0);
+   return '<tr><td><strong>'+esc(c.full_name)+'</strong><br><span style="opacity:.6">'+esc(c.email)+'</span></td><td>'+esc(dateLabel(c.submitted_at))+'</td><td>'+esc(c.artworks_count)+'</td><td>'+esc(c.fee_tl)+' TL</td><td><span class="tag '+(paid?'paid':'pending')+'">'+(paid?'Payé':'À vérifier')+'</span></td><td><span class="tag '+(moved===Number(c.artworks_count)?'done':'')+'">'+moved+' / '+esc(c.artworks_count)+'</span></td><td><button class="secondary" data-open="'+esc(c.id)+'">Consulter</button></td></tr>';
+  }).join('');
+  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.open)));
+ }catch(e){$('list-error').textContent=e.message;$('candidatures-list').innerHTML='';}
+}
+async function openDetail(id){
+ selectedId=id;$('detail').style.display='block';$('detail-title').textContent='Chargement…';$('detail-artworks').innerHTML='';$('detail-actions').innerHTML='';$('detail-message').textContent='';
+ try{
+  const data=await api('/api/candidatures?action=admin&id='+encodeURIComponent(id));const c=data.candidature;
+  $('detail-title').textContent=c.full_name+' — '+c.artworks.length+' œuvre(s)';
+  $('detail-meta').innerHTML=[
+   ['Email',c.email],['Téléphone',c.phone],['Instagram',c.instagram],['Portfolio',c.portfolio_url],['Frais de participation',c.fee_tl+' TL'],['Paiement',c.payment_status==='paye'?'Confirmé':'À vérifier']
+  ].map(x=>'<div><strong>'+esc(x[0])+'</strong>'+esc(x[1]||'—')+'</div>').join('');
+  const transferred=c.artworks.filter(a=>a.transferred).length;
+  let buttons='';
+  if(c.payment_status!=='paye')buttons+='<button id="confirm-payment">Confirmer le paiement</button>';
+  if(c.payment_status==='paye'&&transferred<c.artworks.length)buttons+='<button id="transfer-artworks">Transférer les œuvres ('+(c.artworks.length-transferred)+')</button>';
+  $('detail-actions').innerHTML=buttons||'<span class="tag done">Toutes les œuvres ont été transférées</span>';
+  $('detail-message').textContent=c.payment_status==='paye'?'Paiement confirmé. Le transfert reste une action manuelle. Les œuvres transférées restent en brouillon et ne sont pas publiées dans la galerie 3D.':'Le paiement est à vérifier. Aucun transfert n’est possible avant sa confirmation.';
+  $('detail-artworks').innerHTML=c.artworks.map(a=>'<article class="art">'+(a.image_preview?'<img src="'+a.image_preview+'" alt="">':'')+'<h3>'+esc(a.title)+'</h3><p><strong>Dimensions :</strong> '+esc(a.dimensions)+'</p><p><strong>Technique :</strong> '+esc(a.technique||'—')+'</p><p><strong>Année :</strong> '+esc(a.year||'—')+'</p><p><strong>Prix / information :</strong> '+esc(a.price)+'</p><p><strong>Transfert :</strong> '+(a.transferred?'<span class="tag done">Effectué</span>':'En attente')+'</p>'+(a.desc_fr?'<p>'+esc(a.desc_fr)+'</p>':'')+'</article>').join('');
+  $('detail-cv').textContent='CV / parcours : '+(c.cv_narrative||'—');$('detail-manifesto').textContent='Manifeste artistique : '+(c.manifesto||'—');
+  if($('confirm-payment'))$('confirm-payment').addEventListener('click',confirmPayment);
+  if($('transfer-artworks'))$('transfer-artworks').addEventListener('click',transferArtworks);
+ }catch(e){$('detail-message').textContent=e.message;}
+}
+async function confirmPayment(){
+ if(!confirm('Confirmer que les frais de participation ont bien été reçus ?'))return;
+ const b=$('confirm-payment');b.disabled=true;
+ try{await api('/api/candidatures?action=admin',{method:'PATCH',body:JSON.stringify({id:selectedId})});await loadList();await openDetail(selectedId);}
+ catch(e){$('detail-message').textContent=e.message;if(b)b.disabled=false;}
+}
+async function transferArtworks(){
+ if(!confirm('Transférer ces œuvres dans la bibliothèque ? Elles resteront en brouillon et ne seront pas publiées dans la galerie 3D.'))return;
+ const b=$('transfer-artworks');b.disabled=true;
+ try{const result=await api('/api/candidatures?action=admin',{method:'POST',body:JSON.stringify({id:selectedId})});$('detail-message').textContent=result.transferred+' œuvre(s) transférée(s), '+result.alreadyTransferred+' déjà transférée(s). Aucune publication effectuée.';await loadList();await openDetail(selectedId);}
+ catch(e){$('detail-message').textContent=e.message;if(b)b.disabled=false;}
+}
+checkSession();
+</script>
+</body>
+</html>
