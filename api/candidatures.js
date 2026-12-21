@@ -5,7 +5,6 @@ const fs = require('fs/promises');
 const crypto = require('crypto');
 const sharp = require('sharp');
 const { isValidSession } = require('./_auth');
-const { queryDb, runInTransaction } = require('./_db-candidatures');
 const { getPrivateCandidatureBlob } = require('./_blob-candidatures');
 const { githubGetFile, githubPutFile } = require('./_github');
 
@@ -13,6 +12,7 @@ const {
   computeServerFeeTl,
   generateDraftToken,
   runInTransaction,
+  queryDb,
 } = require('./_db-candidatures');
 const {
   MAX_CANDIDATURE_FILE_BYTES,
