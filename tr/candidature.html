@@ -38,6 +38,20 @@
   <p class="privacy-note">Bu formu göndererek paylaştığınız bilgi ve dosyaların size ait olduğunu veya bunları paylaşmaya yetkili olduğunuzu onaylarsınız.</p>
 </form>
 </section>
+
+<dialog id="success-dialog" class="success-dialog" aria-labelledby="success-dialog-title">
+  <div class="success-dialog-content">
+    <span class="success-dialog-mark" aria-hidden="true">✓</span>
+    <h2 id="success-dialog-title">Başvurunuz Alındı!</h2>
+    <p id="success-dialog-message">Başvurunuz Signature Art Gallery tarafından başarıyla alınmıştır. Katılım ücretini henüz ödemediyseniz, başvuru sürecinizi tamamlamak için lütfen küratörünüzle iletişime geçiniz.</p>
+    <div class="success-reference-box">
+      <small>Takip numarası</small>
+      <strong id="success-dialog-reference"></strong>
+      <span id="success-dialog-fee"></span>
+    </div>
+    <button type="button" id="success-dialog-close" class="success-dialog-close">Kapat</button>
+  </div>
+</dialog>
 <template id="artwork-template">
   <fieldset class="artwork-card">
     <legend class="artwork-legend">Eser <span class="artwork-number"></span></legend>
