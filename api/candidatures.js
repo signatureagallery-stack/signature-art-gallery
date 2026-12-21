@@ -215,6 +215,7 @@ module.exports = async function handler(req, res) {
   }
 
   let candidatureId = '';
+  let stage = 'initialisation';
   const uploadedPathnames = [];
   let parsedFiles = {};
 
@@ -224,11 +225,13 @@ module.exports = async function handler(req, res) {
       return send(res, 413, { error: 'Le formulaire dépasse la taille totale autorisée (4 Mo de fichiers).' });
     }
 
+    stage = 'analyse_multipart';
     const parsed = await parseMultipart(req);
     const fields = parsed[0] || {};
     const files = parsed[1] || {};
     parsedFiles = files;
 
+    stage = 'validation_champs_artiste';
     const lang = field(fields, 'lang') === 'tr' ? 'tr' : 'fr';
     const fullName = safeText(field(fields, 'full_name'), 200);
     const phone = safeText(field(fields, 'phone'), 80);
@@ -245,6 +248,7 @@ module.exports = async function handler(req, res) {
       return send(res, 400, { error: 'Adresse e-mail invalide.' });
     }
 
+    stage = 'lecture_liste_oeuvres';
     let artworks;
     try {
       artworks = JSON.parse(field(fields, 'artworks'));
@@ -255,6 +259,7 @@ module.exports = async function handler(req, res) {
       return send(res, 400, { error: 'Vous devez présenter entre 1 et 6 œuvres.' });
     }
 
+    stage = 'validation_oeuvres';
     const normalizedArtworks = artworks.map((item, index) => {
       if (!item || typeof item !== 'object') throw new Error('Données d’œuvre invalides.');
       const title = safeText(item.title, 200);
@@ -286,6 +291,7 @@ module.exports = async function handler(req, res) {
     candidatureId = field(fields, 'submission_id');
     if (!/^[a-f0-9-]{36}$/i.test(candidatureId)) candidatureId = crypto.randomUUID();
 
+    stage = 'traitement_images';
     const imageUploads = [];
     let totalBytes = 0;
     for (let i = 0; i < normalizedArtworks.length; i += 1) {
@@ -315,6 +321,7 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    stage = 'traitement_portfolio_pdf';
     const portfolioFile = oneFile(files, 'portfolio_pdf');
     let portfolioUpload = null;
     if (portfolioFile && portfolioFile.filepath) {
@@ -344,6 +351,7 @@ module.exports = async function handler(req, res) {
 
     const { tokenHash } = generateDraftToken();
 
+    stage = 'enregistrement_neon';
     await runInTransaction(async (client) => {
       await client.query(
         `INSERT INTO candidatures (
@@ -404,7 +412,17 @@ module.exports = async function handler(req, res) {
       }
     }
     const status = error && (error.httpCode === 413 || error.code === 1009 || error.code === 'LIMIT_FILE_SIZE' || error.code === 'LIMIT_TOTAL_FILE_SIZE') ? 413 : 400;
-    console.error('[candidatures] Soumission refusée :', status);
+    const diagnosticMessage = error && typeof error.message === 'string'
+      ? error.message.replace(/[\\r\\n\\t]+/g, ' ').slice(0, 240)
+      : '';
+    console.error('[candidatures] Diagnostic soumission', {
+      stage,
+      status,
+      errorName: error && error.name ? String(error.name).slice(0, 80) : 'Error',
+      errorCode: error && error.code !== undefined ? String(error.code).slice(0, 80) : '',
+      httpCode: error && error.httpCode ? Number(error.httpCode) : null,
+      message: diagnosticMessage,
+    });
     const rawMessage = error && typeof error.message === 'string' ? error.message : '';
     const safeMessage = rawMessage &&
       rawMessage.length <= 180 &&
