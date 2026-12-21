@@ -42,11 +42,26 @@
   <fieldset class="artwork-card">
     <legend class="artwork-legend">Eser <span class="artwork-number"></span></legend>
     <button type="button" class="remove-artwork" aria-label="Bu eseri sil">Sil</button>
-    <div class="field-group"><label>Eser başlığı *</label><input data-field="title" required maxlength="200"></div>
-    <div class="field-group"><label>Boyutlar *</label><input data-field="dimensions" required maxlength="120" placeholder="Y × G × D (cm)"></div>
-    <div class="field-group"><label>Teknik *</label><input data-field="technique" required maxlength="200"></div>
-    <div class="field-group"><label>Yapım yılı *</label><input data-field="year" required maxlength="20"></div>
-    <div class="field-group"><label>Satış fiyatı *</label><input data-field="price" required maxlength="100" placeholder="Tutar ve para birimi"></div>
+    <div class="field-group"><label>Başlık (Fransızca) *</label><input data-field="title" required maxlength="200"></div>
+    <div class="field-group"><label>Başlık (Türkçe)</label><input data-field="title_tr" maxlength="200" placeholder="İsteğe bağlı"></div>
+    <div class="field-group"><label>Açıklama (Fransızca)</label><textarea data-field="desc_fr" rows="3" maxlength="12000"></textarea></div>
+    <div class="field-group"><label>Açıklama (Türkçe)</label><textarea data-field="desc_tr" rows="3" maxlength="12000"></textarea></div>
+    <div class="field-group">
+      <label>Form *</label>
+      <div class="shape-options">
+        <label><input type="radio" data-field="shape" value="rectangulaire" checked> Dikdörtgen</label>
+        <label><input type="radio" data-field="shape" value="ronde"> Yuvarlak</label>
+      </div>
+    </div>
+    <div class="shape-rect grid-2">
+      <div class="field-group"><label>Yükseklik (cm) *</label><input data-field="height_cm" type="number" min="0.1" step="0.1" required></div>
+      <div class="field-group"><label>Genişlik (cm) *</label><input data-field="width_cm" type="number" min="0.1" step="0.1" required></div>
+    </div>
+    <div class="field-group shape-round" hidden><label>Çap (cm) *</label><input data-field="diameter_cm" type="number" min="0.1" step="0.1"></div>
+    <div class="field-group"><label>Teknik (Fransızca)</label><input data-field="technique" maxlength="200"></div>
+    <div class="field-group"><label>Teknik (Türkçe)</label><input data-field="technique_tr" maxlength="200"></div>
+    <div class="field-group"><label>Yıl</label><input data-field="year" maxlength="20"></div>
+    <div class="field-group"><label>Fiyat / ticari bilgi *</label><input data-field="price" required maxlength="100" placeholder="Örn. 25.000 TL, Talep üzerine, Özel koleksiyon"></div>
     <div class="field-group"><label>Eser görseli · JPEG, PNG veya WebP *</label><input data-field="image" type="file" accept="image/jpeg,image/png,image/webp" required><small>Dosya başına en fazla 3,5 MB. Tüm dosyalar için toplam sınır 4 MB.</small></div>
   </fieldset>
 </template>
