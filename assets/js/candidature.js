@@ -9,6 +9,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const feeNote = document.getElementById('fee-note');
   const status = document.getElementById('form-status');
   const submitButton = document.getElementById('submit-btn');
+  const successDialog = document.getElementById('success-dialog');
+  const successTitle = document.getElementById('success-dialog-title');
+  const successMessage = document.getElementById('success-dialog-message');
+  const successReference = document.getElementById('success-dialog-reference');
+  const successFee = document.getElementById('success-dialog-fee');
+  const successClose = document.getElementById('success-dialog-close');
   const lang = form.querySelector('[name="lang"]').value;
   const isTr = lang === 'tr';
   const MAX_ARTWORKS = 6;
@@ -24,6 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
     required: 'Lütfen zorunlu alanları ve her eser görselini kontrol edin.',
     sending: 'Başvurunuz gönderiliyor…',
     success: 'Başvurunuz alındı. Başvuru numaranız: ',
+    popupTitle: 'Başvurunuz Alındı!',
+    popupMessage: 'Başvurunuz Signature Art Gallery tarafından başarıyla alınmıştır. Katılım ücretini henüz ödemediyseniz, başvuru sürecinizi tamamlamak için lütfen küratörünüzle iletişime geçiniz.',
+    referenceLabel: 'Takip numarası',
+    feeLabel: 'Katılım ücreti',
+    close: 'Kapat',
     fee: n => n <= 3 ? '1–3 eser · 2.500 TL' : '4–6 eser · 4.800 TL',
     error: 'Başvuru gönderilemedi. Lütfen tekrar deneyin.',
     removeButton: 'Sil'
@@ -35,10 +46,22 @@ document.addEventListener('DOMContentLoaded', () => {
     required: 'Vérifiez les champs obligatoires et l’image de chaque œuvre.',
     sending: 'Envoi de votre candidature…',
     success: 'Votre candidature a été reçue. Numéro de dossier : ',
+    popupTitle: 'Votre candidature a bien été reçue !',
+    popupMessage: 'Votre candidature a bien été reçue par Signature Art Gallery. Si vous n’avez pas encore effectué le paiement des frais de participation, veuillez contacter votre curateur afin de finaliser votre dossier.',
+    referenceLabel: 'Numéro de dossier à conserver pour le suivi',
+    feeLabel: 'Frais de participation',
+    close: 'Fermer',
     fee: n => n <= 3 ? '1 à 3 œuvres · 2 500 TL' : '4 à 6 œuvres · 4 800 TL',
     error: 'La candidature n’a pas pu être envoyée. Veuillez réessayer.',
     removeButton: 'Supprimer'
   };
+
+  if (successTitle) successTitle.textContent = messages.popupTitle;
+  if (successMessage) successMessage.textContent = messages.popupMessage;
+  if (successClose) {
+    successClose.textContent = messages.close;
+    successClose.addEventListener('click', () => successDialog.close());
+  }
 
   function artworkCards() {
     return Array.from(list.querySelectorAll('.artwork-card'));
@@ -196,6 +219,9 @@ document.addEventListener('DOMContentLoaded', () => {
       status.textContent = messages.success + result.candidatureId + ' · ' + result.feeTl.toLocaleString(isTr ? 'tr-TR' : 'fr-FR') + ' TL';
       status.className = 'form-status success';
       submitButton.textContent = isTr ? 'Başvuru alındı' : 'Candidature reçue';
+      if (successReference) successReference.textContent = result.candidatureId;
+      if (successFee) successFee.textContent = messages.feeLabel + ': ' + result.feeTl.toLocaleString(isTr ? 'tr-TR' : 'fr-FR') + ' TL';
+      if (successDialog && typeof successDialog.showModal === 'function') successDialog.showModal();
     } catch (error) {
       submitted = false;
       submitButton.disabled = false;
