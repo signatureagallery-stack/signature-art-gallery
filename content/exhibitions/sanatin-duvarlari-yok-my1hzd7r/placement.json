@@ -40,20 +40,20 @@
     {
       "artwork_id": "art-a9be6523-097a-4b79-b826-adbb884e9a57",
       "room": "room1",
-      "wall": "east",
-      "position_m": 0.56
+      "wall": "south",
+      "position_m": 1.38
     },
     {
       "artwork_id": "art-b1267ad5-6f94-46d4-ab13-5acaa4e78409",
       "room": "room1",
-      "wall": "east",
-      "position_m": 2.48
+      "wall": "south",
+      "position_m": 2.23
     },
     {
       "artwork_id": "art-92c916c8-87b6-4b91-b802-70ada4c1097a",
       "room": "room1",
-      "wall": "east",
-      "position_m": 4.36
+      "wall": "south",
+      "position_m": 0.46
     }
   ]
 }
