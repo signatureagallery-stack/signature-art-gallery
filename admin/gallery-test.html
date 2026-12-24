@@ -192,8 +192,11 @@ function getRealDimensionsMeters(artwork) {
 // ne modifie jamais l'emprise physique de l'œuvre sur le mur.
 function getVirtualDimensionsMeters(artwork) {
   const dims = getRealDimensionsMeters(artwork);
-  // Présentation 3D : agrandissement proportionnel uniquement si la largeur réelle <= 50 cm.
-  const displayScale = dims.widthM > 0 && dims.widthM <= 0.50 ? 1.5 : 1;
+  // Présentation 3D : agrandir si AU MOINS un côté réel mesure 50 cm ou moins.
+  // La règle est indépendante de l'orientation portrait/paysage.
+  const hasSideAtMost50cm = dims.widthM > 0 && dims.heightM > 0 &&
+    (dims.widthM <= 0.50 || dims.heightM <= 0.50);
+  const displayScale = hasSideAtMost50cm ? 1.5 : 1;
   return {
     ...dims,
     widthM: dims.widthM * displayScale,
