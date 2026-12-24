@@ -56,6 +56,11 @@
   .meter-label{position:absolute;top:3px;transform:translateX(-50%);font:9px 'IBM Plex Mono',monospace;color:#777;pointer-events:none;z-index:1;}
   .door-zone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(226,8,122,.12),rgba(226,8,122,.12) 5px,rgba(226,8,122,.22) 5px,rgba(226,8,122,.22) 10px);border-left:1px solid #e2087a;border-right:1px solid #e2087a;pointer-events:none;z-index:1;}
   .door-label{position:absolute;top:48px;left:50%;transform:translateX(-50%);font:9px 'IBM Plex Mono',monospace;color:#9b0754;white-space:nowrap;}
+  .reserved-slot{
+    position:absolute;top:0;bottom:0;z-index:1;box-sizing:border-box;
+    border-left:1px dashed rgba(11,11,12,.38);border-right:1px dashed rgba(11,11,12,.38);
+    background:rgba(255,255,255,.16);pointer-events:none;
+  }
   .placed{
     position:absolute; bottom:8px; z-index:2; background:#fff; border:1px solid rgba(11,11,12,.55);
     cursor:grab; display:flex; align-items:flex-end; justify-content:center;
@@ -102,7 +107,7 @@
     <button id="public-gallery-btn" type="button" disabled style="background:#fff; color:#0b0b0c; border:1px solid #0b0b0c;">Voir la galerie publique</button>
     <span id="save-feedback" style="font-family:'IBM Plex Mono',monospace; font-size:11px;"></span>
   </div>
-  <div class="scale-note">Longueur murale disponible : 119,60 m au total (59,80 m par salle, après déduction des ouvertures). Échelle exacte : 1 m = 40 px · Repères tous les 0,5 m · Chaque rectangle respecte les dimensions réelles de l’œuvre. Espace minimal entre œuvres : 10 cm. Les zones hachurées correspondent aux ouvertures entre les salles.</div>
+  <div class="scale-note">Longueur murale disponible : 119,60 m au total (59,80 m par salle, après déduction des ouvertures). Échelle exacte : 1 m = 40 px · Repères tous les 0,5 m · Chaque rectangle respecte les dimensions réelles de l’œuvre. Chaque œuvre réserve 1 m minimum (ou sa largeur réelle si elle dépasse 1 m), avec 10 cm entre emplacements. Les zones hachurées correspondent aux ouvertures entre les salles.</div>
   <div id="placement-error" class="placement-error" role="status"></div>
 
   <div class="layout">
@@ -258,8 +263,13 @@
   function artworkWidthM(artwork) {
     return (artwork.shape === 'ronde' ? Number(artwork.diameter_cm || 0) : Number(artwork.width_cm || 0)) / 100;
   }
+  // Chaque œuvre réserve au minimum 1 mètre linéaire.
+  // Si sa largeur réelle dépasse 1 m, sa réservation suit sa largeur réelle.
+  function reservedWidthM(artwork) {
+    return Math.max(1, artworkWidthM(artwork));
+  }
   function footprint(artwork, positionM) {
-    const half = artworkWidthM(artwork) / 2;
+    const half = reservedWidthM(artwork) / 2;
     return { left: positionM - half, right: positionM + half };
   }
   function placementProblem(artwork, room, wall, positionM, ignoreArtworkId) {
@@ -335,7 +345,7 @@
 
   function renderPlacements() {
     document.querySelectorAll('.wall-surface').forEach(s => {
-      s.querySelectorAll('.placed').forEach(n => n.remove());
+      s.querySelectorAll('.placed, .reserved-slot').forEach(n => n.remove());
     });
     placements.forEach((p, index) => {
       const artwork = artworkById(p.artwork_id);
@@ -349,6 +359,12 @@
       const wPx = Math.max(1, (Number(widthCm || 0) / 100) * PX_PER_M);
       const hPx = Math.max(1, (Number(heightCm || 0) / 100) * PX_PER_M);
       const leftPx = p.position_m * PX_PER_M - wPx / 2;
+      const slot = document.createElement('div');
+      slot.className = 'reserved-slot';
+      slot.style.width = reservedWidthM(artwork) * PX_PER_M + 'px';
+      slot.style.left = (p.position_m - reservedWidthM(artwork) / 2) * PX_PER_M + 'px';
+      slot.title = 'Emplacement réservé : ' + reservedWidthM(artwork).toFixed(2) + ' m';
+      surface.appendChild(slot);
       const problem = placementProblem(artwork, p.room, p.wall, p.position_m, p.artwork_id);
 
       const node = document.createElement('div');
@@ -357,7 +373,7 @@
       node.style.height = hPx + 'px';
       node.style.left = leftPx + 'px';
       node.draggable = true;
-      node.title = `${artwork.title_fr || artwork.titre_fr || ''} — largeur réelle : ${widthCm} cm — centre : ${p.position_m.toFixed(2)} m${problem ? ' — '+problem : ''}`;
+      node.title = `${artwork.title_fr || artwork.titre_fr || ''} — largeur réelle : ${widthCm} cm — emplacement réservé : ${reservedWidthM(artwork).toFixed(2)} m — centre : ${p.position_m.toFixed(2)} m${problem ? ' — '+problem : ''}`;
       node.innerHTML = `<span class="remove-btn" data-index="${index}">×</span>`;
       node.addEventListener('dragstart', e => {
         e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'move', index, artwork_id: p.artwork_id }));
