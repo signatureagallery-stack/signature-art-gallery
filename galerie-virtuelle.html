@@ -290,7 +290,42 @@ function initScene(grouped) {
   const longMat = new THREE.MeshStandardMaterial({ color: WALL_COLOR_LONG, roughness: 0.85, side: THREE.BackSide });
   const shortMat = new THREE.MeshStandardMaterial({ color: WALL_COLOR_SHORT, roughness: 0.85, side: THREE.BackSide });
   const ceilingMat = new THREE.MeshStandardMaterial({ color: 0xe4e0d5, roughness: 1, side: THREE.BackSide });
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0x6b6357, roughness: 0.6, side: THREE.BackSide });
+  // Sol en marbre ivoire clair : veinage discret et finition satinée brillante.
+  const marbleCanvas = document.createElement('canvas');
+  marbleCanvas.width = marbleCanvas.height = 512;
+  const marbleCtx = marbleCanvas.getContext('2d');
+  marbleCtx.fillStyle = '#eeeae2';
+  marbleCtx.fillRect(0, 0, 512, 512);
+  const marbleVeins = [
+    [-40, 105, 120, 55, 245, 155, 560, 105],
+    [-30, 345, 130, 285, 300, 390, 550, 310],
+    [100, -30, 170, 100, 280, 70, 430, 190],
+    [330, -20, 290, 130, 420, 240, 540, 220],
+    [-20, 470, 150, 420, 310, 510, 540, 430]
+  ];
+  marbleVeins.forEach((v, i) => {
+    marbleCtx.beginPath();
+    marbleCtx.moveTo(v[0], v[1]);
+    marbleCtx.bezierCurveTo(v[2], v[3], v[4], v[5], v[6], v[7]);
+    marbleCtx.strokeStyle = i % 2 ? 'rgba(170,160,146,0.15)' : 'rgba(255,255,255,0.62)';
+    marbleCtx.lineWidth = i % 2 ? 2.2 : 3.2;
+    marbleCtx.stroke();
+    marbleCtx.beginPath();
+    marbleCtx.moveTo(v[0] + 5, v[1] + 4);
+    marbleCtx.bezierCurveTo(v[2] + 4, v[3] + 5, v[4] + 3, v[5] + 4, v[6] + 4, v[7] + 5);
+    marbleCtx.strokeStyle = 'rgba(190,181,168,0.10)';
+    marbleCtx.lineWidth = 1;
+    marbleCtx.stroke();
+  });
+  const marbleTexture = new THREE.CanvasTexture(marbleCanvas);
+  marbleTexture.wrapS = marbleTexture.wrapT = THREE.RepeatWrapping;
+  marbleTexture.repeat.set(4, 4);
+  marbleTexture.anisotropy = 4;
+  marbleTexture.needsUpdate = true;
+  const floorMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, map: marbleTexture, roughness: 0.24, metalness: 0.02,
+    clearcoat: 0.22, clearcoatRoughness: 0.2, side: THREE.BackSide
+  });
   const invisibleMat = new THREE.MeshBasicMaterial({ visible: false });
 
   function mountSpot(x, z, wallX, wallZ) {
@@ -399,6 +434,25 @@ function initScene(grouped) {
   }
 
   const room1 = buildGalleryRoom(0, 'north', grouped.room1);
+
+  // Banc fixe en chêne clair, centré dans la première salle.
+  function addGalleryBench() {
+    const oakMat = new THREE.MeshStandardMaterial({ color: 0xd8bd91, roughness: 0.62 });
+    const bench = new THREE.Group();
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.08, 0.55), oakMat);
+    seat.position.y = 0.41;
+    bench.add(seat);
+    [-1, 1].forEach(xSide => {
+      [-1, 1].forEach(zSide => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.37, 0.07), oakMat);
+        leg.position.set(xSide * 1.05, 0.185, zSide * 0.19);
+        bench.add(leg);
+      });
+    });
+    bench.position.set(0, 0, 10);
+    scene.add(bench);
+  }
+  addGalleryBench();
   const corridorStartZ = room1.endZ, corridorEndZ = corridorStartZ + DOOR_GAP;
   const corridorMat = new THREE.MeshStandardMaterial({ color: WALL_COLOR_SHORT, roughness: 0.85, side: THREE.BackSide });
   const corridor = new THREE.Mesh(new THREE.BoxGeometry(DOOR_GAP, ROOM_H, DOOR_GAP), [corridorMat, corridorMat, ceilingMat, floorMat, invisibleMat, invisibleMat]);
