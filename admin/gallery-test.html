@@ -154,6 +154,7 @@ const LONG_WALL_M = 18, SHORT_WALL_M = 13;
 const REFERENCE_MOYEN_HEIGHT_M = 0.6;
 const EYE_Y = 1.7, ART_CENTER_Y = EYE_Y + 0.15, ROOM_H = 5;
 const WALL_COLOR_LONG = 0x1a2f8f, WALL_COLOR_SHORT = 0xffffff;
+// Ouverture entre les deux salles : dimensions fixes, indépendantes de l'agrandissement des murs.
 const DOOR_GAP = 2.2, DOOR_HEIGHT = 2.6;
 
 function resolveArtwork(artworks, id) { return artworks.find(a => a.id === id) || null; }
