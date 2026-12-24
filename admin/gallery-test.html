@@ -207,7 +207,7 @@ function getVirtualDimensionsMeters(artwork) {
   };
 }
 
-function cameraDistanceForArtwork(virtualDims, category, isMobile) {
+function cameraDistanceForArtwork(virtualDims, category, isMobile, camera) {
   // Distance calculée pour garder toute l'œuvre visible dans le cadre, selon
   // ses dimensions affichées, le champ de vision et le format réel de l'écran.
   const aspect = Math.max(camera.aspect || 1, 0.35);
@@ -363,7 +363,7 @@ function initScene(grouped) {
     if (artwork.image) textureLoader.load(`/assets/images/artworks/${artwork.image}`, tex => { canvasMat.map = tex; canvasMat.color.set(0xffffff); canvasMat.needsUpdate = true; });
 
     mountSpot(wallX + (side === 'west' ? 1.6 : -1.6), z, wallX, z);
-    const dist = cameraDistanceForArtwork(dims, artwork.category, isMobile);
+    const dist = cameraDistanceForArtwork(dims, artwork.category, isMobile, camera);
     const camDist = side === 'west' ? 1 : -1;
     const camPos = new THREE.Vector3(wallX + camDist * dist, EYE_Y, z);
     const lookAt = new THREE.Vector3(wallX, ART_CENTER_Y, z);
@@ -397,7 +397,7 @@ function initScene(grouped) {
     if (artwork.image) textureLoader.load(`/assets/images/artworks/${artwork.image}`, tex => { canvasMat.map = tex; canvasMat.color.set(0xffffff); canvasMat.needsUpdate = true; });
 
     mountSpot(x, wallZ + (side === 'south' ? 1.6 : -1.6), x, wallZ);
-    const dist = cameraDistanceForArtwork(dims, artwork.category, isMobile);
+    const dist = cameraDistanceForArtwork(dims, artwork.category, isMobile, camera);
     const camDist = side === 'south' ? 1 : -1;
     const camPos = new THREE.Vector3(x, EYE_Y, wallZ + camDist * dist);
     const lookAt = new THREE.Vector3(x, ART_CENTER_Y, wallZ);
@@ -598,7 +598,7 @@ function initScene(grouped) {
 
     // Recalculer le cadrage après rotation ou redimensionnement de l'écran.
     allSteps.forEach(step => {
-      const distance = cameraDistanceForArtwork(step.virtualDims, step.virtualDims.category, w <= 768);
+      const distance = cameraDistanceForArtwork(step.virtualDims, step.virtualDims.category, w <= 768, camera);
       step.camPos.copy(step.lookAt).addScaledVector(step.normal, distance);
       step.camPos.y = EYE_Y;
       step.travelPos.copy(step.camPos).addScaledVector(step.normal, 2.4);
