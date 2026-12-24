@@ -107,7 +107,7 @@
     <button id="public-gallery-btn" type="button" disabled style="background:#fff; color:#0b0b0c; border:1px solid #0b0b0c;">Voir la galerie publique</button>
     <span id="save-feedback" style="font-family:'IBM Plex Mono',monospace; font-size:11px;"></span>
   </div>
-  <div class="scale-note">Longueur murale disponible : 119,60 m au total (59,80 m par salle, après déduction des ouvertures). Échelle exacte : 1 m = 40 px · Repères tous les 0,5 m · Chaque rectangle respecte les dimensions réelles de l’œuvre. Chaque œuvre réserve 1 m minimum (ou sa largeur réelle si elle dépasse 1 m), avec 10 cm entre emplacements. Les zones hachurées correspondent aux ouvertures entre les salles.</div>
+  <div class="scale-note">Longueur murale disponible : 119,60 m au total (59,80 m par salle, après déduction des ouvertures). Échelle exacte : 1 m = 40 px · Repères tous les 0,5 m · Chaque rectangle respecte les dimensions réelles de l’œuvre. Chaque œuvre réserve 1 m minimum (ou sa largeur affichée en 3D si elle dépasse 1 m), avec 10 cm entre emplacements. Les zones hachurées correspondent aux ouvertures entre les salles.</div>
   <div id="placement-error" class="placement-error" role="status"></div>
 
   <div class="layout">
@@ -263,10 +263,17 @@
   function artworkWidthM(artwork) {
     return (artwork.shape === 'ronde' ? Number(artwork.diameter_cm || 0) : Number(artwork.width_cm || 0)) / 100;
   }
-  // Chaque œuvre réserve au minimum 1 mètre linéaire.
-  // Si sa largeur réelle dépasse 1 m, sa réservation suit sa largeur réelle.
+  function artworkHeightM(artwork) {
+    return (artwork.shape === 'ronde' ? Number(artwork.diameter_cm || 0) : Number(artwork.height_cm || 0)) / 100;
+  }
+  // Doit rester identique à la règle de présentation 3D, quelle que soit l'orientation.
+  function artworkDisplayScale(artwork) {
+    const w = artworkWidthM(artwork), h = artworkHeightM(artwork);
+    return w > 0 && h > 0 && (w <= 0.50 || h <= 0.50) ? 1.5 : 1;
+  }
+  // La réservation protège l'emprise affichée en 3D et reste au minimum à 1 m.
   function reservedWidthM(artwork) {
-    return Math.max(1, artworkWidthM(artwork));
+    return Math.max(1, artworkWidthM(artwork) * artworkDisplayScale(artwork));
   }
   function footprint(artwork, positionM) {
     const half = reservedWidthM(artwork) / 2;
