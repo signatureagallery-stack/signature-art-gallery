@@ -266,7 +266,7 @@ function initScene(grouped) {
 
   const longMat = new THREE.MeshStandardMaterial({ color: WALL_COLOR_LONG, roughness: 0.85, side: THREE.BackSide });
   const shortMat = new THREE.MeshStandardMaterial({ color: WALL_COLOR_SHORT, roughness: 0.85, side: THREE.BackSide });
-  const ceilingMat = new THREE.MeshStandardMaterial({ color: 0xe4e0d5, roughness: 1, side: THREE.BackSide });
+  const ceilingMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.12, roughness: 1, side: THREE.BackSide });
   // Sol en marbre ivoire clair : veinage discret et finition satinée brillante.
   const marbleCanvas = document.createElement('canvas');
   marbleCanvas.width = marbleCanvas.height = 512;
