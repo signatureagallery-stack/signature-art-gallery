@@ -1,4 +1,23 @@
 {
   "exhibition_slug": "sanatin-duvarlari-yok-my1hzd7r",
-  "placements": []
+  "placements": [
+    {
+      "artwork_id": "art-b1267ad5-6f94-46d4-ab13-5acaa4e78409",
+      "room": "room1",
+      "wall": "south",
+      "position_m": 0.66
+    },
+    {
+      "artwork_id": "art-92c916c8-87b6-4b91-b802-70ada4c1097a",
+      "room": "room1",
+      "wall": "south",
+      "position_m": 1.78
+    },
+    {
+      "artwork_id": "art-a9be6523-097a-4b79-b826-adbb884e9a57",
+      "room": "room1",
+      "wall": "south",
+      "position_m": 2.46
+    }
+  ]
 }
