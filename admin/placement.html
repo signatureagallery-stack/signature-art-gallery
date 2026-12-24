@@ -48,9 +48,9 @@
   .wall-scroll{width:100%; overflow-x:auto; padding-bottom:6px;}
   .wall-surface{
     position:relative; display:block; flex:none; background-color:#f5f3ee;
-    background-image:linear-gradient(to right,rgba(11,11,12,.16) 1px,transparent 1px),linear-gradient(to right,rgba(11,11,12,.07) 1px,transparent 1px);
-    background-size:40px 100%,20px 100%; border:1px solid rgba(11,11,12,.3);
-    height:150px; overflow:hidden;
+    background-image:linear-gradient(to right,rgba(11,11,12,.16) 1px,transparent 1px),linear-gradient(to right,rgba(11,11,12,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(11,11,12,.07) 1px,transparent 1px);
+    background-size:40px 100%,20px 100%,100% 40px; border:1px solid rgba(11,11,12,.3);
+    height:210px; overflow:hidden;
   }
   .wall-surface.dragover{background-color:#efe6f0; border-color:var(--signature);}
   .meter-label{position:absolute;top:3px;transform:translateX(-50%);font:9px 'IBM Plex Mono',monospace;color:#777;pointer-events:none;z-index:1;}
@@ -354,7 +354,7 @@
       const node = document.createElement('div');
       node.className = 'placed' + (isRound ? ' round' : '') + (problem ? ' conflict' : '');
       node.style.width = wPx + 'px';
-      node.style.height = Math.min(112, hPx) + 'px';
+      node.style.height = hPx + 'px';
       node.style.left = leftPx + 'px';
       node.draggable = true;
       node.title = `${artwork.title_fr || artwork.titre_fr || ''} — largeur réelle : ${widthCm} cm — centre : ${p.position_m.toFixed(2)} m${problem ? ' — '+problem : ''}`;
