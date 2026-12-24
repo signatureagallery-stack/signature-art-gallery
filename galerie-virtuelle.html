@@ -388,7 +388,7 @@ function initScene(grouped) {
     mountSpot(wallX + (side === 'west' ? 1.6 : -1.6), z, wallX, z);
     const dist = cameraDistanceForArtwork(dims, artwork.category, isMobile, camera);
     const camDist = side === 'west' ? 1 : -1;
-    const camPos = new THREE.Vector3(wallX + camDist * dist, EYE_Y, z);
+    const camPos = new THREE.Vector3(wallX + camDist * dist, ART_CENTER_Y, z);
     const lookAt = new THREE.Vector3(wallX, ART_CENTER_Y, z);
     const travelPos = camPos.clone(); travelPos.x += camDist * 2.4;
     return { artworkId: artwork.id, camPos, travelPos, lookAt, normal: new THREE.Vector3(camDist, 0, 0), virtualDims: dims };
@@ -422,7 +422,7 @@ function initScene(grouped) {
     mountSpot(x, wallZ + (side === 'south' ? 1.6 : -1.6), x, wallZ);
     const dist = cameraDistanceForArtwork(dims, artwork.category, isMobile, camera);
     const camDist = side === 'south' ? 1 : -1;
-    const camPos = new THREE.Vector3(x, EYE_Y, wallZ + camDist * dist);
+    const camPos = new THREE.Vector3(x, ART_CENTER_Y, wallZ + camDist * dist);
     const lookAt = new THREE.Vector3(x, ART_CENTER_Y, wallZ);
     const travelPos = camPos.clone(); travelPos.z += camDist * 2.4;
     return { artworkId: artwork.id, camPos, travelPos, lookAt, normal: new THREE.Vector3(0, 0, camDist), virtualDims: dims };
@@ -629,7 +629,7 @@ function initScene(grouped) {
     allSteps.forEach(step => {
       const distance = cameraDistanceForArtwork(step.virtualDims, step.virtualDims.category, w <= 768, camera);
       step.camPos.copy(step.lookAt).addScaledVector(step.normal, distance);
-      step.camPos.y = EYE_Y;
+      step.camPos.y = ART_CENTER_Y;
       step.travelPos.copy(step.camPos).addScaledVector(step.normal, 2.4);
     });
     if (!overviewActive && allSteps[stepIndex]) {
