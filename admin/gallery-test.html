@@ -10,10 +10,10 @@
   #mount { width: 100vw; height: 100vh; }
   #topbar { position: fixed; top: 0; left: 0; right: 0; padding: 16px 24px; display: flex; justify-content: space-between; color: rgba(255,255,255,0.7); font-family: monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; pointer-events: none; }
   #controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
-  #controls button { font-family: monospace; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; background: #fff; color: #0b0b0c; border: none; padding: 10px 18px; cursor: pointer; }
+  #controls button { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-family: Arial, sans-serif; font-size: 22px; line-height: 1; background: #fff; color: #0b0b0c; border: none; border-radius: 50%; padding: 0; cursor: pointer; }
   #controls button.secondary { background: rgba(255,255,255,0.9); }
-  #controls button.exit { background: transparent; border: 1px solid rgba(255,255,255,0.4); color: #fff; margin-left: 10px; }
-  #controls button:disabled { opacity: 0.4; cursor: default; }
+  #controls button.exit { background: transparent; border: 1px solid rgba(255,255,255,0.4); color: #fff; margin-left: 10px; font-size: 20px; }
+  #controls button:disabled { opacity: 0.4; cursor: default; }\n  #controls button:focus-visible { outline: 2px solid #e2087a; outline-offset: 3px; }\n  @media (max-width: 600px) { #controls { bottom: 18px; gap: 10px; } #controls button { width: 48px; height: 48px; font-size: 24px; } }
   #error-overlay, #loading-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-family: monospace; font-size: 13px; text-align: center; padding: 24px; background: rgba(0,0,0,0.85); }
   #error-overlay { display: none; color: #ff8080; }
   #diagnostics { position: fixed; top: 60px; left: 24px; background: rgba(0,0,0,0.7); color: #fff; font-family: monospace; font-size: 10px; padding: 10px 12px; max-width: 280px; display: none; }
@@ -115,11 +115,11 @@
   <span id="label-right"></span>
 </div>
 
-<div id="controls">
-  <button id="btn-prev" class="secondary" disabled>Précédent</button>
-  <button id="btn-play" disabled>Play</button>
-  <button id="btn-next" class="secondary" disabled>Suivant</button>
-  <button id="btn-exit" class="exit" disabled>Sortir</button>
+<div id="controls" aria-label="Commandes de visite">
+  <button id="btn-prev" class="secondary" type="button" aria-label="Œuvre précédente" title="Œuvre précédente" disabled>⏮</button>
+  <button id="btn-play" type="button" aria-label="Démarrer la visite" title="Démarrer la visite" disabled>▶</button>
+  <button id="btn-next" class="secondary" type="button" aria-label="Œuvre suivante" title="Œuvre suivante" disabled>⏭</button>
+  <button id="btn-exit" class="exit" type="button" aria-label="Quitter la visite" title="Quitter la visite" disabled>×</button>
 </div>
 
 <script type="importmap">
@@ -569,7 +569,7 @@ function initScene(grouped) {
     updatePlayBtn();
     window.location.href = `/admin/placement.html?slug=${encodeURIComponent(exhibitionSlug)}`;
   };
-  function updatePlayBtn() { document.getElementById('btn-play').textContent = playing ? 'Pause' : 'Play'; }
+  function updatePlayBtn() { const button = document.getElementById('btn-play'); button.textContent = playing ? 'Ⅱ' : '▶'; button.setAttribute('aria-label', playing ? 'Mettre la visite en pause' : 'Reprendre la visite'); button.title = playing ? 'Pause' : 'Lecture'; }
 
   let lastAdvance = performance.now();
   function animate(now) {
