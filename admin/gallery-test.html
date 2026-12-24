@@ -150,7 +150,7 @@ document.getElementById('label-right').textContent = exhibitionSlug;
 
 const ROOM_ORDER = ['room1', 'room2'];
 const WALL_ORDER = ['south', 'west', 'east', 'north'];
-const LONG_WALL_M = 14, SHORT_WALL_M = 9;
+const LONG_WALL_M = 18, SHORT_WALL_M = 13;
 const REFERENCE_MOYEN_HEIGHT_M = 0.6;
 const EYE_Y = 1.7, ART_CENTER_Y = EYE_Y + 0.15, ROOM_H = 5;
 const WALL_COLOR_LONG = 0x1a2f8f, WALL_COLOR_SHORT = 0xffffff;
@@ -392,7 +392,7 @@ function initScene(grouped) {
 
   // Vue d'accueil depuis l'entrée : mur frontal et deux murs latéraux.
   // La visite de la première œuvre commence avec Suivant ou Play.
-  camera.position.set(0, 1.7, 13.5);
+  camera.position.set(0, 1.7, 17.5);
   camera.lookAt(0, 1.7, 0);
   document.getElementById('label-left').textContent = 'Vue d’ensemble de la galerie';
 
