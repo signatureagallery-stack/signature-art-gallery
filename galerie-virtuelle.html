@@ -566,10 +566,12 @@ function initScene(grouped) {
   document.getElementById('btn-prev').onclick = () => {
     if (overviewActive || allSteps.length === 0) return;
     goToStep(stepIndex - 1, false);
+    lastAdvance = performance.now();
   };
   document.getElementById('btn-next').onclick = () => {
     if (allSteps.length === 0) return;
     goToStep(overviewActive ? 0 : stepIndex + 1, false);
+    lastAdvance = performance.now();
   };
   document.getElementById('btn-play').onclick = () => {
     if (allSteps.length === 0) return;
@@ -595,9 +597,10 @@ function initScene(grouped) {
   function animate(now) {
     requestAnimationFrame(animate);
     if (playing && now - lastAdvance > AUTO_ADVANCE_INTERVAL) {
-      goToStep(stepIndex + 1, false);
-      lastAdvance = now;
-      if (stepIndex === allSteps.length - 1) { playing = false; updatePlayBtn(); }
+      if (stepIndex < allSteps.length - 1) {
+        goToStep(stepIndex + 1, false);
+        lastAdvance = now;
+      } else { playing = false; updatePlayBtn(); }
     }
     if (transition.active) {
       const t = Math.min(1, (now - transition.startTime) / transition.duration);
