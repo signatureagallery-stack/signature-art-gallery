@@ -413,10 +413,9 @@ function initScene(grouped) {
   scene.add(corridor);
   buildGalleryRoom(corridorEndZ, 'south', grouped.room2);
 
-  // Vue initiale depuis le fond de la première salle, orientée vers le mur sud.
-  // Le cadrage montre le mur frontal ainsi que les murs gauche et droit.
-  // La visite des œuvres commence uniquement lorsque l'utilisateur choisit Suivant ou Play.
-  camera.position.set(0, 3.2, 10.5);
+  // Vue d'accueil depuis l'entrée de la première salle : mur frontal et deux murs latéraux.
+  // La caméra reste à hauteur des yeux ; Suivant ou Play lance ensuite la visite de la première œuvre.
+  camera.position.set(0, 1.7, 13.5);
   camera.lookAt(0, 1.7, 0);
   document.getElementById('label-left').textContent = ficheLabels.overview;
 
