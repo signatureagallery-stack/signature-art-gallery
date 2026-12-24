@@ -208,8 +208,17 @@ function getVirtualDimensionsMeters(artwork) {
 }
 
 function cameraDistanceForArtwork(virtualDims, category, isMobile) {
-  // Distance de visite stable : la taille réelle de l'œuvre ne sert pas à la redimensionner.
-  return isMobile ? 2.3 : 4.0;
+  // Distance calculée pour garder toute l'œuvre visible dans le cadre, selon
+  // ses dimensions affichées, le champ de vision et le format réel de l'écran.
+  const aspect = Math.max(camera.aspect || 1, 0.35);
+  const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+  const halfHeightNeeded = Math.max(
+    virtualDims.heightM / 2,
+    virtualDims.widthM / (2 * aspect)
+  );
+  const fitMargin = 1.18;
+  const distance = (halfHeightNeeded * fitMargin) / Math.tan(verticalFov / 2);
+  return Math.max(isMobile ? 1.35 : 1.25, distance);
 }
 async function boot() {
   let artworks, placements;
@@ -356,7 +365,10 @@ function initScene(grouped) {
     mountSpot(wallX + (side === 'west' ? 1.6 : -1.6), z, wallX, z);
     const dist = cameraDistanceForArtwork(dims, artwork.category, isMobile);
     const camDist = side === 'west' ? 1 : -1;
-    return { artworkId: artwork.id, camPos: new THREE.Vector3(wallX + camDist * dist, EYE_Y, z), lookAt: new THREE.Vector3(wallX, ART_CENTER_Y, z) };
+    const camPos = new THREE.Vector3(wallX + camDist * dist, EYE_Y, z);
+    const lookAt = new THREE.Vector3(wallX, ART_CENTER_Y, z);
+    const travelPos = camPos.clone(); travelPos.x += camDist * 2.4;
+    return { artworkId: artwork.id, camPos, travelPos, lookAt, normal: new THREE.Vector3(camDist, 0, 0), virtualDims: dims };
   }
 
   function placeOnZWallReal(entry, wallZ, xOrigin, side) {
@@ -387,7 +399,10 @@ function initScene(grouped) {
     mountSpot(x, wallZ + (side === 'south' ? 1.6 : -1.6), x, wallZ);
     const dist = cameraDistanceForArtwork(dims, artwork.category, isMobile);
     const camDist = side === 'south' ? 1 : -1;
-    return { artworkId: artwork.id, camPos: new THREE.Vector3(x, EYE_Y, wallZ + camDist * dist), lookAt: new THREE.Vector3(x, ART_CENTER_Y, wallZ) };
+    const camPos = new THREE.Vector3(x, EYE_Y, wallZ + camDist * dist);
+    const lookAt = new THREE.Vector3(x, ART_CENTER_Y, wallZ);
+    const travelPos = camPos.clone(); travelPos.z += camDist * 2.4;
+    return { artworkId: artwork.id, camPos, travelPos, lookAt, normal: new THREE.Vector3(0, 0, camDist), virtualDims: dims };
   }
 
   function buildGalleryRoom(zOrigin, connecting, wallContents) {
@@ -457,25 +472,63 @@ function initScene(grouped) {
     }
   });
 
-  const TRANSITION_DURATION = 3200, OBSERVE_PAUSE = 2600, AUTO_ADVANCE_INTERVAL = TRANSITION_DURATION + OBSERVE_PAUSE;
+  const RETREAT_DURATION = 850, TRAVEL_DURATION = 1500, APPROACH_DURATION = 1100;
+  const OBSERVE_PAUSE = 2800;
+  const AUTO_ADVANCE_INTERVAL = RETREAT_DURATION + TRAVEL_DURATION + APPROACH_DURATION + OBSERVE_PAUSE;
   const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const transition = { active: false, startTime: 0, fromPos: new THREE.Vector3(), toPos: new THREE.Vector3(), fromQuat: new THREE.Quaternion(), toQuat: new THREE.Quaternion() };
+  const transition = {
+    active: false, segments: [], segmentIndex: 0, startTime: 0,
+    duration: 0, fromPos: new THREE.Vector3(), toPos: new THREE.Vector3(),
+    fromQuat: new THREE.Quaternion(), toQuat: new THREE.Quaternion()
+  };
   let stepIndex = 0, playing = false, overviewActive = true;
 
   function quaternionFor(pos, look) { const m = new THREE.Matrix4(); m.lookAt(pos, look, camera.up); return new THREE.Quaternion().setFromRotationMatrix(m); }
 
+  function beginTransitionSegment(now) {
+    const segment = transition.segments[transition.segmentIndex];
+    if (!segment) { transition.active = false; return; }
+    transition.fromPos.copy(camera.position);
+    transition.fromQuat.copy(camera.quaternion);
+    transition.toPos.copy(segment.position);
+    transition.toQuat.copy(segment.quaternion);
+    transition.duration = segment.duration;
+    transition.startTime = now;
+    transition.active = true;
+  }
+
   function goToStep(index, instant) {
     if (allSteps.length === 0) return;
-    overviewActive = false;
+    const wasOverview = overviewActive;
+    const previousStep = wasOverview ? null : allSteps[stepIndex];
     stepIndex = Math.max(0, Math.min(allSteps.length - 1, index));
+    overviewActive = false;
     const step = allSteps[stepIndex];
-    const toQuat = quaternionFor(step.camPos, step.lookAt);
-    if (instant) { camera.position.copy(step.camPos); camera.quaternion.copy(toQuat); transition.active = false; }
-    else {
-      transition.fromPos.copy(camera.position); transition.fromQuat.copy(camera.quaternion);
-      transition.toPos.copy(step.camPos); transition.toQuat.copy(toQuat);
-      transition.startTime = performance.now(); transition.active = true;
+    const closeQuat = quaternionFor(step.camPos, step.lookAt);
+
+    if (instant) {
+      camera.position.copy(step.camPos);
+      camera.quaternion.copy(closeQuat);
+      transition.active = false;
+      transition.segments = [];
+    } else {
+      transition.segments = [];
+      transition.segmentIndex = 0;
+      const addSegment = (position, lookAt, duration) => {
+        transition.segments.push({ position: position.clone(), quaternion: quaternionFor(position, lookAt), duration });
+      };
+
+      if (!wasOverview && previousStep && previousStep !== step) {
+        // Reculer, rejoindre la prochaine œuvre à distance, puis s'en approcher.
+        addSegment(previousStep.travelPos, previousStep.lookAt, RETREAT_DURATION);
+        addSegment(step.travelPos, step.lookAt, TRAVEL_DURATION);
+        addSegment(step.camPos, step.lookAt, APPROACH_DURATION);
+      } else {
+        addSegment(step.camPos, step.lookAt, 2400);
+      }
+      beginTransitionSegment(performance.now());
     }
+
     document.getElementById('label-left').textContent = `Œuvre ${stepIndex + 1} / ${allSteps.length} — ${step.artworkId}`;
     updateNavButtons();
   }
@@ -516,15 +569,22 @@ function initScene(grouped) {
   function animate(now) {
     requestAnimationFrame(animate);
     if (playing && now - lastAdvance > AUTO_ADVANCE_INTERVAL) {
-      goToStep(stepIndex + 1, false); lastAdvance = now;
+      goToStep(stepIndex + 1, false);
+      lastAdvance = now;
       if (stepIndex === allSteps.length - 1) { playing = false; updatePlayBtn(); }
     }
     if (transition.active) {
-      const t = Math.min(1, (now - transition.startTime) / TRANSITION_DURATION);
+      const t = Math.min(1, (now - transition.startTime) / transition.duration);
       const eased = easeInOutCubic(t);
       camera.position.lerpVectors(transition.fromPos, transition.toPos, eased);
       camera.quaternion.slerpQuaternions(transition.fromQuat, transition.toQuat, eased);
-      if (t >= 1) transition.active = false;
+      if (t >= 1) {
+        camera.position.copy(transition.toPos);
+        camera.quaternion.copy(transition.toQuat);
+        transition.segmentIndex += 1;
+        if (transition.segmentIndex < transition.segments.length) beginTransitionSegment(now);
+        else { transition.active = false; transition.segments = []; }
+      }
     }
     renderer.render(scene, camera);
   }
@@ -532,7 +592,24 @@ function initScene(grouped) {
 
   window.addEventListener('resize', () => {
     const w = mount.clientWidth, h = mount.clientHeight;
-    camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+
+    // Recalculer le cadrage après rotation ou redimensionnement de l'écran.
+    allSteps.forEach(step => {
+      const distance = cameraDistanceForArtwork(step.virtualDims, step.virtualDims.category, w <= 768);
+      step.camPos.copy(step.lookAt).addScaledVector(step.normal, distance);
+      step.camPos.y = EYE_Y;
+      step.travelPos.copy(step.camPos).addScaledVector(step.normal, 2.4);
+    });
+    if (!overviewActive && allSteps[stepIndex]) {
+      transition.active = false;
+      transition.segments = [];
+      const currentStep = allSteps[stepIndex];
+      camera.position.copy(currentStep.camPos);
+      camera.quaternion.copy(quaternionFor(currentStep.camPos, currentStep.lookAt));
+    }
   });
 }
 
