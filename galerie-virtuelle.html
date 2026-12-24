@@ -226,7 +226,16 @@ function getRealDimensionsMeters(artwork) {
 // ne modifie jamais l'emprise physique de l'œuvre sur le mur.
 function getVirtualDimensionsMeters(artwork) {
   const dims = getRealDimensionsMeters(artwork);
-  return { ...dims, category: artwork.category || 'moyen', incomplete: !(dims.widthM > 0 && dims.heightM > 0) };
+  // Présentation 3D : agrandissement proportionnel uniquement si la largeur réelle <= 50 cm.
+  const displayScale = dims.widthM > 0 && dims.widthM <= 0.50 ? 1.5 : 1;
+  return {
+    ...dims,
+    widthM: dims.widthM * displayScale,
+    heightM: dims.heightM * displayScale,
+    displayScale,
+    category: artwork.category || 'moyen',
+    incomplete: !(dims.widthM > 0 && dims.heightM > 0)
+  };
 }
 
 function cameraDistanceForArtwork(virtualDims, category, isMobile) {
