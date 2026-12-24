@@ -177,48 +177,28 @@ function buildWallContents(placements, artworks) {
   return { grouped, missing };
 }
 function getRealDimensionsMeters(artwork) {
-  if (artwork.shape === 'ronde') { const d = (artwork.diameter_cm || 0) / 100; return { shape: 'ronde', diameterM: d, widthM: d, heightM: d }; }
-  return { shape: 'rectangulaire', widthM: (artwork.width_cm || 0) / 100, heightM: (artwork.height_cm || 0) / 100 };
+  if (artwork.shape === 'ronde') {
+    const d = Number(artwork.diameter_cm || 0) / 100;
+    return { shape: 'ronde', diameterM: d, widthM: d, heightM: d };
+  }
+  return {
+    shape: 'rectangulaire',
+    widthM: Number(artwork.width_cm || 0) / 100,
+    heightM: Number(artwork.height_cm || 0) / 100
+  };
 }
 
-// Tailles virtuelles Petit/Moyen/Grand — reprises telles quelles du prototype existant.
-const SIZE_SPECS = { petit: { w: 0.9, h: 1.2 }, moyen: { w: 1.3, h: 1.7 }, grand: { w: 1.7, h: 2.2 } };
-
-// Dimension d'AFFICHAGE (Three.js) — catégorie lue depuis artwork.category
-// (déjà calculée par la Partie 2, jamais recalculée ici). Ratio réel
-// toujours conservé exactement.
+// Dimensions d'affichage strictement réelles : la catégorie Petit/Moyen/Grand
+// ne modifie jamais l'emprise physique de l'œuvre sur le mur.
 function getVirtualDimensionsMeters(artwork) {
-  const category = artwork.category || 'moyen';
-  const spec = SIZE_SPECS[category] || SIZE_SPECS.moyen;
-  if (artwork.shape === 'ronde') {
-    const d = spec.h;
-    return { shape: 'ronde', diameterM: d, widthM: d, heightM: d, category };
-  }
-  const realW = artwork.width_cm || 0, realH = artwork.height_cm || 0;
-  if (realW === 0 || realH === 0) return { shape: 'rectangulaire', widthM: spec.w, heightM: spec.h, category, incomplete: true };
-  const virtualMax = Math.max(spec.w, spec.h), realMax = Math.max(realW, realH);
-  const scaleFactor = virtualMax / realMax;
-  return { shape: 'rectangulaire', widthM: realW * scaleFactor, heightM: realH * scaleFactor, category };
+  const dims = getRealDimensionsMeters(artwork);
+  return { ...dims, category: artwork.category || 'moyen', incomplete: !(dims.widthM > 0 && dims.heightM > 0) };
 }
 
 function cameraDistanceForArtwork(virtualDims, category, isMobile) {
-  const base = isMobile ? 2.3 : 4.0;
-  let dist = base;
-  if (category === 'grand') {
-    const refHeight = virtualDims.shape === 'ronde' ? virtualDims.diameterM : virtualDims.heightM;
-    dist = base * (refHeight / SIZE_SPECS.moyen.h);
-  }
-  // Marge de sécurité uniquement pour une œuvre RONDE affichée en MOBILE :
-  // le diamètre virtuel occupait toute la hauteur de cadrage sans marge
-  // horizontale suffisante, coupant les bords du cercle. Ne touche ni aux
-  // œuvres rectangulaires, ni au cadrage desktop.
-  if (isMobile && virtualDims.shape === 'ronde') {
-    const ROUND_MOBILE_SAFETY_MARGIN = 1.60;
-    dist *= ROUND_MOBILE_SAFETY_MARGIN;
-  }
-  return dist;
+  // Distance de visite stable : la taille réelle de l'œuvre ne sert pas à la redimensionner.
+  return isMobile ? 2.3 : 4.0;
 }
-
 async function boot() {
   let artworks, placements;
   try {
