@@ -102,7 +102,7 @@
     <button id="public-gallery-btn" type="button" disabled style="background:#fff; color:#0b0b0c; border:1px solid #0b0b0c;">Voir la galerie publique</button>
     <span id="save-feedback" style="font-family:'IBM Plex Mono',monospace; font-size:11px;"></span>
   </div>
-  <div class="scale-note">Échelle exacte : 1 m = 40 px · Repères tous les 0,5 m · Chaque rectangle respecte les dimensions réelles de l’œuvre. Espace minimal entre œuvres : 10 cm. Les zones hachurées correspondent aux ouvertures entre les salles.</div>
+  <div class="scale-note">Longueur murale disponible : 119,60 m au total (59,80 m par salle, après déduction des ouvertures). Échelle exacte : 1 m = 40 px · Repères tous les 0,5 m · Chaque rectangle respecte les dimensions réelles de l’œuvre. Espace minimal entre œuvres : 10 cm. Les zones hachurées correspondent aux ouvertures entre les salles.</div>
   <div id="placement-error" class="placement-error" role="status"></div>
 
   <div class="layout">
@@ -294,7 +294,7 @@
         <h2>${ROOM_LABEL[room]}</h2>
         ${WALL_ORDER.map(wall => `
           <div class="wall-strip">
-            <div class="wall-label">${WALL_LABEL[wall]} — ${WALL_LENGTH_M[wall]} m linéaires</div>
+            <div class="wall-label">${WALL_LABEL[wall]} — ${WALL_LENGTH_M[wall]} m ${isDoorWall(room,wall) ? '(10,80 m utiles — ouverture centrale de 2,20 m)' : 'utilisables'}</div>
             <div class="wall-scroll">
               <div class="wall-surface" data-room="${room}" data-wall="${wall}" style="width:${WALL_LENGTH_M[wall] * PX_PER_M}px;">
                 ${Array.from({length:WALL_LENGTH_M[wall]+1},(_,m)=>`<span class="meter-label" style="left:${m*PX_PER_M}px">${m} m</span>`).join('')}
