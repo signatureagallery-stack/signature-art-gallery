@@ -43,19 +43,25 @@
 
   .room-block{margin-bottom:36px;}
   .room-block h2{font-family:'Fraunces',serif; font-size:20px; margin-bottom:14px;}
-  .wall-strip{margin-bottom:18px;}
-  .wall-strip .wall-label{font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; opacity:0.5; margin-bottom:6px;}
+  .wall-strip{margin-bottom:22px;}
+  .wall-strip .wall-label{font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; opacity:0.7; margin-bottom:6px;}
+  .wall-scroll{width:100%; overflow-x:auto; padding-bottom:6px;}
   .wall-surface{
-    position:relative; background:#f5f3ee; border:1px dashed rgba(11,11,12,0.25);
-    height:130px; overflow:visible;
+    position:relative; display:block; flex:none; background-color:#f5f3ee;
+    background-image:linear-gradient(to right,rgba(11,11,12,.16) 1px,transparent 1px),linear-gradient(to right,rgba(11,11,12,.07) 1px,transparent 1px);
+    background-size:40px 100%,20px 100%; border:1px solid rgba(11,11,12,.3);
+    height:150px; overflow:hidden;
   }
-  .wall-surface.dragover{ background:#efe6f0; border-color:var(--signature); }
-
+  .wall-surface.dragover{background-color:#efe6f0; border-color:var(--signature);}
+  .meter-label{position:absolute;top:3px;transform:translateX(-50%);font:9px 'IBM Plex Mono',monospace;color:#777;pointer-events:none;z-index:1;}
+  .door-zone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(226,8,122,.12),rgba(226,8,122,.12) 5px,rgba(226,8,122,.22) 5px,rgba(226,8,122,.22) 10px);border-left:1px solid #e2087a;border-right:1px solid #e2087a;pointer-events:none;z-index:1;}
+  .door-label{position:absolute;top:48px;left:50%;transform:translateX(-50%);font:9px 'IBM Plex Mono',monospace;color:#9b0754;white-space:nowrap;}
   .placed{
-    position:absolute; bottom:8px; background:#fff; border:1px solid rgba(11,11,12,0.35);
+    position:absolute; bottom:8px; z-index:2; background:#fff; border:1px solid rgba(11,11,12,.55);
     cursor:grab; display:flex; align-items:flex-end; justify-content:center;
-    box-shadow:0 2px 6px rgba(0,0,0,0.08);
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
   }
+  .placed.conflict{border:2px solid #b3261e;background:#ffe5e5;}
   .placed.round{border-radius:50%;}
   .placed .remove-btn{
     position:absolute; top:-10px; right:-10px; width:18px; height:18px; border-radius:50%;
@@ -68,7 +74,8 @@
   .order-panel ol{padding-left:20px; font-size:13px; line-height:1.9;}
   .order-panel .empty{opacity:0.4; font-size:13px;}
 
-  .scale-note{font-family:'IBM Plex Mono',monospace; font-size:10px; opacity:0.45; margin:-10px 0 20px;}
+  .scale-note{font-family:'IBM Plex Mono',monospace; font-size:10px; opacity:.65; margin:-10px 0 20px;line-height:1.7;}
+  .placement-error{font:11px 'IBM Plex Mono',monospace;color:#b3261e;min-height:16px;margin-top:8px;}
 </style>
 </head>
 <body>
@@ -95,7 +102,8 @@
     <button id="public-gallery-btn" type="button" disabled style="background:#fff; color:#0b0b0c; border:1px solid #0b0b0c;">Voir la galerie publique</button>
     <span id="save-feedback" style="font-family:'IBM Plex Mono',monospace; font-size:11px;"></span>
   </div>
-  <div class="scale-note">Échelle : 1 m ≈ 40 px. Placement libre — aucun nombre maximal d'œuvres par mur.</div>
+  <div class="scale-note">Échelle exacte : 1 m = 40 px · Repères tous les 0,5 m · Chaque rectangle respecte les dimensions réelles de l’œuvre. Espace minimal entre œuvres : 10 cm. Les zones hachurées correspondent aux ouvertures entre les salles.</div>
+  <div id="placement-error" class="placement-error" role="status"></div>
 
   <div class="layout">
     <div class="library">
@@ -239,6 +247,46 @@
     });
   }
 
+  const DOOR_GAP_M = 2.2;
+  const EDGE_CLEARANCE_M = 0.05;
+  const ARTWORK_GAP_M = 0.10;
+  const GRID_STEP_M = 0.05;
+
+  function isDoorWall(room, wall) {
+    return (room === 'room1' && wall === 'north') || (room === 'room2' && wall === 'south');
+  }
+  function artworkWidthM(artwork) {
+    return (artwork.shape === 'ronde' ? Number(artwork.diameter_cm || 0) : Number(artwork.width_cm || 0)) / 100;
+  }
+  function footprint(artwork, positionM) {
+    const half = artworkWidthM(artwork) / 2;
+    return { left: positionM - half, right: positionM + half };
+  }
+  function placementProblem(artwork, room, wall, positionM, ignoreArtworkId) {
+    const length = WALL_LENGTH_M[wall];
+    const fp = footprint(artwork, positionM);
+    if (!(artworkWidthM(artwork) > 0)) return 'Dimensions manquantes : renseignez la largeur réelle de cette œuvre.';
+    if (fp.left < EDGE_CLEARANCE_M || fp.right > length - EDGE_CLEARANCE_M) return 'L’œuvre dépasse du mur ou se trouve trop près de son extrémité.';
+    if (isDoorWall(room, wall)) {
+      const doorStart = (length - DOOR_GAP_M) / 2;
+      const doorEnd = doorStart + DOOR_GAP_M;
+      if (fp.left < doorEnd + EDGE_CLEARANCE_M && fp.right > doorStart - EDGE_CLEARANCE_M) return 'Cette position empiète sur l’ouverture de 2,20 m entre les salles.';
+    }
+    for (const other of placements) {
+      if (other.artwork_id === ignoreArtworkId || other.room !== room || other.wall !== wall) continue;
+      const otherArtwork = artworkById(other.artwork_id);
+      if (!otherArtwork) continue;
+      const otherFp = footprint(otherArtwork, other.position_m);
+      if (fp.left < otherFp.right + ARTWORK_GAP_M && fp.right > otherFp.left - ARTWORK_GAP_M) {
+        return 'Chevauchement : gardez au moins 10 cm entre les deux œuvres.';
+      }
+    }
+    return '';
+  }
+  function setPlacementMessage(message) {
+    document.getElementById('placement-error').textContent = message || '';
+  }
+
   function buildRoomsDom() {
     const wrap = document.getElementById('rooms-wrap');
     wrap.innerHTML = ROOM_ORDER.map(room => `
@@ -246,18 +294,22 @@
         <h2>${ROOM_LABEL[room]}</h2>
         ${WALL_ORDER.map(wall => `
           <div class="wall-strip">
-            <div class="wall-label">${WALL_LABEL[wall]} — ${WALL_LENGTH_M[wall]} m</div>
-            <div class="wall-surface" data-room="${room}" data-wall="${wall}"
-                 style="width:${WALL_LENGTH_M[wall] * PX_PER_M}px; max-width:100%;"></div>
+            <div class="wall-label">${WALL_LABEL[wall]} — ${WALL_LENGTH_M[wall]} m linéaires</div>
+            <div class="wall-scroll">
+              <div class="wall-surface" data-room="${room}" data-wall="${wall}" style="width:${WALL_LENGTH_M[wall] * PX_PER_M}px;">
+                ${Array.from({length:WALL_LENGTH_M[wall]+1},(_,m)=>`<span class="meter-label" style="left:${m*PX_PER_M}px">${m} m</span>`).join('')}
+                ${isDoorWall(room,wall) ? `<div class="door-zone" style="left:${((WALL_LENGTH_M[wall]-DOOR_GAP_M)/2)*PX_PER_M}px;width:${DOOR_GAP_M*PX_PER_M}px"><span class="door-label">OUVERTURE 2,20 m</span></div>` : ''}
+              </div>
+            </div>
           </div>
         `).join('')}
       </div>
     `).join('');
 
     wrap.querySelectorAll('.wall-surface').forEach(surface => {
-      surface.addEventListener('dragover', (e) => { e.preventDefault(); surface.classList.add('dragover'); });
+      surface.addEventListener('dragover', e => { e.preventDefault(); surface.classList.add('dragover'); });
       surface.addEventListener('dragleave', () => surface.classList.remove('dragover'));
-      surface.addEventListener('drop', (e) => {
+      surface.addEventListener('drop', e => {
         e.preventDefault();
         surface.classList.remove('dragover');
         const raw = e.dataTransfer.getData('text/plain');
@@ -265,30 +317,26 @@
         const payload = JSON.parse(raw);
         const rect = surface.getBoundingClientRect();
         const offsetX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-        const positionM = Math.round((offsetX / PX_PER_M) * 100) / 100;
-        const room = surface.dataset.room;
-        const wall = surface.dataset.wall;
-
-        if (payload.type === 'new') {
-          if (placements.some(p => p.artwork_id === payload.artwork_id)) {
-            const existing = placements.find(p => p.artwork_id === payload.artwork_id);
-            existing.room = room; existing.wall = wall; existing.position_m = positionM;
-          } else {
-            placements.push({ artwork_id: payload.artwork_id, room, wall, position_m: positionM });
-          }
-        } else if (payload.type === 'move') {
-          const p = placements[payload.index];
-          if (p) { p.room = room; p.wall = wall; p.position_m = positionM; }
-        }
-        renderLibrary();
-        renderPlacements();
-        renderOrder();
+        const positionM = Math.round((offsetX / PX_PER_M) / GRID_STEP_M) * GRID_STEP_M;
+        const room = surface.dataset.room, wall = surface.dataset.wall;
+        const artworkId = payload.artwork_id || (placements[payload.index] && placements[payload.index].artwork_id);
+        const artwork = artworkById(artworkId);
+        if (!artwork) return;
+        const problem = placementProblem(artwork, room, wall, positionM, artworkId);
+        if (problem) { setPlacementMessage(problem); return; }
+        const existing = placements.find(p => p.artwork_id === artworkId);
+        if (existing) { existing.room = room; existing.wall = wall; existing.position_m = positionM; }
+        else placements.push({ artwork_id: artworkId, room, wall, position_m: positionM });
+        setPlacementMessage('');
+        renderLibrary(); renderPlacements(); renderOrder();
       });
     });
   }
 
   function renderPlacements() {
-    document.querySelectorAll('.wall-surface').forEach(s => { s.innerHTML = ''; });
+    document.querySelectorAll('.wall-surface').forEach(s => {
+      s.querySelectorAll('.placed').forEach(n => n.remove());
+    });
     placements.forEach((p, index) => {
       const artwork = artworkById(p.artwork_id);
       if (!artwork) return;
@@ -298,28 +346,28 @@
       const isRound = artwork.shape === 'ronde';
       const widthCm = isRound ? artwork.diameter_cm : artwork.width_cm;
       const heightCm = isRound ? artwork.diameter_cm : artwork.height_cm;
-      const wPx = Math.max(14, (widthCm / 100) * PX_PER_M);
-      const hPx = Math.max(14, (heightCm / 100) * PX_PER_M);
+      const wPx = Math.max(1, (Number(widthCm || 0) / 100) * PX_PER_M);
+      const hPx = Math.max(1, (Number(heightCm || 0) / 100) * PX_PER_M);
       const leftPx = p.position_m * PX_PER_M - wPx / 2;
+      const problem = placementProblem(artwork, p.room, p.wall, p.position_m, p.artwork_id);
 
       const node = document.createElement('div');
-      node.className = 'placed' + (isRound ? ' round' : '');
+      node.className = 'placed' + (isRound ? ' round' : '') + (problem ? ' conflict' : '');
       node.style.width = wPx + 'px';
-      node.style.height = hPx + 'px';
+      node.style.height = Math.min(112, hPx) + 'px';
       node.style.left = leftPx + 'px';
       node.draggable = true;
-      node.title = `${artwork.titre_fr || ''} — ${p.position_m} m`;
+      node.title = `${artwork.title_fr || artwork.titre_fr || ''} — largeur réelle : ${widthCm} cm — centre : ${p.position_m.toFixed(2)} m${problem ? ' — '+problem : ''}`;
       node.innerHTML = `<span class="remove-btn" data-index="${index}">×</span>`;
-
-      node.addEventListener('dragstart', (e) => {
-        e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'move', index }));
+      node.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('text/plain', JSON.stringify({ type: 'move', index, artwork_id: p.artwork_id }));
       });
-      node.querySelector('.remove-btn').addEventListener('click', (e) => {
+      node.querySelector('.remove-btn').addEventListener('click', e => {
         e.stopPropagation();
         placements.splice(index, 1);
+        setPlacementMessage('');
         renderLibrary(); renderPlacements(); renderOrder();
       });
-
       surface.appendChild(node);
     });
   }
@@ -362,6 +410,11 @@
       });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || 'Erreur inconnue');
+      const invalid = placements.map(p => {
+        const a = artworkById(p.artwork_id);
+        return a ? placementProblem(a, p.room, p.wall, p.position_m, p.artwork_id) : 'Une œuvre du placement est introuvable dans la bibliothèque.';
+      }).filter(Boolean);
+      if (invalid.length) throw new Error('Enregistrement bloqué : ' + invalid[0]);
       feedback.textContent = 'Placement enregistré.';
       feedback.style.color = '#1a7a3c';
     } catch (err) {
