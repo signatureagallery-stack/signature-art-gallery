@@ -5,13 +5,13 @@
       "artwork_id": "art-8d2e379f-76a0-495c-aa1d-d597ca44b1b1",
       "room": "room1",
       "wall": "south",
-      "position_m": 8.18
+      "position_m": 7.13
     },
     {
       "artwork_id": "art-a7c1b032-df19-4bc0-900a-8bb23bb9bc7b",
       "room": "room1",
-      "wall": "west",
-      "position_m": 0.41
+      "wall": "south",
+      "position_m": 8.58
     },
     {
       "artwork_id": "art-fd0b5b19-0901-4727-b146-8d5ca62dcc3c",
@@ -23,19 +23,19 @@
       "artwork_id": "art-75e9815e-25f6-4e43-831e-4c98b6b25256",
       "room": "room1",
       "wall": "south",
-      "position_m": 2.48
+      "position_m": 2.16
     },
     {
       "artwork_id": "art-0035eaee-fcc4-4ffa-9966-d7cf7fe07b13",
       "room": "room1",
       "wall": "south",
-      "position_m": 4.58
+      "position_m": 5.56
     },
     {
       "artwork_id": "art-84e873bf-c5e9-4a56-a419-2d1df583f9b8",
       "room": "room1",
       "wall": "south",
-      "position_m": 6.46
+      "position_m": 3.78
     },
     {
       "artwork_id": "art-a9be6523-097a-4b79-b826-adbb884e9a57",
