@@ -21,7 +21,7 @@ module.exports = async function shopDashboard(req, res) {
           COUNT(*) FILTER (WHERE request_type = 'commande')::integer AS purchase_requests,
           COUNT(*) FILTER (WHERE request_type = 'offre')::integer AS offers,
           COUNT(*) FILTER (WHERE status = 'terminee')::integer AS completed_sales,
-          COUNT(DISTINCT COALESCE(NULLIF(LOWER(TRIM(customer_email)), ''), NULLIF(regexp_replace(customer_phone, '\\\\D', '', 'g'), '')))::integer AS collector_contacts
+          COUNT(DISTINCT COALESCE(NULLIF(LOWER(TRIM(customer_email)), ''), NULLIF(regexp_replace(customer_phone, '[^0-9]', '', 'g'), '')))::integer AS collector_contacts
           FROM sales_requests\`),
         getProducts()
       ]);
@@ -47,9 +47,9 @@ module.exports = async function shopDashboard(req, res) {
       const result = await queryDb(\`WITH ranked AS (
         SELECT id, customer_name, customer_phone, customer_email, country, city, created_at,
           COALESCE(NULLIF(LOWER(TRIM(customer_email)), ''),
-          NULLIF(regexp_replace(customer_phone, '\\\\D', '', 'g'), ''), id::text) AS contact_key,
+          NULLIF(regexp_replace(customer_phone, '[^0-9]', '', 'g'), ''), id::text) AS contact_key,
           ROW_NUMBER() OVER (PARTITION BY COALESCE(NULLIF(LOWER(TRIM(customer_email)), ''),
-          NULLIF(regexp_replace(customer_phone, '\\\\D', '', 'g'), ''), id::text)
+          NULLIF(regexp_replace(customer_phone, '[^0-9]', '', 'g'), ''), id::text)
           ORDER BY created_at DESC) AS row_number
         FROM sales_requests
       )
