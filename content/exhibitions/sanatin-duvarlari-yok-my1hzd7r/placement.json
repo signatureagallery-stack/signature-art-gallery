@@ -54,6 +54,24 @@
       "room": "room1",
       "wall": "south",
       "position_m": 7.7
+    },
+    {
+      "artwork_id": "art-3941f466-f1f8-4833-aff3-6f55f355858e",
+      "room": "room1",
+      "wall": "west",
+      "position_m": 0.55
+    },
+    {
+      "artwork_id": "art-274543cc-9524-47b6-a570-bf48d3170268",
+      "room": "room1",
+      "wall": "west",
+      "position_m": 1.75
+    },
+    {
+      "artwork_id": "art-631ea8a5-2e0b-4949-9f30-9e3f23b80829",
+      "room": "room1",
+      "wall": "west",
+      "position_m": 2.85
     }
   ]
 }
