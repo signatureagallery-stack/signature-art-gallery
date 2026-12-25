@@ -44,6 +44,28 @@
   .status-tag.vendu{background:#f9e6e6; color:#b3261e;}
 
   #logout-link{position:fixed; top:24px; right:6vw; font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6; cursor:pointer;}
+
+  .shop-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start;margin-top:28px;}
+  .shop-nav{border:1px solid rgba(11,11,12,.12);padding:10px;position:sticky;top:20px;background:#fff;}
+  .shop-nav button{display:flex;align-items:center;width:100%;gap:12px;text-align:left;background:transparent;color:var(--paper);border:0;padding:12px 10px;font:500 13px 'Inter',sans-serif;letter-spacing:0;text-transform:none;}
+  .shop-nav button:hover,.shop-nav button.active{background:rgba(226,8,122,.07);color:var(--signature);}
+  .shop-nav .nav-number{font:11px 'IBM Plex Mono',monospace;opacity:.55;min-width:20px;}
+  .shop-content{min-width:0;}
+  .section-heading{font-family:'Fraunces',serif;font-size:25px;font-weight:500;margin:2px 0 8px;}
+  .section-description{font-size:13px;opacity:.58;margin-bottom:24px;line-height:1.5;}
+  .coming-soon{border:1px solid rgba(11,11,12,.14);padding:28px;font-size:14px;line-height:1.6;color:#555;background:#fff;}
+  .category-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;}
+  .category-chip{border:1px solid rgba(11,11,12,.18);padding:7px 11px;font:11px 'IBM Plex Mono',monospace;letter-spacing:.2px;background:#fff;}
+  .catalogue-panel .form-box{margin-bottom:36px;}
+  .catalogue-panel table{display:block;overflow-x:auto;white-space:nowrap;}
+  @media(max-width:760px){
+    body{padding:28px 5vw 70px;}
+    .shop-layout{grid-template-columns:1fr;gap:22px;}
+    .shop-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;}
+    .shop-nav button{font-size:12px;padding:11px 8px;}
+    .catalogue-panel .form-box{padding:20px;}
+  }
+  @media(max-width:430px){.shop-nav{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr;gap:0;}}
 </style>
 </head>
 <body>
@@ -61,8 +83,50 @@
 <div id="app-view">
   <span id="logout-link" onclick="logout()">Se déconnecter</span>
   <h1>Signature Art Gallery</h1>
-  <div class="subtitle">Back-office — gestion des œuvres</div>
+  <div class="subtitle">Back-office — Signature Art Shop</div>
 
+  <div class="shop-layout">
+    <nav class="shop-nav" aria-label="Administration Signature Art Shop">
+      <button type="button" data-section="dashboard"><span class="nav-number">01</span>Tableau de bord</button>
+      <button type="button" data-section="artists"><span class="nav-number">02</span>Artistes</button>
+      <button type="button" data-section="collectors"><span class="nav-number">03</span>Collectionneurs</button>
+      <button type="button" data-section="catalogue" class="active"><span class="nav-number">04</span>Catalogue commercial</button>
+      <button type="button" data-section="orders"><span class="nav-number">05</span>Demandes d'achat</button>
+      <button type="button" data-section="offers"><span class="nav-number">06</span>Offres</button>
+      <button type="button" data-section="resales"><span class="nav-number">07</span>Reventes</button>
+      <button type="button" data-section="collections"><span class="nav-number">08</span>Collections</button>
+      <button type="button" data-section="giftcards"><span class="nav-number">09</span>Gift Cards</button>
+      <button type="button" data-section="settings"><span class="nav-number">10</span>Paramètres</button>
+    </nav>
+
+    <main class="shop-content">
+      <section class="shop-section" id="section-dashboard" hidden>
+        <h2 class="section-heading">Tableau de bord</h2>
+        <p class="section-description">Vue générale de l'activité de Signature Art Shop.</p>
+        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+      </section>
+      <section class="shop-section" id="section-artists" hidden>
+        <h2 class="section-heading">Artistes</h2>
+        <p class="section-description">Comptes, profils et validation des artistes.</p>
+        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+      </section>
+      <section class="shop-section" id="section-collectors" hidden>
+        <h2 class="section-heading">Collectionneurs</h2>
+        <p class="section-description">Comptes et activité des collectionneurs.</p>
+        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+      </section>
+      <section class="shop-section catalogue-panel" id="section-catalogue">
+        <h2 class="section-heading">Catalogue commercial</h2>
+        <p class="section-description">Gestion des œuvres et produits proposés dans Signature Art Shop.</p>
+        <div class="category-list" aria-label="Catégories du catalogue commercial">
+          <span class="category-chip">Toile</span>
+          <span class="category-chip">Photographie</span>
+          <span class="category-chip">Papier</span>
+          <span class="category-chip">Sculpture</span>
+          <span class="category-chip">Digital</span>
+          <span class="category-chip">Print</span>
+          <span class="category-chip">Livres</span>
+        </div>
   <div class="form-box">
     <h2>Ajouter une œuvre</h2>
     <form id="add-form">
@@ -93,9 +157,54 @@
     <thead><tr><th></th><th>Artiste</th><th>Titre</th><th>Prix</th><th>Statut</th><th></th></tr></thead>
     <tbody id="products-list"><tr><td colspan="6" style="padding:20px 8px; opacity:0.5;">Chargement…</td></tr></tbody>
   </table>
+      </section>
+      <section class="shop-section" id="section-orders" hidden>
+        <h2 class="section-heading">Demandes d'achat</h2>
+        <p class="section-description">Commandes et suivi des achats.</p>
+        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+      </section>
+      <section class="shop-section" id="section-offers" hidden>
+        <h2 class="section-heading">Offres</h2>
+        <p class="section-description">Propositions des acheteurs.</p>
+        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+      </section>
+      <section class="shop-section" id="section-resales" hidden>
+        <h2 class="section-heading">Reventes</h2>
+        <p class="section-description">Œuvres proposées à la revente par les collectionneurs.</p>
+        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+      </section>
+      <section class="shop-section" id="section-collections" hidden>
+        <h2 class="section-heading">Collections</h2>
+        <p class="section-description">Sélections éditoriales de Signature.</p>
+        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+      </section>
+      <section class="shop-section" id="section-giftcards" hidden>
+        <h2 class="section-heading">Gift Cards</h2>
+        <p class="section-description">Émission et suivi des cartes cadeaux.</p>
+        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+      </section>
+      <section class="shop-section" id="section-settings" hidden>
+        <h2 class="section-heading">Paramètres</h2>
+        <p class="section-description">Configuration générale de Signature Art Shop.</p>
+        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+      </section>
+    </main>
+  </div>
 </div>
 
 <script>
+  document.querySelectorAll('.shop-nav button[data-section]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.section;
+      document.querySelectorAll('.shop-nav button').forEach((item) => {
+        item.classList.toggle('active', item === button);
+      });
+      document.querySelectorAll('.shop-section').forEach((section) => {
+        section.hidden = section.id !== 'section-' + selected;
+      });
+    });
+  });
+
   async function checkSession() {
     const r = await fetch('/api/products');
     if (r.status === 200) {
