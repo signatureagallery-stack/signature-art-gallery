@@ -54,6 +54,25 @@
   .section-heading{font-family:'Fraunces',serif;font-size:25px;font-weight:500;margin:2px 0 8px;}
   .section-description{font-size:13px;opacity:.58;margin-bottom:24px;line-height:1.5;}
   .coming-soon{border:1px solid rgba(11,11,12,.14);padding:28px;font-size:14px;line-height:1.6;color:#555;background:#fff;}
+  .dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 34px;}
+  .dashboard-stat{border:1px solid rgba(11,11,12,.14);padding:20px;min-height:112px;display:flex;flex-direction:column;gap:10px;background:#fff;}
+  .dashboard-stat span{font:11px 'IBM Plex Mono',monospace;color:#555;}
+  .dashboard-stat strong{font:500 28px 'Fraunces',serif;}
+  .dashboard-stat small{font-size:11px;color:#777;line-height:1.45;}
+  .dashboard-databases{border-top:1px solid rgba(11,11,12,.15);padding-top:24px;}
+  .dashboard-databases h3{font:500 21px 'Fraunces',serif;margin-bottom:8px;}
+  .dashboard-databases>p{font-size:13px;color:#666;line-height:1.5;margin-bottom:16px;}
+  .database-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  button.database-link{background:#fff;color:var(--paper);border:1px solid rgba(11,11,12,.18);text-align:left;text-transform:none;letter-spacing:0;padding:18px;display:flex;flex-direction:column;gap:8px;}
+  button.database-link:hover{border-color:var(--signature);}
+  .database-link strong{font:500 14px 'Inter',sans-serif;}
+  .database-link span{font:12px 'Inter',sans-serif;color:#666;letter-spacing:0;text-transform:none;}
+  .marketing-note{font-size:12px;line-height:1.5;color:#75505f;background:#fff7fa;border-left:3px solid var(--signature);padding:12px 14px;margin-top:18px;}
+  .database-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 12px;font-size:12px;color:#666;}
+  .database-toolbar input{width:min(100%,360px);padding:11px 12px;border:1px solid rgba(11,11,12,.2);font:13px 'Inter',sans-serif;}
+  .database-table-wrap{overflow-x:auto;border:1px solid rgba(11,11,12,.12);}
+  .database-table-wrap table{min-width:720px;}
+  .database-table-wrap td{font-size:12px;}
   .category-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;}
   .category-chip{border:1px solid rgba(11,11,12,.18);padding:7px 11px;font:11px 'IBM Plex Mono',monospace;letter-spacing:.2px;background:#fff;}
   .catalogue-panel .form-box{margin-bottom:36px;}
@@ -63,6 +82,8 @@
     .shop-layout{grid-template-columns:1fr;gap:22px;}
     .shop-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;}
     .shop-nav button{font-size:12px;padding:11px 8px;}
+    .dashboard-grid,.database-links{grid-template-columns:1fr;}
+    .database-toolbar{align-items:flex-start;flex-direction:column;}
     .catalogue-panel .form-box{padding:20px;}
   }
   @media(max-width:430px){.shop-nav{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr;gap:0;}}
@@ -102,18 +123,41 @@
     <main class="shop-content">
       <section class="shop-section" id="section-dashboard" hidden>
         <h2 class="section-heading">Tableau de bord</h2>
-        <p class="section-description">Vue générale de l'activité de Signature Art Shop.</p>
-        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+        <p class="section-description">Récapitulatif des chiffres de Signature Art Shop. Données actualisées depuis les bases existantes.</p>
+        <div id="dashboard-error" class="error-msg"></div>
+        <div class="dashboard-grid">
+          <article class="dashboard-stat"><span>Artistes inscrits</span><strong id="stat-artists">—</strong></article>
+          <article class="dashboard-stat"><span>Contacts collectionneurs</span><strong id="stat-collectors">—</strong></article>
+          <article class="dashboard-stat"><span>Œuvres disponibles</span><strong id="stat-available">—</strong></article>
+          <article class="dashboard-stat"><span>Œuvres vendues</span><strong id="stat-sold">—</strong></article>
+          <article class="dashboard-stat"><span>Demandes d’achat</span><strong id="stat-purchases">—</strong></article>
+          <article class="dashboard-stat"><span>Offres reçues</span><strong id="stat-offers">—</strong></article>
+          <article class="dashboard-stat"><span>Ventes finalisées</span><strong id="stat-sales">—</strong></article>
+          <article class="dashboard-stat"><span>Montant total des ventes</span><strong id="stat-sales-amount">Non suivi</strong><small>Le prix réellement encaissé n’est pas encore enregistré.</small></article>
+        </div>
+        <div class="dashboard-databases">
+          <h3>Accès aux bases de données</h3>
+          <p>Consulte les contacts séparément. Les coordonnées de collectionneurs proviennent des demandes d’achat et des offres, pas d’une inscription à un compte.</p>
+          <div class="database-links">
+            <button type="button" class="database-link" data-open-section="artists"><strong>Base de données Artistes</strong><span>Consulter les candidatures et coordonnées</span></button>
+            <button type="button" class="database-link" data-open-section="collectors"><strong>Base de données Collectionneurs</strong><span>Consulter les contacts identifiés</span></button>
+          </div>
+          <p class="marketing-note">Les consentements aux communications promotionnelles ne sont pas encore enregistrés. Ces listes sont consultables, mais ne constituent pas une liste d’envoi marketing autorisée.</p>
+        </div>
       </section>
       <section class="shop-section" id="section-artists" hidden>
-        <h2 class="section-heading">Artistes</h2>
-        <p class="section-description">Comptes, profils et validation des artistes.</p>
-        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+        <h2 class="section-heading">Base de données Artistes</h2>
+        <p class="section-description">Candidatures reçues et coordonnées enregistrées. Consultation réservée à l’administration.</p>
+        <div class="database-toolbar"><input type="search" id="artists-search" placeholder="Rechercher un artiste, email ou téléphone"><span id="artists-count">Chargement…</span></div>
+        <div class="database-table-wrap"><table><thead><tr><th>Nom</th><th>Email</th><th>Téléphone</th><th>Langue</th><th>Paiement</th><th>Inscription</th></tr></thead><tbody id="artists-list"><tr><td colspan="6">Chargement…</td></tr></tbody></table></div>
+        <p class="marketing-note">Aucun consentement marketing n’est actuellement enregistré dans cette base. Ne pas utiliser ces coordonnées pour des campagnes promotionnelles avant mise en place du consentement.</p>
       </section>
       <section class="shop-section" id="section-collectors" hidden>
-        <h2 class="section-heading">Collectionneurs</h2>
-        <p class="section-description">Comptes et activité des collectionneurs.</p>
-        <div class="coming-soon">Cette rubrique sera développée dans une prochaine étape.</div>
+        <h2 class="section-heading">Base de données Collectionneurs</h2>
+        <p class="section-description">Contacts uniques identifiés dans les demandes d’achat et les offres. Il ne s’agit pas de comptes collectionneurs inscrits.</p>
+        <div class="database-toolbar"><input type="search" id="collectors-search" placeholder="Rechercher un nom, email, téléphone ou pays"><span id="collectors-count">Chargement…</span></div>
+        <div class="database-table-wrap"><table><thead><tr><th>Nom</th><th>Email</th><th>Téléphone</th><th>Pays / Ville</th><th>Dernière activité</th></tr></thead><tbody id="collectors-list"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div>
+        <p class="marketing-note">Le consentement marketing n’est pas encore collecté. La consultation des coordonnées ne vaut pas autorisation d’envoi promotionnel.</p>
       </section>
       <section class="shop-section catalogue-panel" id="section-catalogue">
         <h2 class="section-heading">Catalogue commercial</h2>
@@ -205,6 +249,73 @@
     });
   });
 
+  const artistRows = [];
+  const collectorRows = [];
+  const numberFormat = new Intl.NumberFormat('fr-FR');
+  function fetchShopData(action) {
+    return fetch('/api/public-gallery?action=' + action, {cache:'no-store'}).then(async response => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Chargement impossible.');
+      return data;
+    });
+  }
+  function goToShopSection(name) {
+    const button = document.querySelector('.shop-nav button[data-section="' + name + '"]');
+    if (button) button.click();
+  }
+  document.querySelectorAll('[data-open-section]').forEach(button => button.addEventListener('click', () => goToShopSection(button.dataset.openSection)));
+  async function loadDashboard() {
+    const error = document.getElementById('dashboard-error');
+    error.textContent = '';
+    try {
+      const data = await fetchShopData('shop-dashboard'), s = data.stats || {};
+      document.getElementById('stat-artists').textContent = numberFormat.format(s.artists || 0);
+      document.getElementById('stat-collectors').textContent = numberFormat.format(s.collectors || 0);
+      document.getElementById('stat-available').textContent = numberFormat.format(s.available || 0);
+      document.getElementById('stat-sold').textContent = numberFormat.format(s.sold || 0);
+      document.getElementById('stat-purchases').textContent = numberFormat.format(s.purchaseRequests || 0);
+      document.getElementById('stat-offers').textContent = numberFormat.format(s.offers || 0);
+      document.getElementById('stat-sales').textContent = numberFormat.format(s.sales || 0);
+      document.getElementById('stat-sales-amount').textContent = s.salesAmount === null ? 'Non suivi' : numberFormat.format(s.salesAmount) + ' TL';
+    } catch (err) { error.textContent = err.message; }
+  }
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function formatDate(value) {
+    if (!value) return '—';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString('fr-FR');
+  }
+  function renderArtists() {
+    const term = document.getElementById('artists-search').value.trim().toLowerCase();
+    const rows = artistRows.filter(r => [r.full_name,r.email,r.phone].some(v => String(v || '').toLowerCase().includes(term)));
+    document.getElementById('artists-count').textContent = rows.length + ' / ' + artistRows.length;
+    document.getElementById('artists-list').innerHTML = rows.length ? rows.map(r => '<tr><td>'+escapeHtml(r.full_name)+'</td><td>'+escapeHtml(r.email)+'</td><td>'+escapeHtml(r.phone)+'</td><td>'+escapeHtml((r.lang||'').toUpperCase())+'</td><td>'+escapeHtml(r.payment_status||'—')+'</td><td>'+formatDate(r.submitted_at)+'</td></tr>').join('') : '<tr><td colspan="6">Aucun résultat.</td></tr>';
+  }
+  async function loadArtists() {
+    const body = document.getElementById('artists-list'); body.innerHTML = '<tr><td colspan="6">Chargement…</td></tr>';
+    try { const data = await fetchShopData('shop-artists'); artistRows.splice(0,artistRows.length,...(data.artists||[])); renderArtists(); }
+    catch(err) { body.innerHTML = '<tr><td colspan="6">'+escapeHtml(err.message)+'</td></tr>'; }
+  }
+  function renderCollectors() {
+    const term = document.getElementById('collectors-search').value.trim().toLowerCase();
+    const rows = collectorRows.filter(r => [r.customer_name,r.customer_email,r.customer_phone,r.country,r.city].some(v => String(v||'').toLowerCase().includes(term)));
+    document.getElementById('collectors-count').textContent = rows.length + ' / ' + collectorRows.length;
+    document.getElementById('collectors-list').innerHTML = rows.length ? rows.map(r => '<tr><td>'+escapeHtml(r.customer_name)+'</td><td>'+escapeHtml(r.customer_email)+'</td><td>'+escapeHtml(r.customer_phone)+'</td><td>'+escapeHtml([r.country,r.city].filter(Boolean).join(' / ')||'—')+'</td><td>'+formatDate(r.created_at)+'</td></tr>').join('') : '<tr><td colspan="5">Aucun résultat.</td></tr>';
+  }
+  async function loadCollectors() {
+    const body = document.getElementById('collectors-list'); body.innerHTML = '<tr><td colspan="5">Chargement…</td></tr>';
+    try { const data = await fetchShopData('shop-collectors'); collectorRows.splice(0,collectorRows.length,...(data.collectors||[])); renderCollectors(); }
+    catch(err) { body.innerHTML = '<tr><td colspan="5">'+escapeHtml(err.message)+'</td></tr>'; }
+  }
+  document.getElementById('artists-search').addEventListener('input', renderArtists);
+  document.getElementById('collectors-search').addEventListener('input', renderCollectors);
+  document.querySelectorAll('.shop-nav button[data-section]').forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.section === 'dashboard') loadDashboard();
+    if (button.dataset.section === 'artists') loadArtists();
+    if (button.dataset.section === 'collectors') loadCollectors();
+  }));
   async function checkSession() {
     const r = await fetch('/api/products');
     if (r.status === 200) {
