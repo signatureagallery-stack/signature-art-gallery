@@ -2,6 +2,10 @@
 const { githubGetFile } = require('./_github');
 
 module.exports = async (req, res) => {
+  if (req.query && ['shop-dashboard', 'shop-artists', 'shop-collectors'].includes(req.query.action)) {
+    return require('./_shop-dashboard')(req, res);
+  }
+
   // Les demandes de commande/offre partagent cette route pour respecter la limite Hobby de Vercel.
   if (req.method !== 'GET' || (req.query && req.query.action === 'sales')) {
     const handleSalesRequests = require('./_sales-requests');
