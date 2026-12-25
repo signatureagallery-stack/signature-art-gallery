@@ -26,15 +26,29 @@ module.exports = async function shopDashboard(req, res) {
         getProducts()
       ]);
       const sales = (salesResult.rows && salesResult.rows[0]) || {};
+      const soldProducts = products.filter(p => String(p.status || '').toLowerCase() === 'vendu');
+      const availableProducts = products.filter(p => String(p.status || 'disponible').toLowerCase() === 'disponible');
+      const parseCatalogPrice = value => {
+        if (typeof value === 'number' && Number.isFinite(value)) return value;
+        let raw = String(value == null ? '' : value).trim().replace(/[^0-9,.-]/g, '');
+        if (!raw) return null;
+        if (raw.includes(',') && raw.includes('.')) raw = raw.replace(/\\./g, '').replace(',', '.');
+        else if (raw.includes(',')) raw = raw.replace(',', '.');
+        else if (/^\\d{1,3}(\\.\\d{3})+$/.test(raw)) raw = raw.replace(/\\./g, '');
+        const parsed = Number(raw);
+        return Number.isFinite(parsed) ? parsed : null;
+      };
+      const soldPrices = soldProducts.map(p => parseCatalogPrice(p.price)).filter(value => value !== null);
+      const salesCatalogValue = soldPrices.reduce((total, value) => total + value, 0);
       return send(res, 200, { stats: {
         artists: Number((artistResult.rows && artistResult.rows[0] && artistResult.rows[0].count) || 0),
         collectors: Number(sales.collector_contacts || 0),
-        available: products.filter(p => String(p.status || 'disponible').toLowerCase() === 'disponible').length,
-        sold: products.filter(p => String(p.status || '').toLowerCase() === 'vendu').length,
+        available: availableProducts.length,
+        sold: soldProducts.length,
         purchaseRequests: Number(sales.purchase_requests || 0),
         offers: Number(sales.offers || 0),
-        sales: Number(sales.completed_sales || 0),
-        salesAmount: null
+        salesCatalogValue,
+        soldWithoutPrice: soldProducts.length - soldPrices.length
       }});
     }
     if (action === 'shop-artists') {
