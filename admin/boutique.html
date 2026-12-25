@@ -252,9 +252,12 @@
   const collectorRows = [];
   const numberFormat = new Intl.NumberFormat('fr-FR');
   function fetchShopData(action) {
-    return fetch('/api/public-gallery?action=' + action, {cache:'no-store'}).then(async response => {
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Chargement impossible.');
+    return fetch('/api/shop-dashboard?action=' + encodeURIComponent(action), {cache:'no-store'}).then(async response => {
+      const raw = await response.text();
+      let data;
+      try { data = raw ? JSON.parse(raw) : {}; }
+      catch { throw new Error('Le serveur Boutique a renvoyé une réponse invalide (HTTP ' + response.status + ').'); }
+      if (!response.ok) throw new Error(data.error || 'Chargement impossible (HTTP ' + response.status + ').');
       return data;
     });
   }
