@@ -132,8 +132,7 @@
           <article class="dashboard-stat"><span>Œuvres vendues</span><strong id="stat-sold">—</strong></article>
           <article class="dashboard-stat"><span>Demandes d’achat</span><strong id="stat-purchases">—</strong></article>
           <article class="dashboard-stat"><span>Offres reçues</span><strong id="stat-offers">—</strong></article>
-          <article class="dashboard-stat"><span>Ventes finalisées</span><strong id="stat-sales">—</strong></article>
-          <article class="dashboard-stat"><span>Montant total des ventes</span><strong id="stat-sales-amount">Non suivi</strong><small>Le prix réellement encaissé n’est pas encore enregistré.</small></article>
+          <article class="dashboard-stat"><span>Valeur cumulée des œuvres vendues</span><strong id="stat-sales-amount">—</strong><small>Calculée à partir des prix affichés au catalogue ; ce n’est pas le montant net réellement encaissé.</small><small id="stat-sales-note"></small></article>
         </div>
         <div class="dashboard-databases">
           <h3>Accès aux bases de données</h3>
@@ -275,8 +274,8 @@
       document.getElementById('stat-sold').textContent = numberFormat.format(s.sold || 0);
       document.getElementById('stat-purchases').textContent = numberFormat.format(s.purchaseRequests || 0);
       document.getElementById('stat-offers').textContent = numberFormat.format(s.offers || 0);
-      document.getElementById('stat-sales').textContent = numberFormat.format(s.sales || 0);
-      document.getElementById('stat-sales-amount').textContent = s.salesAmount === null ? 'Non suivi' : numberFormat.format(s.salesAmount) + ' TL';
+      document.getElementById('stat-sales-amount').textContent = numberFormat.format(s.salesCatalogValue || 0) + ' TL';
+      document.getElementById('stat-sales-note').textContent = s.soldWithoutPrice ? s.soldWithoutPrice + ' œuvre(s) vendue(s) sans prix exploitable, exclue(s) du total.' : '';
     } catch (err) { error.textContent = err.message; }
   }
   function escapeHtml(value) {
