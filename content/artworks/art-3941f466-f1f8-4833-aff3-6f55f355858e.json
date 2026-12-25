@@ -1,10 +1,10 @@
 {
   "id": "art-3941f466-f1f8-4833-aff3-6f55f355858e",
-  "draft": true,
+  "draft": false,
   "artist": "H. Gül DIRI",
-  "title_fr": ".",
+  "title_fr": "Vesıkalık sevdalar",
   "title_tr": "Vesıkalık sevdalar",
-  "desc_fr": "",
+  "desc_fr": "Tual uzerı/Akrılik  Ebatlar:80x60 cm yapım yılı:2026 çerçevsiz",
   "desc_tr": "Tual uzerı/Akrılik  Ebatlar:80x60 cm yapım yılı:2026 çerçevsiz",
   "shape": "rectangulaire",
   "height_cm": 80,
@@ -12,14 +12,12 @@
   "diameter_cm": null,
   "orientation": "verticale",
   "category": "grand",
-  "technique": "",
+  "technique": "acrylique",
   "technique_tr": "Tual Üzeri Akrilik",
   "year": "2026",
   "price_info": "80.000₺",
   "status": "disponible",
   "image": "art-3941f466-f1f8-4833-aff3-6f55f355858e.jpg",
-  "source_candidature_id": "bd412009-edf6-4734-bc4a-111102c26ba8",
-  "source_candidature_artwork_id": "3941f466-f1f8-4833-aff3-6f55f355858e",
   "created_at": "2026-12-24T18:10:02.929Z",
-  "updated_at": "2026-12-24T18:10:02.929Z"
+  "updated_at": "2026-12-25T15:13:39.139Z"
 }
