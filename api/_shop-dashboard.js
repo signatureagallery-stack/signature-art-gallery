@@ -16,13 +16,13 @@ module.exports = async function shopDashboard(req, res) {
   try {
     if (action === 'shop-dashboard') {
       const [artistResult, salesResult, products] = await Promise.all([
-        queryDb(\`SELECT COUNT(*)::integer AS count FROM candidatures WHERE status = 'submitted'\`),
-        queryDb(\`SELECT
+        queryDb(`SELECT COUNT(*)::integer AS count FROM candidatures WHERE status = 'submitted'`),
+        queryDb(`SELECT
           COUNT(*) FILTER (WHERE request_type = 'commande')::integer AS purchase_requests,
           COUNT(*) FILTER (WHERE request_type = 'offre')::integer AS offers,
           COUNT(*) FILTER (WHERE status = 'terminee')::integer AS completed_sales,
           COUNT(DISTINCT COALESCE(NULLIF(LOWER(TRIM(customer_email)), ''), NULLIF(regexp_replace(customer_phone, '[^0-9]', '', 'g'), '')))::integer AS collector_contacts
-          FROM sales_requests\`),
+          FROM sales_requests`),
         getProducts()
       ]);
       const sales = (salesResult.rows && salesResult.rows[0]) || {};
@@ -52,13 +52,13 @@ module.exports = async function shopDashboard(req, res) {
       }});
     }
     if (action === 'shop-artists') {
-      const result = await queryDb(\`SELECT id, lang, full_name, phone, email, instagram, payment_status, payment_confirmed, submitted_at
+      const result = await queryDb(`SELECT id, lang, full_name, phone, email, instagram, payment_status, payment_confirmed, submitted_at
         FROM candidatures WHERE status = 'submitted'
-        ORDER BY submitted_at DESC NULLS LAST LIMIT 1000\`);
+        ORDER BY submitted_at DESC NULLS LAST LIMIT 1000`);
       return send(res, 200, { artists: result.rows || [] });
     }
     if (action === 'shop-collectors') {
-      const result = await queryDb(\`WITH ranked AS (
+      const result = await queryDb(`WITH ranked AS (
         SELECT id, customer_name, customer_phone, customer_email, country, city, created_at,
           COALESCE(NULLIF(LOWER(TRIM(customer_email)), ''),
           NULLIF(regexp_replace(customer_phone, '[^0-9]', '', 'g'), ''), id::text) AS contact_key,
@@ -68,7 +68,7 @@ module.exports = async function shopDashboard(req, res) {
         FROM sales_requests
       )
       SELECT id, customer_name, customer_phone, customer_email, country, city, created_at
-      FROM ranked WHERE row_number = 1 ORDER BY created_at DESC LIMIT 1000\`);
+      FROM ranked WHERE row_number = 1 ORDER BY created_at DESC LIMIT 1000`);
       return send(res, 200, { collectors: result.rows || [] });
     }
     return send(res, 400, { error: 'Action inconnue.' });
