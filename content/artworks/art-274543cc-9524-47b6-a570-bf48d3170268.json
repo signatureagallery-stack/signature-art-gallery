@@ -1,10 +1,10 @@
 {
   "id": "art-274543cc-9524-47b6-a570-bf48d3170268",
-  "draft": true,
+  "draft": false,
   "artist": "H. Gül DIRI",
-  "title_fr": ".",
+  "title_fr": "Vesıkalık sevda 2",
   "title_tr": "Vesıkalık sevda 2",
-  "desc_fr": "",
+  "desc_fr": "Tual uzerı/Akrilik,  Ebatlar:20x20cm, yapım yılı:2026 sıyah ahşap cerceveli",
   "desc_tr": "Tual uzerı/Akrilik,  Ebatlar:20x20cm, yapım yılı:2026 sıyah ahşap cerceveli",
   "shape": "rectangulaire",
   "height_cm": 20,
@@ -12,14 +12,12 @@
   "diameter_cm": null,
   "orientation": "carree",
   "category": "petit",
-  "technique": "",
-  "technique_tr": "Akrilik",
+  "technique": "acrylique",
+  "technique_tr": "tual üzerine Akrilik boya",
   "year": "2026",
   "price_info": "10.000₺",
   "status": "disponible",
   "image": "art-274543cc-9524-47b6-a570-bf48d3170268.jpg",
-  "source_candidature_id": "bd412009-edf6-4734-bc4a-111102c26ba8",
-  "source_candidature_artwork_id": "274543cc-9524-47b6-a570-bf48d3170268",
   "created_at": "2026-12-24T18:10:08.616Z",
-  "updated_at": "2026-12-24T18:10:08.616Z"
+  "updated_at": "2026-12-25T15:11:37.042Z"
 }
